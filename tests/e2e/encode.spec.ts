@@ -270,6 +270,40 @@ test('effort is pinned: AVIF speed 9 and WebP method 4, never the library defaul
   expect(result.webpMatchesMethod6).toBe(false)
 })
 
+test('JPEG is progressive only from 150,000 pixels at quality 70 and above', async ({ page }) => {
+  const result = await page.evaluate(
+    async ({ encodePath }) => {
+      const { encodeFrame } = await import(/* @vite-ignore */ encodePath)
+
+      // The first start-of-frame marker: C0 baseline, C1 extended sequential, C2 progressive.
+      const sof = async (width: number, height: number, q: number) => {
+        const { bytes } = await encodeFrame(makeFrame('photo', width, height), 'jpeg', quality(q))
+
+        for (let i = 2; i < bytes.length - 1; i += 1) {
+          if (bytes[i] === 0xff && bytes[i + 1] >= 0xc0 && bytes[i + 1] <= 0xc2) {
+            return bytes[i + 1] as number
+          }
+        }
+
+        return null
+      }
+
+      return {
+        atBoth: await sof(400, 375, 70),
+        highQuality: await sof(400, 375, 100),
+        belowPixels: await sof(400, 374, 70),
+        belowQuality: await sof(400, 375, 69),
+      }
+    },
+    { encodePath: ENCODE_MODULE_PATH },
+  )
+
+  expect(result.atBoth).toBe(0xc2)
+  expect(result.highQuality).toBe(0xc2)
+  expect(result.belowPixels).toBe(0xc0)
+  expect(result.belowQuality).toBe(0xc0)
+})
+
 test('above 95 WebP is exact; AVIF is highest-quality 4:4:4, not lossless (R-Q5, D9)', async ({
   page,
 }) => {

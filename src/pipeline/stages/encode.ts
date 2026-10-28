@@ -31,6 +31,7 @@ import {
   countUniqueColors,
   encoderAttempt,
   isOpaque,
+  jpegProgressive,
   pickSmaller,
   plannedModes,
   shouldTryLossless,
@@ -86,7 +87,8 @@ function encodeOnce(
   colour: Exclude<ColourPlan, { kind: 'unsupported' }>,
   opaque: boolean,
 ): Uint8Array {
-  const { AlphaAction, ImageMagick, ImageProfile, MagickFormat, MagickReadSettings } = magick
+  const { AlphaAction, ImageMagick, ImageProfile, Interlace, MagickFormat, MagickReadSettings } =
+    magick
   const attempt = encoderAttempt(format, quality, mode)
   const settings = new MagickReadSettings({
     format: MagickFormat.Rgba,
@@ -104,6 +106,14 @@ function encodeOnce(
 
     if (attempt.quality !== null) {
       image.quality = attempt.quality
+    }
+
+    if (
+      attempt.format === 'Jpeg' &&
+      attempt.quality !== null &&
+      jpegProgressive(frame.width * frame.height, attempt.quality)
+    ) {
+      image.settings.interlace = Interlace.Jpeg
     }
 
     const defines: EncoderDefine[] = [...attempt.defines]

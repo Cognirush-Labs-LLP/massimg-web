@@ -8,7 +8,10 @@ import {
   colourPlan,
   countUniqueColors,
   encoderAttempt,
+  JPEG_PROGRESSIVE_MIN_PIXELS,
+  JPEG_PROGRESSIVE_MIN_QUALITY,
   isOpaque,
+  jpegProgressive,
   pickSmaller,
   plannedModes,
   shouldTryLossless,
@@ -286,6 +289,20 @@ describe('shouldTryLossless', () => {
     expect(shouldTryLossless(1)).toBe(true)
     expect(shouldTryLossless(LOSSLESS_GATE_MAX_COLORS)).toBe(true)
     expect(shouldTryLossless(LOSSLESS_GATE_MAX_COLORS + 1)).toBe(false)
+  })
+})
+
+describe('jpegProgressive', () => {
+  const PIXELS = JPEG_PROGRESSIVE_MIN_PIXELS
+  const QUALITY = JPEG_PROGRESSIVE_MIN_QUALITY
+
+  it('is progressive only when both the pixel count and the quality reach their minimum', () => {
+    expect(jpegProgressive(PIXELS, QUALITY)).toBe(true)
+    expect(jpegProgressive(12_000_000, 100)).toBe(true)
+    expect(jpegProgressive(PIXELS - 1, QUALITY)).toBe(false)
+    expect(jpegProgressive(PIXELS, QUALITY - 1)).toBe(false)
+    expect(jpegProgressive(12_000_000, 30)).toBe(false)
+    expect(jpegProgressive(96 * 72, 100)).toBe(false)
   })
 })
 

@@ -84,6 +84,15 @@ export const WEBP_METHOD = 4
 export const AVIF_MAX_QUALITY = 99
 
 /**
+ * Progressive JPEG is written only at or above both of these. Below them its per-scan Huffman tables
+ * cost more than the reordering saves: on 1,720 real-photo encodes, always-progressive averaged 2.3%
+ * *larger* than baseline (up to +52% on thumbnails and low qualities), while this gate averaged 0.9%
+ * smaller. Some outputs inside the gate are still a few percent larger than baseline would be.
+ */
+export const JPEG_PROGRESSIVE_MIN_PIXELS = 150_000
+export const JPEG_PROGRESSIVE_MIN_QUALITY = 70
+
+/**
  * The R-Q6 content gate: a frame with more distinct RGBA values than this skips the lossless WebP
  * attempt. Set from `verification/t26-encode/` (docs/assumptions.md D2): across 311 real images no
  * lossless win had more than 2,034 colours, and no limit from 4,096 up skipped one. 65,536 keeps a
@@ -190,6 +199,11 @@ export function encoderAttempt(
       throw new EncodePlanError(`unsupported still format: ${String(unknown)}`)
     }
   }
+}
+
+/** Whether a JPEG of this many pixels at this encoder quality is written progressive. */
+export function jpegProgressive(pixelCount: number, quality: number): boolean {
+  return pixelCount >= JPEG_PROGRESSIVE_MIN_PIXELS && quality >= JPEG_PROGRESSIVE_MIN_QUALITY
 }
 
 /** How the frame's colour reaches the output. */
