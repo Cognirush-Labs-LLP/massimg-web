@@ -62,32 +62,84 @@ All of these live in `src/pipeline/stages/faces-plan.ts`.
 - **Time is not a constraint here; accuracy is.** Measured in Chromium on a desktop: 0.2–14 s per
   image. Small images are the slowest, because they get upscaled 1920 and 2560 passes. A
   3240 × 2160 photo takes about 8 s.
-- Boxes can extend slightly past the image edge (a face cut off by the frame). Masking must clamp
-  them.
+- Boxes can extend slightly past the image edge (a face cut off by the frame). They are stored that
+  way; only the masking loops are clamped. Fitting the ellipse to a clamped box would leave the
+  visible half of a cut-off face uncovered at the edge.
 
 ## Masking
 
+All of this lives in `src/pipeline/stages/mask.ts`: plain pixel arithmetic with no canvas, so every
+engine writes the same bytes. Canvas blur filters are missing in some workers and differ between
+engines where they exist.
+
 - The mask covers the **face, not the head**. The detector's box is enlarged by 10% (width and
-  height, about its centre) as a margin.
-- **Default: blur, in a circular shape** (an ellipse fitted to the enlarged box), strong enough that
-  the face cannot be recognised. Blur strength scales with the box size, so small faces are not
-  blurred lightly.
-- **Smiley:** our own vector drawing, not an emoji font (Apple's emoji cannot be redistributed;
-  others need attribution).
-- **Masking counts as an edit.** Pass-through and the "keep the original if it is not smaller" rule
-  (P5) must never return the unmasked source. See also `docs/future_notes.md` on embedded metadata
-  previews.
+  height, about its center) as a margin. Side faces can still show the nose tip and lips past the
+  ellipse; Edit (task 3) is where a user fixes a box that is too small.
+- **Mask shape: an ellipse 10% smaller than the enlarged box**, for blur and smiley alike, so it
+  covers about the detector's own box. The full box's ellipse covered more of the surroundings than
+  needed. The stored box stays enlarged; only the drawn ellipse is smaller (`ELLIPSE_SCALE`).
+- **Default: blur, in a circular shape**, strong enough that the face cannot be recognized: three
+  box-blur passes with a radius of a fifth of the box's shorter side (a quarter was judged stronger
+  than needed). The radius scales with the box, so small faces are not blurred lightly. Color is
+  blurred weighted by alpha, so a face beside transparent pixels gets no dark fringe.
+- **Smiley:** our own drawing (a yellow face, dark outline, two eyes, a smile), not an emoji font
+  (Apple's emoji cannot be redistributed; others need attribution). It is opaque, so nothing of the
+  face shows through, and it stretches to the ellipse.
+- Masking runs on the decoded, orientation-corrected image, before crop and rotate, so the boxes stay
+  in source coordinates whatever the user edits.
+- **Masking counts as an edit.** `requestIsSatisfiedBySource` (`src/domain/job.ts`) treats an image
+  with a face to mask, or one not yet scanned, as not satisfied by its source, so pass-through and
+  the "keep the original if it is not smaller" rule (P5) can never return the unmasked file. Only a
+  scan that found nothing leaves the original eligible. See also `docs/future_notes.md` on embedded
+  metadata previews.
+
+## Where the boxes live, and how each mode gets them
+
+- The boxes are stored on the image's own record in the batch store (`ImageRecord.faces`),
+  normalized to the decoded image. Absent means not scanned yet; an empty array means scanned with
+  no face found. Removing the image or clearing the batch removes them, so there is no cache to
+  clean up. They are deliberately not part of `edit`: a non-null `edit` changes crop sizing, the
+  dimension rule and pass-through.
+- **Preview scans in a separate `detect-faces` job**, which the worker pool never supersedes nor
+  lets supersede anything (`src/pipeline/pool.ts`). The pool drops the result of any older job for
+  the same image when a newer one arrives; if the scan rode inside the Preview encode, changing the
+  quality during a 14 s scan would throw the boxes away and start again.
+  `src/ui/faces/faces-service.ts` (`ensureFaces`) returns the stored boxes or runs one scan and
+  stores its result, so an image is scanned once however many encodes follow. Its only state is
+  the scans in flight, each removed when it settles.
+- **Preview drops scans of images it has left** while they still wait for a worker
+  (`dropQueuedScans`, `pool.dropIfQueued`). Otherwise stepping through eight images would queue
+  eight scans, and the image on screen would wait behind all of them. A scan already running
+  finishes and stores its boxes.
+- **The run does not scan separately.** Every image's job starts at once, so separate scans would
+  all queue ahead of every encode and nothing would finish until the whole batch was scanned. The
+  run sends the boxes Preview already stored, if any; otherwise the encode detects them itself and
+  returns them on its output (`OutputJobResult.faces`), and the run stores them.
+- **Every encode works without boxes:** it detects in the worker itself. A missing or dropped scan
+  therefore costs time, never an unmasked face. Preview reads the face count from the encode's
+  result, so "No faces found." appears even when its scan did not complete.
+- **A failed detector download is retried** on next use rather than cached for the worker's life.
 
 ## Scope and interface
 
-- **Still images only.** A note next to the option says so. Masking an animation needs the same face
-  covered consistently in every frame, which this approach does not guarantee (P2).
+- **Still images only.** The option's own label says so: "Hide faces (animated images not
+  supported)", on one line, so the qualifier is not mistaken for part of the Blur/Smiley choice
+  below it. Masking an animation needs the same face
+  covered consistently in every frame, which this approach does not guarantee (P2). The rule is
+  keyed on the source: an animated image saved as its first frame is also left unmasked, so the
+  note can state one simple rule.
 - The option lives inside the **Options** panel, under an **Additional options** control at the
   bottom. It looks like a link but has a full touch-sized target, and it expands in place like a
   tree. It opens no dialog and takes no space from the main stage. Inside it: **Hide Faces**, with
   **Blur face** (default) or **Draw smiley**.
 - The detector is loaded **when the option is turned on**, not when processing starts, so it is ready
-  by then.
+  by then: the panel asks both worker pools, Preview's and the run's, to load it
+  (`warmFaceDetector`), even while Preview's pool is paused between visits. The service worker
+  caches the `.wasm` only once it has been used, never ahead of time.
+- **Telling the user.** Preview shows "Finding faces…" instead of "Creating preview…" while it scans.
+  When Hide Faces is on and an image has no face, Preview says "No faces found." and the run report
+  carries the "No faces found" caveat for that file (Functional Design R-X46). The report's settings
+  list "Hide faces" only when the option was on.
 - **Edit mode** shows the detected boxes and lets the user delete a box or add one the detector
   missed.
 
@@ -105,3 +157,17 @@ All of these live in `src/pipeline/stages/faces-plan.ts`.
   committed. It runs only when `FACE_TEST_DIR` is set, and reads that folder's `expected.json`
   (a minimum face count per image, plus boxes that must be found). Count checks alone missed a
   regression, so a face that once regressed is pinned there by box.
+- `src/pipeline/stages/mask.spec.ts`: the 10% enlargement, blur strength at small and large sizes,
+  untouched pixels outside the ellipse, the mask's ellipse 10% inside the box, no dark fringe beside
+  transparency, cut-off faces, and the smiley's colors.
+- `src/domain/job.spec.ts`: masking blocks pass-through; animated sources are never masked.
+- `src/ui/faces/faces-service.spec.ts`: one scan per image, stored and reused; a failed scan retries;
+  scans of images Preview has left are dropped; returned boxes never overwrite stored ones.
+- `src/app/shell/SidePanelAdditional.spec.ts`: the disclosure, the default, the detector preload in
+  both pools.
+- `tests/e2e/pool.spec.ts`: a scan neither supersedes nor is superseded by an encode; a queued job
+  can be dropped, a running one cannot.
+- `tests/e2e/journeys/hide-faces.spec.ts` (all three engines): the detector loads when the option is
+  turned on; Preview says "Finding faces…"; the saved file is blurred inside a face and unchanged
+  far from it; "No faces found." in Preview and in the run report. Its no-face image is generated,
+  because the street photo in the fixtures can draw a false hit.

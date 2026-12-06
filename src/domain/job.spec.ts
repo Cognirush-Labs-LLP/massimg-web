@@ -150,6 +150,7 @@ const BASE_BATCH = {
   dimension: { kind: 'fit-long-edge', pixels: 1920 },
   format: 'jpeg',
   animatedAsWebp: true,
+  hideFaces: 'off',
 } as const satisfies BatchSettings
 
 function resolved(image: SettingsImage, batch: BatchSettings) {
@@ -521,6 +522,49 @@ describe('requestIsSatisfiedBySource', () => {
       false,
     )
   })
+
+  describe('under Hide faces', () => {
+    const masked = settings({ faceMask: 'blur' })
+    const face = { x: 0.4, y: 0.2, width: 0.1, height: 0.15 }
+
+    it('is false when a face will be masked, so the unmasked original is never returned', () => {
+      expect(requestIsSatisfiedBySource(masked, null, sourceSize, [face])).toBe(false)
+    })
+
+    it('is false before the image has been scanned', () => {
+      expect(requestIsSatisfiedBySource(masked, null, sourceSize)).toBe(false)
+    })
+
+    it('is true when the scan found no face', () => {
+      expect(requestIsSatisfiedBySource(masked, null, sourceSize, [])).toBe(true)
+    })
+
+    it('ignores stored boxes while the option is off', () => {
+      expect(requestIsSatisfiedBySource(settings(), null, sourceSize, [face])).toBe(true)
+    })
+  })
+})
+
+describe('Hide faces in settings resolution', () => {
+  it('carries the chosen style for a still image', () => {
+    const { settings } = resolved(BASE_IMAGE, { ...BASE_BATCH, hideFaces: 'smiley' })
+    expect(settings.faceMask).toBe('smiley')
+  })
+
+  it('is absent while the option is off', () => {
+    expect(resolved(BASE_IMAGE, BASE_BATCH).settings).not.toHaveProperty('faceMask')
+  })
+
+  it.each([
+    ['kept animated', 'webp'],
+    ['saved as its first frame', 'jpeg'],
+  ] as const)('is absent for an animated source %s', (_label, format) => {
+    const { settings } = resolved(
+      { sourceFormat: 'gif', isAnimated: true, edit: null },
+      { ...BASE_BATCH, format, animatedAsWebp: format === 'webp', hideFaces: 'blur' },
+    )
+    expect(settings).not.toHaveProperty('faceMask')
+  })
 })
 
 describe('describePrimaryActionOutput', () => {
@@ -553,6 +597,7 @@ describe('describePrimaryActionOutput', () => {
     dimension: { kind: 'original' },
     format: 'dont-change',
     animatedAsWebp: true,
+    hideFaces: 'off',
     ...overrides,
   })
 

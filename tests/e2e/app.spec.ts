@@ -126,19 +126,10 @@ test('mobile: Tab cycling stays inside the open drawer (R-K3)', async ({ page })
 
   // And backwards off the front, which should wrap to the far end rather than leaving.
   //
-  // Not asserted on WebKit, and the reason is a real gap rather than a harness quirk: WebKit's
-  // native Tab order visits only form controls (the FORMAT select and the Hide button here),
-  // skipping the buttons, chips and sliders Chromium and Firefox step through. useFocusTrap.ts
-  // intercepts Tab only at the boundaries of *its own* focusable list and otherwise lets the
-  // browser move focus natively, so on WebKit a Shift+Tab from an element that is first in
-  // native order but mid-list in the trap's order is not intercepted, and focus lands on BODY —
-  // outside the drawer. R-K3 is therefore not currently satisfied on WebKit; see
-  // docs/task-notes/ for the write-up. Making the trap authoritative for every Tab, rather than
-  // only its boundary cases, is the fix, and is a behaviour change this test does not make.
-  test.skip(
-    test.info().project.name === 'webkit',
-    "WebKit native Tab order differs from the trap's list; backward wrap escapes (known gap)",
-  )
+  // WebKit's native Tab order visits only form controls, skipping the buttons, chips and sliders
+  // Chromium and Firefox step through, so a Tab or Shift+Tab that is mid-list in the trap's own
+  // order can still be WebKit's last stop and carry focus out of the drawer. useFocusTrap.ts pulls
+  // focus back when that happens; this loop and the one above are what prove it on WebKit.
   for (let press = 0; press < 3; press += 1) {
     await page.keyboard.press('Shift+Tab')
     await expect(panel.locator(':focus')).toHaveCount(1)

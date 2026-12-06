@@ -36,6 +36,8 @@ import { applyEditFrames, applyResizeFrames, decodeAnimation } from './stages/an
 import { encodeAnimatedWebp, encodeApng } from './stages/animation-encode'
 import { DecodeError, decodeFrame } from './stages/decode'
 import { applyEdit } from './stages/edit'
+import { applyFaceMask, toMaskBoxes } from './stages/mask'
+import type { Frame } from './stages/frame'
 import { UnsupportedColourError, encodeFrame } from './stages/encode'
 import { unsupportedColour } from './stages/encode-plan'
 import type { ColourFormat } from './stages/encode-plan'
@@ -55,12 +57,15 @@ import { requestIsSatisfiedBySource } from '@/domain/job'
 import { geometryEdit, trailingResizeOp } from '@/domain/edit'
 import type {
   Caveat,
+  DetectFacesJob,
   DimensionRecoveryJob,
   EncodableFormat,
   Job,
   JpegRecoveryJob,
+  NormalisedRect,
   OriginalKeptReason,
   PipelineJob,
+  ResolvedSettings,
 } from '@/domain/types'
 
 export class JobExecutionError extends Error {
@@ -84,6 +89,46 @@ async function decodeSource(source: Uint8Array) {
   }
 }
 
+/** The detector is imported on first use, so a session that never hides faces never fetches it. */
+async function findMaskBoxes(frame: Frame): Promise<NormalisedRect[]> {
+  const { detectFaces } = await import('./stages/faces')
+  const faces = await detectFaces({ data: frame.pixels, width: frame.width, height: frame.height })
+  return toMaskBoxes(faces, frame.width, frame.height)
+}
+
+/**
+ * Hide Faces, on the decoded frame before any edit, so the boxes stay in source coordinates. Boxes
+ * normally arrive with the job; without them the worker detects here rather than ever writing an
+ * unmasked face.
+ */
+async function maskFaces(
+  frame: Frame,
+  settings: ResolvedSettings,
+  stored: NormalisedRect[] | undefined,
+): Promise<NormalisedRect[] | undefined> {
+  if (settings.faceMask === undefined) return stored
+
+  const faces = stored ?? (await findMaskBoxes(frame))
+  applyFaceMask(frame, faces, settings.faceMask)
+  return faces
+}
+
+/** Carried on the job's own caveats so every output branch, pass-through included, reports it. */
+function withNoFacesCaveat(job: Job): Job {
+  return job.settings.faceMask !== undefined && job.faces?.length === 0
+    ? { ...job, caveats: [...(job.caveats ?? []), { kind: 'no-faces-found' }] }
+    : job
+}
+
+/** Every output returns the boxes it was masked with, so a caller that sent none can store them. */
+function facesOf(job: Job): Pick<OutputJobResult, 'faces'> {
+  return job.settings.faceMask !== undefined && job.faces !== undefined ? { faces: job.faces } : {}
+}
+
+async function executeDetectFaces(job: DetectFacesJob): Promise<JobResult> {
+  return { kind: 'faces', boxes: await findMaskBoxes(await decodeSource(job.source)) }
+}
+
 function caveatsForRun(job: Job, stage: Caveat[]): Caveat[] {
   return job.intent === 'run' ? [...(job.caveats ?? []), ...stage] : []
 }
@@ -100,6 +145,7 @@ async function sourceOutput(job: Job, reason: OriginalKeptReason): Promise<Outpu
     format: job.settings.format,
     selection: originalKept ? { kind: 'original', reason } : { kind: 'optimized-original' },
     caveats: caveatsForRun(job, originalKept ? [{ kind: 'original-kept', reason }] : []),
+    ...facesOf(job),
   }
 }
 
@@ -138,6 +184,7 @@ async function selectOutput(
         format,
         selection: originalKept ? { kind: 'original', reason } : { kind: 'optimized-original' },
         caveats: caveatsForRun(job, originalKept ? [{ kind: 'original-kept', reason }] : []),
+        ...facesOf(job),
       }
     }
   }
@@ -151,6 +198,7 @@ async function selectOutput(
       format,
       selection: { kind: 'original', reason },
       caveats: caveatsForRun(job, [{ kind: 'original-kept', reason }]),
+      ...facesOf(job),
     }
   }
 
@@ -171,10 +219,12 @@ async function selectOutput(
     format,
     selection: { kind: 'encoded' },
     caveats: caveatsForRun(job, [...stageCaveats, ...largerThanInput]),
+    ...facesOf(job),
   }
 }
 
-export async function executeJob(job: Job): Promise<JobResult> {
+export async function executeJob(request: Job): Promise<JobResult> {
+  let job = withNoFacesCaveat(request)
   const { settings } = job
 
   await ensureCodecsForJob(settings)
@@ -191,7 +241,7 @@ export async function executeJob(job: Job): Promise<JobResult> {
   if (
     settings.quality.kind === 'size' &&
     job.source.byteLength <= settings.quality.targetBytes &&
-    requestIsSatisfiedBySource(settings, job.edit, null)
+    requestIsSatisfiedBySource(settings, job.edit, null, job.faces)
   ) {
     return await sourceOutput(job, 'already-within-size-target')
   }
@@ -201,10 +251,14 @@ export async function executeJob(job: Job): Promise<JobResult> {
   }
 
   const frame = await decodeSource(job.source)
-  const sourceSatisfiesRequest = requestIsSatisfiedBySource(settings, job.edit, {
-    width: frame.width,
-    height: frame.height,
-  })
+  const faces = await maskFaces(frame, settings, job.faces)
+  if (job.faces === undefined && faces !== undefined) job = withNoFacesCaveat({ ...job, faces })
+  const sourceSatisfiesRequest = requestIsSatisfiedBySource(
+    settings,
+    job.edit,
+    { width: frame.width, height: frame.height },
+    faces,
+  )
 
   // A non-Original dimension rule needs the decoded, EXIF-corrected size before we can prove it is
   // a no-op. Once proven, R-Q2 takes the same source shortcut as the pre-decode Original path.
@@ -319,6 +373,7 @@ async function executeDimensionRecovery(job: DimensionRecoveryJob): Promise<JobR
     throw new UnsupportedColourError(unsupported)
   }
 
+  await maskFaces(frame, job.settings, job.faces)
   const edited = applyEdit(frame, geometryEdit(job.edit), job.settings.alpha)
   const fit = await searchSmallerDimensions(
     {
@@ -367,13 +422,15 @@ async function executeDimensionRecovery(job: DimensionRecoveryJob): Promise<JobR
     : { kind: 'dimension-recovery', suggestion: null }
 }
 
-/** Dispatches the ordinary encode and the two Preview-only recovery operations. */
+/** Dispatches the ordinary encode, the two Preview-only recovery operations and the face scan. */
 export async function executePipelineJob(job: PipelineJob): Promise<JobResult> {
   switch (job.kind) {
     case 'jpeg-recovery':
       return await executeJpegRecovery(job)
     case 'dimension-recovery':
       return await executeDimensionRecovery(job)
+    case 'detect-faces':
+      return await executeDetectFaces(job)
     default:
       return await executeJob(job)
   }

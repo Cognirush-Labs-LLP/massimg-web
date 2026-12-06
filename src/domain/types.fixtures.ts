@@ -79,4 +79,5 @@ export const caveatFixtures = [
   { kind: 'png-quantized' },
   { kind: 'colour-converted' },
   { kind: 'auxiliary-images-dropped' },
+  { kind: 'no-faces-found' },
 ] satisfies Caveat[]

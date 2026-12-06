@@ -31,6 +31,8 @@ export interface ReportSettings {
   quality: number | string
   format: string
   dimension: string
+  /** Present only when Hide Faces was on. */
+  hideFaces?: string
 }
 
 export interface ReportSource {
@@ -73,6 +75,7 @@ export interface ReportModel {
     Quality: number | string
     Format: string
     Dimension: string
+    'Hide faces'?: string
   }
   Failed: ReportIssueModel[]
   Skipped: ReportIssueModel[]
@@ -128,6 +131,8 @@ export function formatCaveat(caveat: Caveat): string {
       return 'Colour converted to sRGB; output format could not carry the source colour information'
     case 'auxiliary-images-dropped':
       return 'Auxiliary images dropped; only the primary image was processed'
+    case 'no-faces-found':
+      return 'Hide faces: no faces found'
   }
 }
 
@@ -231,6 +236,9 @@ export function describeReportSettings(
     quality: describeQualitySetting(settings.quality),
     format: describeFormatSetting(settings.format),
     dimension: describeDimensionSetting(settings.dimension),
+    ...(settings.hideFaces === 'off'
+      ? {}
+      : { hideFaces: settings.hideFaces === 'blur' ? 'Blur faces' : 'Draw smiley' }),
   }
 }
 
@@ -277,6 +285,9 @@ export function buildReport(source: ReportSource): ReportModel {
       Quality: source.settings.quality,
       Format: source.settings.format,
       Dimension: source.settings.dimension,
+      ...(source.settings.hideFaces === undefined
+        ? {}
+        : { 'Hide faces': source.settings.hideFaces }),
     },
     Failed: source.failures.map((failure) => ({
       file: reportPath(failure.file),
@@ -346,6 +357,9 @@ export function serializeReport(report: ReportModel): string {
     `  Quality: ${scalar(report.Settings.Quality)}`,
     `  Format: ${scalar(report.Settings.Format)}`,
     `  Dimension: ${scalar(report.Settings.Dimension)}`,
+    ...(report.Settings['Hide faces'] === undefined
+      ? []
+      : [`  Hide faces: ${scalar(report.Settings['Hide faces'])}`]),
     '',
     ...listSection('Failed', report.Failed, issueLines),
     '',

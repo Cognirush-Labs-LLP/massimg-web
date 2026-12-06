@@ -59,6 +59,14 @@ export interface ImageRecord {
   frameCount: number | null
   hasTransparency: boolean | null
   edit: EditRecord | null
+  /**
+   * Hide Faces' mask boxes, normalized to the decoded, orientation-corrected image and already
+   * enlarged. Not clamped: a face cut off by the frame has a box that runs past the edge, and its
+   * ellipse must be fitted to the whole box (`pipeline/stages/mask.ts`). Absent until the image has
+   * been scanned; an empty array means scanned and no face found. Kept outside `edit`, because a
+   * non-null `edit` changes sizing and pass-through.
+   */
+  faces?: NormalisedRect[]
   /** Store mutations keep `failure` and `skipReason` mutually exclusive for this status. */
   status: 'ready' | 'failed' | 'skipped'
   failure: FailureReason | null
@@ -94,7 +102,11 @@ export interface ResolvedSettings {
   sourceFormat: Format
   isAnimated: boolean
   alpha: AlphaHandling
+  /** Hide Faces. Absent when the option is off or the source is animated. */
+  faceMask?: FaceMaskStyle
 }
+
+export type FaceMaskStyle = 'blur' | 'smiley'
 
 export interface Job {
   /** Omitted by existing callers; omission is the ordinary encode operation. */
@@ -112,6 +124,11 @@ export interface Job {
    * stages produce, so this is the one place a resolution-time caveat can still reach the report.
    */
   caveats?: Caveat[]
+  /**
+   * The image's stored mask boxes. Absent while `faceMask` is set, the worker detects them itself
+   * and returns them on the output (`OutputJobResult.faces`), which is how a run gets its boxes.
+   */
+  faces?: NormalisedRect[]
 }
 
 export interface JpegRecoveryJob {
@@ -119,6 +136,7 @@ export interface JpegRecoveryJob {
   imageId: ImageId
   source: Uint8Array
   edit: EditRecord | null
+  faces?: NormalisedRect[]
   /** Already resolved as JPEG, including its alpha-fill decision. */
   settings: ResolvedSettings
 }
@@ -128,6 +146,7 @@ export interface DimensionRecoveryJob {
   imageId: ImageId
   source: Uint8Array
   edit: EditRecord | null
+  faces?: NormalisedRect[]
   settings: ResolvedSettings
   targetBytes: number
   /** The ordinary size search's initial miss, used to seed the first smaller-dimension estimate. */
@@ -136,7 +155,14 @@ export interface DimensionRecoveryJob {
   height: number
 }
 
-export type PipelineJob = Job | JpegRecoveryJob | DimensionRecoveryJob
+/** Finds Hide Faces' mask boxes. Never superseded by a later job for the same image. */
+export interface DetectFacesJob {
+  kind: 'detect-faces'
+  imageId: ImageId
+  source: Uint8Array
+}
+
+export type PipelineJob = Job | JpegRecoveryJob | DimensionRecoveryJob | DetectFacesJob
 
 export type OriginalKeptReason = 'already-within-size-target' | 'encoded-not-smaller'
 
@@ -150,3 +176,4 @@ export type Caveat =
   | { kind: 'png-quantized' }
   | { kind: 'colour-converted' }
   | { kind: 'auxiliary-images-dropped' }
+  | { kind: 'no-faces-found' }

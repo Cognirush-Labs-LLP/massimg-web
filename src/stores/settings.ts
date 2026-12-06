@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import type { FormatSetting } from '@/domain/format'
-import type { BatchSettings, QualitySetting } from '@/domain/job'
+import type { BatchSettings, HideFacesSetting, QualitySetting } from '@/domain/job'
 import type { BatchDimension } from '@/domain/types'
 
 /**
@@ -36,12 +36,15 @@ export const useSettingsStore = defineStore('settings', () => {
   // WebP rather than losing its animation; unchecking it takes the first frame instead.
   const animatedAsWebp = ref(true)
 
+  const hideFaces = ref<HideFacesSetting>('off')
+
   const batch = computed<BatchSettings>(() => ({
     quality: quality.value,
     dimension: dimension.value,
     format: format.value,
     animatedAsWebp: animatedAsWebp.value,
+    hideFaces: hideFaces.value,
   }))
 
-  return { quality, dimension, format, animatedAsWebp, batch }
+  return { quality, dimension, format, animatedAsWebp, hideFaces, batch }
 })

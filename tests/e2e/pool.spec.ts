@@ -541,6 +541,75 @@ test('a superseded job that never started is dropped before it reaches a worker'
   expect(result.settled.discarded).toBe(0)
 })
 
+test('a face scan neither supersedes nor is superseded by encodes of the same image', async ({
+  page,
+}) => {
+  await page.goto('/')
+
+  const result = await page.evaluate(
+    async ({ poolPath }) => {
+      const mod = await import(/* @vite-ignore */ poolPath)
+      const instance = mod.createWorkerPool({ size: 1, workerFactory: makeProbeFactory() })
+      const scan = (delayMs: number) => ({
+        kind: 'detect-faces',
+        imageId: 'img-faces',
+        source: new Uint8Array([delayMs & 255, (delayMs >> 8) & 255]),
+      })
+
+      const outcomesOf = (handles: { done: Promise<{ outcome: string }> }[]) =>
+        Promise.all(handles.map((handle) => handle.done.then((value) => value.outcome)))
+
+      // An encode in flight, then a scan of the same image: the encode must still complete.
+      const encode = instance.run(makeJob('img-faces', 80))
+      await waitFor(() => (instance.stats() as Stats).active === 1)
+      const encodeFirst = await outcomesOf([encode, instance.run(scan(20))])
+
+      // A scan in flight, then a settings change's encode: the scan's boxes must still arrive.
+      const inFlight = instance.run(scan(80))
+      await waitFor(() => (instance.stats() as Stats).active === 1)
+      const scanFirst = await outcomesOf([inFlight, instance.run(makeJob('img-faces', 20))])
+
+      instance.destroy()
+      return [...encodeFirst, ...scanFirst]
+    },
+    { poolPath: POOL_MODULE_PATH },
+  )
+
+  expect(result).toEqual(['completed', 'completed', 'completed', 'completed'])
+})
+
+test('dropIfQueued drops a queued job but leaves one already in a worker alone', async ({
+  page,
+}) => {
+  await page.goto('/')
+
+  const result = await page.evaluate(
+    async ({ poolPath }) => {
+      const mod = await import(/* @vite-ignore */ poolPath)
+      const instance = mod.createWorkerPool({ size: 1, workerFactory: makeProbeFactory() })
+
+      const running = instance.run(makeJob('img-a', 80))
+      await waitFor(() => (instance.stats() as Stats).active === 1)
+      const queued = instance.run(makeJob('img-b', 20))
+
+      const dropped = [instance.dropIfQueued(queued.token), instance.dropIfQueued(running.token)]
+      const outcomes = await Promise.all(
+        [running, queued].map((handle: { done: Promise<{ outcome: string }> }) =>
+          handle.done.then((value) => value.outcome),
+        ),
+      )
+      const settled = instance.stats() as Stats
+      instance.destroy()
+      return { dropped, outcomes, started: settled.started }
+    },
+    { poolPath: POOL_MODULE_PATH },
+  )
+
+  expect(result.dropped).toEqual([true, false])
+  expect(result.outcomes).toEqual(['completed', 'cancelled'])
+  expect(result.started).toBe(1)
+})
+
 test('terminate and respawn interrupts a job and the pool keeps working (R-X29)', async ({
   page,
 }) => {

@@ -11,6 +11,7 @@ import type {
   EncodableFormat,
   FailureReason,
   ImageId,
+  NormalisedRect,
   PipelineJob,
   Rgba,
   OriginalKeptReason,
@@ -65,6 +66,11 @@ export interface OutputJobResult {
     | { kind: 'optimized-original' }
   /** The report's caveat list (§4). Empty for `intent: 'preview'`, which returns bytes and size only. */
   caveats: Caveat[]
+  /**
+   * Hide Faces' mask boxes this output was made with, detected in this job when it arrived without
+   * any, so the caller can store them on the image. Absent when Hide Faces does not apply.
+   */
+  faces?: NormalisedRect[]
 }
 
 export interface SizeTargetUnreachableResult {
@@ -91,8 +97,18 @@ export interface DimensionRecoveryResult {
   } | null
 }
 
+/** A `detect-faces` job's mask boxes, ready to store on the image (`ImageRecord.faces`). */
+export interface FacesResult {
+  kind: 'faces'
+  boxes: NormalisedRect[]
+}
+
 export type JobResult =
-  OutputJobResult | SizeTargetUnreachableResult | JpegRecoveryResult | DimensionRecoveryResult
+  | OutputJobResult
+  | SizeTargetUnreachableResult
+  | JpegRecoveryResult
+  | DimensionRecoveryResult
+  | FacesResult
 
 export type WorkerRequest =
   | { kind: 'run'; token: JobToken; job: PipelineJob }
@@ -113,6 +129,8 @@ export type WorkerRequest =
    * landing afterwards shares the same memoised promise inside `ensureImageMagick()`.
    */
   | { kind: 'warm' }
+  /** Pre-loads Hide Faces' detector when the option is turned on. Fire-and-forget, like `warm`. */
+  | { kind: 'warm-faces' }
   /**
    * The codec budget for this worker's device class. The pool posts it first, before any `warm` or
    * `run`, because ImageMagick reads it once while it initialises.

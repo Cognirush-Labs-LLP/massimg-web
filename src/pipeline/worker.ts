@@ -60,6 +60,12 @@ scope.addEventListener('message', (event) => {
     return
   }
 
+  if (message.kind === 'warm-faces') {
+    // Fire-and-forget: a failed preload is retried by the first scan, which reports its own error.
+    import('./stages/faces').then((faces) => faces.initFaceDetector()).catch(() => undefined)
+    return
+  }
+
   const { token, job } = message
 
   // Checked before starting each job, which is the whole of the worker's cancellation duty (§5.3).

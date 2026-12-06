@@ -141,6 +141,7 @@ describe('dimension rule and edits', () => {
     dimension,
     format: 'jpeg',
     animatedAsWebp: true,
+    hideFaces: 'off',
   })
 
   function outputSize(

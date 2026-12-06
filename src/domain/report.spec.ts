@@ -141,6 +141,17 @@ describe('report model and YAML serialization', () => {
     expect(report.Summary.Saved).toBe('0.00 B (0.0%)')
   })
 
+  it('writes the Hide faces setting only when it was on, and round-trips it', () => {
+    const report = buildReport({
+      ...fixtureRun,
+      settings: { ...fixtureRun.settings, hideFaces: 'Blur faces' },
+    })
+
+    expect(serializeReport(report)).toContain('  Hide faces: "Blur faces"\n')
+    expect(load(serializeReport(report))).toEqual(report)
+    expect(serializeReport(buildReport(fixtureRun))).not.toContain('Hide faces')
+  })
+
   it('keeps exact byte fields on summary totals only', () => {
     const source = {
       ...fixtureRun,
@@ -188,7 +199,7 @@ describe('report model and YAML serialization', () => {
 })
 
 describe('the closed R-X46 caveat set', () => {
-  it('formats all nine and only the nine caveat variants', () => {
+  it('formats all ten and only the ten caveat variants', () => {
     expect(caveatFixtures.map(formatCaveat)).toEqual([
       'Transparency flattened to white; output format has no alpha channel',
       'Animation substituted; output written as WebP because the chosen format cannot animate',
@@ -199,6 +210,7 @@ describe('the closed R-X46 caveat set', () => {
       'PNG quantized; PNG was not written losslessly',
       'Colour converted to sRGB; output format could not carry the source colour information',
       'Auxiliary images dropped; only the primary image was processed',
+      'Hide faces: no faces found',
     ])
   })
 
@@ -301,6 +313,7 @@ describe('real-run formatters (T41)', () => {
         quality: { kind: 'quality', value: 70 },
         format: 'dont-change',
         dimension: { kind: 'original' },
+        hideFaces: 'off',
       }).quality,
     ).toBe(70)
     expect(
@@ -308,6 +321,7 @@ describe('real-run formatters (T41)', () => {
         quality: { kind: 'size', targetBytes: 512_000 },
         format: 'dont-change',
         dimension: { kind: 'original' },
+        hideFaces: 'off',
       }).quality,
     ).toBe('Target size 512.00 KB')
   })
@@ -318,6 +332,7 @@ describe('real-run formatters (T41)', () => {
         quality: { kind: 'quality', value: 70 },
         format: 'dont-change',
         dimension: { kind: 'original' },
+        hideFaces: 'off',
       }).format,
     ).toBe('Original formats')
     expect(
@@ -325,6 +340,7 @@ describe('real-run formatters (T41)', () => {
         quality: { kind: 'quality', value: 70 },
         format: 'webp',
         dimension: { kind: 'original' },
+        hideFaces: 'off',
       }).format,
     ).toBe('WEBP')
   })
@@ -333,6 +349,7 @@ describe('real-run formatters (T41)', () => {
     const base = {
       quality: { kind: 'quality', value: 70 } as const,
       format: 'dont-change' as const,
+      hideFaces: 'off' as const,
     }
     expect(describeReportSettings({ ...base, dimension: { kind: 'original' } }).dimension).toBe(
       'Original size',
@@ -349,6 +366,18 @@ describe('real-run formatters (T41)', () => {
       describeReportSettings({ ...base, dimension: { kind: 'fixed-height', pixels: 600 } })
         .dimension,
     ).toBe('Fixed height, 600 px')
+  })
+
+  it('names Hide faces only when it was on', () => {
+    const base = {
+      quality: { kind: 'quality', value: 70 } as const,
+      format: 'dont-change' as const,
+      dimension: { kind: 'original' } as const,
+    }
+    expect(describeReportSettings({ ...base, hideFaces: 'off' })).not.toHaveProperty('hideFaces')
+    expect(describeReportSettings({ ...base, hideFaces: 'blur' }).hideFaces).toBe('Blur faces')
+    expect(describeReportSettings({ ...base, hideFaces: 'smiley' }).hideFaces).toBe('Draw smiley')
+    expect(formatCaveat({ kind: 'no-faces-found' })).toBe('Hide faces: no faces found')
   })
 
   it('formats a run timestamp as locale-independent YYYY-MM-DD HH:MM:SS', () => {

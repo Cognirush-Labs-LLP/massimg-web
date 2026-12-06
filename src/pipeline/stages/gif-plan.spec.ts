@@ -25,6 +25,7 @@ const BATCH: BatchSettings = {
   dimension: { kind: 'original' },
   format: 'gif',
   animatedAsWebp: true,
+  hideFaces: 'off',
 }
 
 function gifQuality(slider: number): QualitySettings {

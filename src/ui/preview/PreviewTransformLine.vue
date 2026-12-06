@@ -14,6 +14,8 @@ import type { TransformLine } from './transform-line'
 const props = defineProps<{
   line: TransformLine
   outputSelection?: OutputJobResult['selection'] | null
+  /** Faces Hide Faces masked in the shown result; `null` when the option does not apply. */
+  facesFound?: number | null
 }>()
 
 const FORMAT_DISPLAY_NAME: Record<EncodableFormat, string> = {
@@ -150,6 +152,9 @@ const outputSelectionNote = computed(() => {
     </p>
     <p v-if="outputSelectionNote" class="note" data-testid="preview-output-selection-note">
       {{ outputSelectionNote }}
+    </p>
+    <p v-if="facesFound === 0" class="note" data-testid="preview-no-faces-note">
+      {{ t('preview.transform.noFacesFound') }}
     </p>
   </div>
 </template>

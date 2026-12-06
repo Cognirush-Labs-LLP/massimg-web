@@ -51,6 +51,7 @@ const settings = computed<BatchSettings>(() => ({
   dimension: settingsStore.dimension,
   format: settingsStore.format,
   animatedAsWebp: settingsStore.animatedAsWebp,
+  hideFaces: settingsStore.hideFaces,
 }))
 
 const encode = usePreviewEncode({
@@ -265,6 +266,7 @@ onBeforeUnmount(() => {
       v-if="transformLine"
       :line="transformLine"
       :output-selection="encode.outputSelection.value"
+      :faces-found="encode.facesFound.value"
     />
 
     <section
@@ -367,6 +369,7 @@ onBeforeUnmount(() => {
       :original-unrenderable="encode.originalUnrenderable.value"
       :error="encode.error.value"
       :placeholder-sizes="placeholderSizes"
+      :finding-faces="encode.findingFaces.value"
       @retry="encode.retry()"
       @original-unrenderable="encode.reportOriginalUnrenderable()"
     />

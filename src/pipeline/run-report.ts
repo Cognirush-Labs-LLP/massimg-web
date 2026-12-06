@@ -73,6 +73,7 @@ export function buildRunReportEntry(): { path: string; bytes: Uint8Array } {
       quality: settingsStore.quality,
       dimension: settingsStore.dimension,
       format: settingsStore.format,
+      hideFaces: settingsStore.hideFaces,
     }),
     successes,
     failures,

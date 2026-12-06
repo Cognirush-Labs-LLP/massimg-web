@@ -534,6 +534,36 @@
     "control": "Warning-coloured hint text beneath the checkbox, with an icon so colour is not the only signal. Not interactive.",
     "maxLength": 90
   },
+  "panel.additional.toggle": {
+    "situation": "At the bottom of the side panel, below the Format section. Expands in place to show less common options (currently only Hide faces).",
+    "control": "Link-styled button with a chevron; toggles the section open and closed.",
+    "maxLength": 30
+  },
+  "panel.additional.hideFaces": {
+    "situation": "Label of the checkbox that turns on face hiding: faces found in each still image are blurred or covered by a smiley before saving.",
+    "control": "Checkbox label.",
+    "maxLength": 30
+  },
+  "panel.additional.hideFacesStyle": {
+    "situation": "Group name for the two ways of hiding faces (Blur face, Draw smiley). Not shown on screen; read out by screen readers for the group.",
+    "control": "Visually hidden legend of a radio group.",
+    "maxLength": 40
+  },
+  "panel.additional.blurFace": {
+    "situation": "Option: faces are hidden with a strong blur. The default.",
+    "control": "Radio button label.",
+    "maxLength": 25
+  },
+  "panel.additional.drawSmiley": {
+    "situation": "Option: faces are covered with a drawn yellow smiley face.",
+    "control": "Radio button label.",
+    "maxLength": 25
+  },
+  "panel.additional.stillOnly": {
+    "situation": "Short qualifier right after the \"Hide faces\" checkbox label, on the same line: the option only works on still images; animated images (GIF, animated WebP or PNG) are saved without hiding faces. Keep it short so it fits beside the label in the narrow side panel.",
+    "control": "Smaller, muted text inside the checkbox label. Not interactive.",
+    "maxLength": 35
+  },
   "action.meta.multiOriginal": {
     "situation": "Primary action meta line (Functional Design §4.4, R-A2, R-F4) for a batch of more than one image with the format setting on 'Don’t change'. {count} is the batch size. Shown beneath the Compress button's label, states facts only — never an estimated output size.",
     "control": "Small mono meta text under the primary button. Exact wording per docs/ui-design.md §10 example: '6 images · Original formats · ZIP'. 'Original formats' itself is not re-translated here — it's baked into this template rather than composed from panel.format.optionDontChange, since R-L5 forbids building a sentence by concatenating two translated fragments.",
@@ -567,6 +597,11 @@
   "preview.frame.creating": {
     "situation": "Shown beside an animated progress indicator in the Preview frame, in place of the compressed image, while a real encode of the current image is running (R-P1). Also appears on every settings change, because the previous result is discarded at that moment rather than left on screen as a stale picture (R-B1). Announced to assistive technology as a live status (R-K5).",
     "control": "Status text centred in the stage frame. Not interactive.",
+    "maxLength": 30
+  },
+  "preview.frame.findingFaces": {
+    "situation": "Shown instead of \"Creating preview…\" while the app looks for faces in the current image, before it can make the preview with those faces hidden. Can take several seconds. Announced to assistive technology as a live status.",
+    "control": "Status text centered in the stage frame, beside an animated progress indicator. Not interactive.",
     "maxLength": 30
   },
   "preview.frame.ready": {
@@ -728,6 +763,11 @@
     "situation": "Shown after a measured PNG/APNG Preview result uses the source file's losslessly optimized bytes instead of the ordinary encoded candidate. This is not called Original kept because the optimizer changed the container bytes.",
     "control": "Small muted result note under the transform line. Not interactive.",
     "maxLength": 60
+  },
+  "preview.transform.noFacesFound": {
+    "situation": "Shown under the transform line when Hide faces is on and no face was found in this image, so nothing was hidden.",
+    "control": "Small muted result note under the transform line. Not interactive.",
+    "maxLength": 40
   },
   "preview.toolbar.back": {
     "situation": "Preview toolbar action returning to the Gallery with the batch and settings intact (Functional Design §3.1's transition table, docs/ui-design.md §11). Prefixed with a literal \"‹\" as a back-navigation glyph, matching the stepper's own chevron style, so the label stays short.",

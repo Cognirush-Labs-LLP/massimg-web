@@ -56,7 +56,7 @@ export interface Candidate extends FaceBox {
 export const PASS_LONG_EDGES = [320, 640, 1280, 1920, 2560] as const
 
 /**
- * The largest upscale the 2026-12-06 measurement covered; beyond it the detector's behaviour is
+ * The largest upscale the 2026-12-06 measurement covered; beyond it the detector's behavior is
  * unmeasured.
  */
 export const MAX_UPSCALE = 4

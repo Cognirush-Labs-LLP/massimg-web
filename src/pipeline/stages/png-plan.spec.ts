@@ -33,6 +33,7 @@ const BATCH: BatchSettings = {
   dimension: { kind: 'original' },
   format: 'png',
   animatedAsWebp: true,
+  hideFaces: 'off',
 }
 
 function pngQuality(slider: number): QualitySettings {

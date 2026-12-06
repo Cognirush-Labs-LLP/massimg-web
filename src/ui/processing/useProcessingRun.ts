@@ -32,6 +32,7 @@ import { useBatchStore } from '@/stores/batch'
 import { useRunStore } from '@/stores/run'
 import { useSettingsStore } from '@/stores/settings'
 import { useUiStore } from '@/stores/ui'
+import { storeFaces } from '@/ui/faces/faces-service'
 import { getProcessingPool } from './processing-pool'
 
 export interface QuotaRejection {
@@ -231,6 +232,13 @@ export function useProcessingRun(): ProcessingRunState {
     // is the one that exists today) into the report — `executeJob`'s `caveatsForRun` only merges
     // these for `intent: 'run'`, and dropping them here would silently lose them, unlike Preview's
     // own job construction, where `intent: 'preview'` makes the omission harmless.
+    // Hide Faces: boxes Preview already stored are reused; otherwise the encode detects them itself
+    // and returns them. A separate scan per image would queue every scan ahead of every encode, so
+    // nothing would finish until the whole batch had been scanned. Read off the live record, which
+    // Preview may have filled since the run's snapshot was taken.
+    const stored = batchStore.images.find((candidate) => candidate.id === image.id)?.faces
+    const faces = resolution.settings.faceMask === undefined || !stored ? undefined : toRaw(stored)
+
     const job: Job = {
       imageId: image.id,
       source,
@@ -238,12 +246,22 @@ export function useProcessingRun(): ProcessingRunState {
       settings: resolution.settings,
       intent: 'run',
       caveats: resolution.caveats,
+      ...(faces ? { faces } : {}),
     }
 
     const outcome = await pool.run(job).done
 
     if (generation !== expected) {
       return
+    }
+
+    if (
+      faces === undefined &&
+      outcome.outcome === 'completed' &&
+      outcome.result.kind === 'output' &&
+      outcome.result.faces !== undefined
+    ) {
+      storeFaces(image.id, outcome.result.faces)
     }
 
     try {
@@ -281,6 +299,7 @@ export function useProcessingRun(): ProcessingRunState {
       dimension: toRaw(settingsStore.dimension),
       format: settingsStore.format,
       animatedAsWebp: settingsStore.animatedAsWebp,
+      hideFaces: settingsStore.hideFaces,
     }
 
     // Resolved once, up front, in batch order — not lazily per image as before T40. Naming must

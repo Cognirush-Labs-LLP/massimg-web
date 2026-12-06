@@ -5,8 +5,10 @@ import type {
   Caveat,
   EditRecord,
   EncodableFormat,
+  FaceMaskStyle,
   Format,
   ImageRecord,
+  NormalisedRect,
   BatchDimension,
   ResolvedDimension,
   ResolvedQuality,
@@ -23,7 +25,11 @@ export interface BatchSettings {
   format: FormatSetting
   /** What an animated source does when the chosen format cannot animate: WebP, or its first frame. */
   animatedAsWebp: boolean
+  /** Hide Faces under Additional options. Animated sources ignore it. */
+  hideFaces: HideFacesSetting
 }
+
+export type HideFacesSetting = 'off' | FaceMaskStyle
 
 /** Familiar lower output edges offered beside a measured dimension recovery, smallest first. */
 export const RECOVERY_STANDARD_EDGES = [
@@ -218,6 +224,9 @@ export function resolveSettings(image: SettingsImage, batch: BatchSettings): Set
       alpha: supportsAlpha(format.format)
         ? { kind: 'preserve' }
         : { kind: 'flatten', background: opaque(background ?? OPAQUE_WHITE) },
+      // Keyed on the source, not the output: an animated source saved as its first frame is still
+      // left unmasked, so the option has one rule the panel's note can state.
+      ...(batch.hideFaces !== 'off' && !image.isAnimated ? { faceMask: batch.hideFaces } : {}),
     },
     caveats: format.caveats,
   }
@@ -267,7 +276,8 @@ export function animationOutcome(
  * This is R-X45's test, shared by R-Q2 and R-X24: the original may only be returned when
  * returning it gives the user what they asked for. A format change, an actual dimension change, a
  * rotation or a crop all mean the source does not satisfy the request, however small it is, and
- * the search runs normally.
+ * the search runs normally. So does a face to hide: returning the unmasked source would undo the
+ * mask. Under Hide Faces only a scan that found nothing (`faces` empty) leaves the source eligible.
  *
  * It lives here rather than in the pipeline so both decisions use the same definition.
  */
@@ -275,10 +285,12 @@ export function requestIsSatisfiedBySource(
   settings: ResolvedSettings,
   edit: EditRecord | null,
   sourceSize: PixelSize | null,
+  faces?: readonly NormalisedRect[],
 ): boolean {
   return (
     settings.format === settings.sourceFormat &&
     edit === null &&
+    (settings.faceMask === undefined || faces?.length === 0) &&
     (settings.dimension.kind === 'original' ||
       (sourceSize !== null && !needsResize(sourceSize, settings.dimension)))
   )

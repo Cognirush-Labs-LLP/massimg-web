@@ -21,7 +21,12 @@ let modulePromise: Promise<FaceDetectWasmModule> | null = null
 
 function loadModule(): Promise<FaceDetectWasmModule> {
   if (!modulePromise) {
-    modulePromise = createFaceDetectModule()
+    // A failed load (the .wasm fetch dropped) is forgotten, so the next use retries rather than
+    // failing for the rest of the worker's life.
+    modulePromise = createFaceDetectModule().catch((error: unknown) => {
+      modulePromise = null
+      throw error
+    })
   }
   return modulePromise
 }

@@ -31,6 +31,7 @@ import type {
   ImageRecord,
   JpegRecoveryJob,
   Job,
+  NormalisedRect,
 } from '@/domain/types'
 import type {
   DimensionRecoveryResult,
@@ -40,6 +41,7 @@ import type {
   SizeTargetUnreachableResult,
 } from '@/pipeline/protocol'
 import { getSourceFile } from '@/platform/source-files'
+import { dropQueuedScans, ensureFaces, storeFaces } from '@/ui/faces/faces-service'
 import { getPreviewPool } from './preview-pool'
 
 /** Technical Design §5.3: "Debounce interval: 1000 ms after the last input event." */
@@ -90,6 +92,10 @@ export interface PreviewEncodeState {
   recoveryPhase: Ref<'idle' | 'checking' | 'done'>
   jpegSuggestion: Ref<JpegRecoveryResult['suggestion']>
   dimensionSuggestion: Ref<DimensionRecoveryResult['suggestion']>
+  /** Hide Faces is scanning this image before its encode; the frame says so instead of "Creating". */
+  findingFaces: Ref<boolean>
+  /** Faces the shown result has masked; `null` when Hide Faces does not apply to the image. */
+  facesFound: Ref<number | null>
   /** §10's retry, beside the inline error. */
   retry: () => void
   /** Called by the frame when the Original tab's `<img>` raises `error`. */
@@ -129,6 +135,8 @@ export function usePreviewEncode(options: PreviewEncodeOptions): PreviewEncodeSt
   const jpegSuggestion = ref<JpegRecoveryResult['suggestion']>(null)
   const dimensionSuggestion = ref<DimensionRecoveryResult['suggestion']>(null)
   const regenerateToken = ref(0)
+  const findingFaces = ref(false)
+  const facesFound = ref<number | null>(null)
 
   let debounceTimer: ReturnType<typeof setTimeout> | null = null
   /**
@@ -153,6 +161,10 @@ export function usePreviewEncode(options: PreviewEncodeOptions): PreviewEncodeSt
 
     compressedBytes.value = null
     outputSelection.value = null
+    facesFound.value = null
+    // Also cleared here so a superseded scan (option turned off, image changed) does not keep the
+    // frame saying "Finding faces" through the next request's debounce.
+    findingFaces.value = false
     unreachable.value = null
     recoveryPhase.value = 'idle'
     jpegSuggestion.value = null
@@ -198,6 +210,7 @@ export function usePreviewEncode(options: PreviewEncodeOptions): PreviewEncodeSt
     settings: BatchSettings,
     resolution: Extract<ReturnType<typeof resolveSettings>, { kind: 'resolved' }>,
     miss: SizeTargetUnreachableResult,
+    faces: NormalisedRect[] | undefined,
   ): Promise<void> {
     if (!options.allowRecovery.value || image.isAnimated) {
       recoveryPhase.value = 'done'
@@ -219,6 +232,7 @@ export function usePreviewEncode(options: PreviewEncodeOptions): PreviewEncodeSt
             source,
             edit: image.edit,
             settings: jpeg.settings,
+            ...(faces ? { faces } : {}),
           }
           const outcome = await pool.run(job).done
 
@@ -246,6 +260,7 @@ export function usePreviewEncode(options: PreviewEncodeOptions): PreviewEncodeSt
         source,
         edit: image.edit,
         settings: resolution.settings,
+        ...(faces ? { faces } : {}),
         targetBytes: miss.targetBytes,
         achievedBytes: miss.achievedBytes,
         width: miss.width,
@@ -292,11 +307,13 @@ export function usePreviewEncode(options: PreviewEncodeOptions): PreviewEncodeSt
     // single `toRaw` per entry point is enough to make everything reachable from these raw objects
     // plain data, with no need to walk the structure by hand.
     const image = toRaw(liveImage)
+    dropQueuedScans(pool, image.id)
     const settings: BatchSettings = {
       quality: toRaw(options.settings.value.quality),
       dimension: toRaw(options.settings.value.dimension),
       format: options.settings.value.format,
       animatedAsWebp: options.settings.value.animatedAsWebp,
+      hideFaces: options.settings.value.hideFaces,
     }
 
     const resolution = resolveSettings(image, settings)
@@ -322,12 +339,26 @@ export function usePreviewEncode(options: PreviewEncodeOptions): PreviewEncodeSt
       return
     }
 
+    let faces: NormalisedRect[] | undefined
+
+    if (resolution.settings.faceMask !== undefined) {
+      // Read off the live record: the scan stores its boxes there, and this snapshot predates it.
+      findingFaces.value = options.image.value?.faces === undefined
+      faces = (await ensureFaces(image.id, source, pool)) ?? undefined
+
+      // A newer request owns `findingFaces` now; the watcher already cleared it for that one.
+      if (generation !== expected) return
+
+      findingFaces.value = false
+    }
+
     const job: Job = {
       imageId: image.id,
       source,
       edit: image.edit,
       settings: resolution.settings,
       intent: 'preview',
+      ...(faces ? { faces } : {}),
     }
     const outcome = await pool.run(job).done
 
@@ -340,7 +371,7 @@ export function usePreviewEncode(options: PreviewEncodeOptions): PreviewEncodeSt
         releaseCompressed()
         unreachable.value = outcome.result
         phase.value = 'unreachable'
-        void runRecovery(expected, image, settings, resolution, outcome.result)
+        void runRecovery(expected, image, settings, resolution, outcome.result, faces)
         return
       }
 
@@ -362,6 +393,12 @@ export function usePreviewEncode(options: PreviewEncodeOptions): PreviewEncodeSt
       compressedUrl.value = URL.createObjectURL(blob)
       compressedBytes.value = outcome.result.bytes.byteLength
       outputSelection.value = outcome.result.selection
+      // From the result rather than `faces`: when the scan did not complete, the encode detected
+      // for itself and returns what it found.
+      facesFound.value = outcome.result.faces?.length ?? null
+      if (faces === undefined && outcome.result.faces !== undefined) {
+        storeFaces(image.id, outcome.result.faces)
+      }
       phase.value = 'ready'
       return
     }
@@ -487,6 +524,8 @@ export function usePreviewEncode(options: PreviewEncodeOptions): PreviewEncodeSt
     jpegSuggestion,
     dimensionSuggestion,
     regenerateToken,
+    findingFaces,
+    facesFound,
     retry: () => {
       void runEncode()
     },

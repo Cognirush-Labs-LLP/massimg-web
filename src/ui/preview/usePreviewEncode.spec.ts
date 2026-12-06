@@ -64,6 +64,7 @@ function batchSettings(overrides: Partial<BatchSettings> = {}): BatchSettings {
     dimension: { kind: 'original' },
     format: 'dont-change',
     animatedAsWebp: true,
+    hideFaces: 'off',
     ...overrides,
   }
 }

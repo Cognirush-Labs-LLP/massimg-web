@@ -21,7 +21,9 @@ pass-through path that returns the source file unchanged (BL-001).
 To decide when taken up:
 
 - Masking must count as an edit, so pass-through and the keep-the-original-if-smaller rule (P5)
-  can never return the unmasked source.
+  can never return the unmasked source. Done: `requestIsSatisfiedBySource` refuses the source for
+  an image with a face to mask, so a masked result is always re-encoded and its metadata stripped.
+  An image where no face was found can still be passed through with its metadata.
 - Whether to regenerate the embedded thumbnail from the masked output or drop every embedded
   preview. Regenerating keeps file-browser previews working, but has to find every preview location
   across formats. Dropping is simpler and certain, but must be stated to the user (P1). Look for a

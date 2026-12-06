@@ -71,13 +71,24 @@ export function useFocusTrap(options: UseFocusTrapOptions): void {
       if (currentIndex <= 0) {
         event.preventDefault()
         last.focus()
+        return
       }
     } else {
       if (currentIndex === -1 || currentIndex === elements.length - 1) {
         event.preventDefault()
         first.focus()
+        return
       }
     }
+
+    // WebKit's native Tab order visits only form controls, so a Tab that is not at a boundary of
+    // this list can still be the last native stop and carry focus out of the container. Once the
+    // browser has moved focus, pull it back to the end it wrapped past.
+    setTimeout(() => {
+      if (active.value && !root.contains(document.activeElement)) {
+        ;(event.shiftKey ? last : first).focus()
+      }
+    }, 0)
   }
 
   watch(

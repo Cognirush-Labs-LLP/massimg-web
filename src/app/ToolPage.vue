@@ -75,6 +75,7 @@ const primaryActionMeta = computed(() => {
     dimension: settingsStore.dimension,
     format: settingsStore.format,
     animatedAsWebp: settingsStore.animatedAsWebp,
+    hideFaces: settingsStore.hideFaces,
   })
 
   if (summary.kind === 'empty') {

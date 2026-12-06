@@ -41,3 +41,5 @@ export async function detectFaces(image: PixelBuffer): Promise<FaceBox[]> {
 
   return mergeCandidates(candidates)
 }
+
+export { initFaceDetector } from '../codecs/face-detector'

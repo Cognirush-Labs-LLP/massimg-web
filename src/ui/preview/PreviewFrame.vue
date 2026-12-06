@@ -61,6 +61,8 @@ const props = defineProps<{
    * actually loaded.
    */
   placeholderSizes: { original: PixelSize; compressed: PixelSize } | null
+  /** Hide Faces is scanning before the encode; the waiting message names it. */
+  findingFaces?: boolean
 }>()
 
 const emit = defineEmits<{ retry: []; 'original-unrenderable': [] }>()
@@ -401,11 +403,14 @@ const retryable = computed(() => props.error !== null && props.error.kind !== 'a
 
 const showsError = computed(() => !showsOriginal.value && props.phase === 'error')
 const showsCreating = computed(() => !showsOriginal.value && props.phase === 'encoding')
+const creatingMessage = computed(() =>
+  t(props.findingFaces ? 'preview.frame.findingFaces' : 'preview.frame.creating'),
+)
 
 /** R-K5: the encode starting, finishing or failing is otherwise a purely visual change. */
 const announcement = computed(() => {
   if (props.phase === 'encoding') {
-    return t('preview.frame.creating')
+    return creatingMessage.value
   }
 
   if (props.phase === 'ready') {
@@ -748,7 +753,7 @@ defineExpose({
       <LoadingStatus
         v-if="showsCreating"
         class="frame-state"
-        :message="t('preview.frame.creating')"
+        :message="creatingMessage"
         data-testid="preview-creating"
       />
 

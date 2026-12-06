@@ -107,6 +107,11 @@ export interface WorkerPool {
    */
   warm(): void
   /**
+   * Loads Hide Faces' detector in every worker this pool already has, or in a new one if it has
+   * none, so the first scan does not wait for the download. Fire-and-forget.
+   */
+  warmFaceDetector(): void
+  /**
    * R-X26. Nothing further is dispatched and every queued job resolves `cancelled`; jobs already in
    * a worker run to completion and deliver their results, so the wait is bounded by one image per
    * busy worker rather than by the rest of the batch.
@@ -119,6 +124,12 @@ export interface WorkerPool {
    * token is not in flight. This is the only true interrupt and costs a full codec re-init.
    */
   terminateJob(token: JobToken): boolean
+  /**
+   * Drops `token` if it is still queued, settling it `cancelled`; a job already in a worker is left
+   * to finish. Returns whether it was dropped. For work nothing supersedes, like a face scan of an
+   * image Preview has already left.
+   */
+  dropIfQueued(token: JobToken): boolean
   stats(): PoolStats
   /** Terminates every worker and settles every outstanding job. The pool is not reusable after this. */
   destroy(): void
@@ -422,8 +433,12 @@ export function createWorkerPool(options: WorkerPoolOptions = {}): WorkerPool {
         return { token, done }
       }
 
-      supersede(job.imageId)
-      latestByImage.set(job.imageId, token)
+      // A face scan is never superseded and supersedes nothing: it can take seconds, its boxes are
+      // stored for every later encode, and a quality change during it must not throw them away.
+      if (job.kind !== 'detect-faces') {
+        supersede(job.imageId)
+        latestByImage.set(job.imageId, token)
+      }
       live.set(token, entry)
       queue.push(entry)
       pump()
@@ -448,6 +463,20 @@ export function createWorkerPool(options: WorkerPoolOptions = {}): WorkerPool {
 
       const request: WorkerRequest = { kind: 'warm' }
       worker.postMessage(request)
+    },
+
+    warmFaceDetector() {
+      // Unlike `warm()`, allowed while cancelled: Preview leaves its pool cancelled between visits,
+      // and loading a module dispatches no job.
+      if (destroyed) {
+        return
+      }
+
+      const request: WorkerRequest = { kind: 'warm-faces' }
+      const live = slots.filter((slot) => slot.worker !== null)
+      for (const slot of live.length > 0 ? live : [slots[0]!]) {
+        ensureWorker(slot)?.postMessage(request)
+      }
     },
 
     cancel() {
@@ -482,6 +511,18 @@ export function createWorkerPool(options: WorkerPoolOptions = {}): WorkerPool {
       }
 
       terminate(entry, 'requested')
+      return true
+    },
+
+    dropIfQueued(token) {
+      const entry = live.get(token)
+      if (!entry || entry.settled || entry.slot !== null) {
+        return false
+      }
+
+      queue = queue.filter((candidate) => candidate !== entry)
+      retire(entry)
+      settle(entry, { token, imageId: entry.job.imageId, outcome: 'cancelled' })
       return true
     },
 
