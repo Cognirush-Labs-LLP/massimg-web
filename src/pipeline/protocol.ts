@@ -16,6 +16,7 @@ import type {
   Rgba,
   OriginalKeptReason,
 } from '@/domain/types'
+import type { Candidate } from './stages/faces-plan'
 
 declare const jobTokenBrand: unique symbol
 
@@ -97,10 +98,16 @@ export interface DimensionRecoveryResult {
   } | null
 }
 
-/** A `detect-faces` job's mask boxes, ready to store on the image (`ImageRecord.faces`). */
-export interface FacesResult {
-  kind: 'faces'
-  boxes: NormalisedRect[]
+/**
+ * A `detect-faces` job's detections in source pixels, unmerged: merging needs every orientation's,
+ * so the caller merges once all of an image's jobs are in.
+ */
+export interface FaceCandidatesResult {
+  kind: 'face-candidates'
+  candidates: Candidate[]
+  /** The decoded, orientation-corrected source's size, which the mask boxes are normalized to. */
+  width: number
+  height: number
 }
 
 export type JobResult =
@@ -108,7 +115,7 @@ export type JobResult =
   | SizeTargetUnreachableResult
   | JpegRecoveryResult
   | DimensionRecoveryResult
-  | FacesResult
+  | FaceCandidatesResult
 
 export type WorkerRequest =
   | { kind: 'run'; token: JobToken; job: PipelineJob }

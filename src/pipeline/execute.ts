@@ -126,7 +126,15 @@ function facesOf(job: Job): Pick<OutputJobResult, 'faces'> {
 }
 
 async function executeDetectFaces(job: DetectFacesJob): Promise<JobResult> {
-  return { kind: 'faces', boxes: await findMaskBoxes(await decodeSource(job.source)) }
+  const frame = await decodeSource(job.source)
+  const { detectCandidates } = await import('./stages/faces')
+  const image = { data: frame.pixels, width: frame.width, height: frame.height }
+  return {
+    kind: 'face-candidates',
+    candidates: await detectCandidates(image, job.rotations),
+    width: frame.width,
+    height: frame.height,
+  }
 }
 
 function caveatsForRun(job: Job, stage: Caveat[]): Caveat[] {

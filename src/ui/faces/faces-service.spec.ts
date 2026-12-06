@@ -4,19 +4,38 @@ import type { ImageId, PipelineJob } from '@/domain/types'
 import { imageRecordFixture } from '@/domain/types.fixtures'
 import type { JobOutcome, WorkerPool } from '@/pipeline/pool'
 import type { JobToken } from '@/pipeline/protocol'
+import { mergeCandidates, type Candidate } from '@/pipeline/stages/faces-plan'
+import { toMaskBoxes } from '@/pipeline/stages/mask'
 import { useBatchStore } from '@/stores/batch'
-import { dropQueuedScans, ensureFaces, pendingFaceScans, storeFaces } from './faces-service'
+import {
+  dropQueuedScans,
+  ensureFaces,
+  pendingFaceScans,
+  splitRotations,
+  storeFaces,
+} from './faces-service'
 
 const imageId = imageRecordFixture.id
 const source = new Uint8Array([1, 2, 3])
-const box = { x: 0.1, y: 0.2, width: 0.3, height: 0.4 }
+const SIZE = 200
+const face: Candidate = {
+  rotation: 0,
+  score: 90,
+  x: 20,
+  y: 40,
+  width: 60,
+  height: 80,
+  landmarks: [],
+}
+const box = toMaskBoxes([face], SIZE, SIZE)[0]!
 
 let settles: ((outcome: JobOutcome) => void)[]
 let jobs: PipelineJob[]
 let dropped: JobToken[]
 
-function fakePool(): WorkerPool {
+function fakePool(size = 1): WorkerPool {
   return {
+    size,
     run: vi.fn((job: PipelineJob) => {
       jobs.push(job)
       const done = new Promise<JobOutcome>((resolve) => settles.push(resolve))
@@ -30,12 +49,12 @@ function fakePool(): WorkerPool {
   } as unknown as WorkerPool
 }
 
-function completed(boxes = [box]): JobOutcome {
+function completed(candidates = [face]): JobOutcome {
   return {
     token: 1 as JobToken,
     imageId,
     outcome: 'completed',
-    result: { kind: 'faces', boxes },
+    result: { kind: 'face-candidates', candidates, width: SIZE, height: SIZE },
   }
 }
 
@@ -51,7 +70,7 @@ describe('ensureFaces', () => {
   it('scans once, stores the boxes on the image and then reuses them without a job', async () => {
     const pool = fakePool()
     const first = ensureFaces(imageId, source, pool)
-    expect(jobs).toEqual([{ kind: 'detect-faces', imageId, source }])
+    expect(jobs).toEqual([{ kind: 'detect-faces', imageId, source, rotations: [0, 90, 270] }])
 
     settles[0]!(completed())
     expect(await first).toEqual([box])
@@ -85,6 +104,39 @@ describe('ensureFaces', () => {
     expect(jobs).toHaveLength(2)
     settles[1]!(completed())
     await retry
+  })
+
+  it("splits the scan by orientation across the pool's workers and merges it in order", async () => {
+    const pool = fakePool(3)
+    const scan = ensureFaces(imageId, source, pool)
+    expect(jobs.map((job) => (job.kind === 'detect-faces' ? job.rotations : null))).toEqual([
+      [0],
+      [90],
+      [270],
+    ])
+
+    // A weak upright box and a stronger rotated one over the same face: the merge keeps the latter.
+    const rotated: Candidate = { ...face, rotation: 90, score: 85, x: 25 }
+    const weak: Candidate = { ...face, score: 55 }
+    settles[2]!(completed([]))
+    settles[1]!(completed([rotated]))
+    settles[0]!(completed([weak]))
+
+    const expected = toMaskBoxes(mergeCandidates([weak, rotated]), SIZE, SIZE)
+    expect(expected).toHaveLength(1)
+    expect(await scan).toEqual(expected)
+    expect(useBatchStore().images[0]!.faces).toEqual(expected)
+  })
+
+  it('stores nothing when any part of a split scan does not complete', async () => {
+    const pool = fakePool(3)
+    const scan = ensureFaces(imageId, source, pool)
+    settles[0]!(completed())
+    settles[1]!({ token: 2 as JobToken, imageId, outcome: 'cancelled' })
+    settles[2]!(completed())
+
+    expect(await scan).toBeNull()
+    expect(useBatchStore().images[0]!.faces).toBeUndefined()
   })
 
   it('drops the result quietly when the image left the batch during the scan', async () => {
@@ -125,6 +177,15 @@ describe('dropQueuedScans', () => {
     settles[1]!(completed())
     expect(await current).toEqual([box])
     expect(pendingFaceScans()).toBe(0)
+  })
+})
+
+describe('splitRotations', () => {
+  it('splits the orientations into consecutive runs, one per worker, at most one each', () => {
+    expect(splitRotations(1)).toEqual([[0, 90, 270]])
+    expect(splitRotations(2)).toEqual([[0], [90, 270]])
+    expect(splitRotations(3)).toEqual([[0], [90], [270]])
+    expect(splitRotations(8)).toEqual([[0], [90], [270]])
   })
 })
 

@@ -155,11 +155,15 @@ export interface DimensionRecoveryJob {
   height: number
 }
 
-/** Finds Hide Faces' mask boxes. Never superseded by a later job for the same image. */
+/**
+ * Finds Hide Faces' candidate faces in some of the detector's orientations, so one image's scan can
+ * be split across workers. Never superseded by a later job for the same image.
+ */
 export interface DetectFacesJob {
   kind: 'detect-faces'
   imageId: ImageId
   source: Uint8Array
+  rotations: readonly (0 | 90 | 270)[]
 }
 
 export type PipelineJob = Job | JpegRecoveryJob | DimensionRecoveryJob | DetectFacesJob

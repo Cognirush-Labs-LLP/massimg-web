@@ -206,22 +206,21 @@ export function rotateRgbaToBgr(image: PixelBuffer, rotation: Rotation): BgrImag
   const { data, width, height } = image
   const size = rotatedSize(width, height, rotation)
   const out = new Uint8Array(width * height * 3)
+  // Walks the source row by row. A step along a source row moves one pixel right in the output
+  // (0°), one row down (90°) or one row up (270°).
+  const step = rotation === 0 ? 3 : rotation === 90 ? height * 3 : -height * 3
   for (let y = 0; y < height; y++) {
-    for (let x = 0; x < width; x++) {
-      let u = x
-      let v = y
-      if (rotation === 90) {
-        u = height - 1 - y
-        v = x
-      } else if (rotation === 270) {
-        u = y
-        v = width - 1 - x
-      }
-      const from = (y * width + x) * 4
-      const to = (v * size.x + u) * 3
-      out[to] = data[from + 2] ?? 0
-      out[to + 1] = data[from + 1] ?? 0
-      out[to + 2] = data[from] ?? 0
+    let to =
+      rotation === 0
+        ? y * width * 3
+        : rotation === 90
+          ? (height - 1 - y) * 3
+          : ((width - 1) * height + y) * 3
+    let from = y * width * 4
+    for (let x = 0; x < width; x++, from += 4, to += step) {
+      out[to] = data[from + 2]!
+      out[to + 1] = data[from + 1]!
+      out[to + 2] = data[from]!
     }
   }
   return { data: out, width: size.x, height: size.y }
@@ -230,7 +229,9 @@ export function rotateRgbaToBgr(image: PixelBuffer, rotation: Rotation): BgrImag
 /**
  * Three-channel resize done here rather than by canvas or ImageMagick, so every engine hands the
  * detector the same pixels: canvas resampling differs between browsers. Area average when
- * shrinking, bilinear when enlarging, matching the 2026-12-06 measurement.
+ * shrinking, bilinear when enlarging, matching the 2026-12-06 measurement. The arithmetic must stay
+ * exactly as it is (sums, then one division, truncated on store): a rounding change moves the
+ * detector's input, and with it which faces are found.
  */
 export function resizeBgr(image: BgrImage, width: number, height: number): BgrImage {
   if (width === image.width && height === image.height) return image
@@ -240,25 +241,32 @@ export function resizeBgr(image: BgrImage, width: number, height: number): BgrIm
   const ratioY = sourceHeight / height
 
   if (ratioX >= 1 && ratioY >= 1) {
+    // Each output column's source span, worked out once rather than once per row.
+    const spanStart = new Int32Array(width)
+    const spanEnd = new Int32Array(width)
+    for (let x = 0; x < width; x++) {
+      const x0 = Math.floor(x * ratioX)
+      spanStart[x] = x0
+      spanEnd[x] = Math.min(sourceWidth, Math.max(x0 + 1, Math.floor((x + 1) * ratioX)))
+    }
     for (let y = 0; y < height; y++) {
       const y0 = Math.floor(y * ratioY)
       const y1 = Math.min(sourceHeight, Math.max(y0 + 1, Math.floor((y + 1) * ratioY)))
-      for (let x = 0; x < width; x++) {
-        const x0 = Math.floor(x * ratioX)
-        const x1 = Math.min(sourceWidth, Math.max(x0 + 1, Math.floor((x + 1) * ratioX)))
+      for (let x = 0, to = y * width * 3; x < width; x++, to += 3) {
+        const x0 = spanStart[x]!
+        const x1 = spanEnd[x]!
         let b = 0
         let g = 0
         let r = 0
         for (let sy = y0; sy < y1; sy++) {
-          for (let sx = x0; sx < x1; sx++) {
-            const from = (sy * sourceWidth + sx) * 3
-            b += data[from] ?? 0
-            g += data[from + 1] ?? 0
-            r += data[from + 2] ?? 0
+          const end = (sy * sourceWidth + x1) * 3
+          for (let from = (sy * sourceWidth + x0) * 3; from < end; from += 3) {
+            b += data[from]!
+            g += data[from + 1]!
+            r += data[from + 2]!
           }
         }
         const count = (y1 - y0) * (x1 - x0)
-        const to = (y * width + x) * 3
         out[to] = b / count
         out[to + 1] = g / count
         out[to + 2] = r / count
@@ -267,28 +275,54 @@ export function resizeBgr(image: BgrImage, width: number, height: number): BgrIm
     return { data: out, width, height }
   }
 
-  const columns = Array.from({ length: width }, (_, x) => {
+  const left = new Int32Array(width)
+  const right = new Int32Array(width)
+  const weight = new Float64Array(width)
+  for (let x = 0; x < width; x++) {
     const fx = Math.min(sourceWidth - 1, Math.max(0, (x + 0.5) * ratioX - 0.5))
     const x0 = Math.floor(fx)
-    return { left: x0 * 3, right: Math.min(sourceWidth - 1, x0 + 1) * 3, weight: fx - x0 }
-  })
+    left[x] = x0 * 3
+    right[x] = Math.min(sourceWidth - 1, x0 + 1) * 3
+    weight[x] = fx - x0
+  }
+  // A source row interpolated across, kept while consecutive output rows read it (each is read by
+  // up to four when enlarging 4×). The values are computed exactly as they would be per pixel.
+  const across = (row: number, into: Float64Array): void => {
+    const base = row * sourceWidth * 3
+    for (let x = 0, to = 0; x < width; x++, to += 3) {
+      const tx = weight[x]!
+      const from = base + left[x]!
+      const next = base + right[x]!
+      for (let channel = 0; channel < 3; channel++) {
+        into[to + channel] = data[from + channel]! * (1 - tx) + data[next + channel]! * tx
+      }
+    }
+  }
+  let upper = new Float64Array(width * 3)
+  let lower = new Float64Array(width * 3)
+  let upperRow = -1
+  let lowerRow = -1
   for (let y = 0; y < height; y++) {
     const fy = Math.min(sourceHeight - 1, Math.max(0, (y + 0.5) * ratioY - 0.5))
     const y0 = Math.floor(fy)
-    const top = y0 * sourceWidth * 3
-    const bottom = Math.min(sourceHeight - 1, y0 + 1) * sourceWidth * 3
+    const y1 = Math.min(sourceHeight - 1, y0 + 1)
     const ty = fy - y0
-    for (let x = 0; x < width; x++) {
-      const { left, right, weight: tx } = columns[x] ?? { left: 0, right: 0, weight: 0 }
-      const to = (y * width + x) * 3
-      for (let channel = 0; channel < 3; channel++) {
-        const upper =
-          (data[top + left + channel] ?? 0) * (1 - tx) + (data[top + right + channel] ?? 0) * tx
-        const lower =
-          (data[bottom + left + channel] ?? 0) * (1 - tx) +
-          (data[bottom + right + channel] ?? 0) * tx
-        out[to + channel] = upper * (1 - ty) + lower * ty
+    if (y0 !== upperRow) {
+      if (y0 === lowerRow) {
+        ;[upper, lower] = [lower, upper]
+        lowerRow = -1
+      } else {
+        across(y0, upper)
       }
+      upperRow = y0
+    }
+    if (y1 !== lowerRow) {
+      across(y1, lower)
+      lowerRow = y1
+    }
+    const to = y * width * 3
+    for (let index = 0; index < width * 3; index++) {
+      out[to + index] = upper[index]! * (1 - ty) + lower[index]! * ty
     }
   }
   return { data: out, width, height }

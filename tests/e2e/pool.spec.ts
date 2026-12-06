@@ -554,6 +554,7 @@ test('a face scan neither supersedes nor is superseded by encodes of the same im
         kind: 'detect-faces',
         imageId: 'img-faces',
         source: new Uint8Array([delayMs & 255, (delayMs >> 8) & 255]),
+        rotations: [0, 90, 270],
       })
 
       const outcomesOf = (handles: { done: Promise<{ outcome: string }> }[]) =>

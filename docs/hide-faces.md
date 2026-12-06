@@ -60,8 +60,10 @@ All of these live in `src/pipeline/stages/faces-plan.ts`.
   detection needs **80 or more**. **180° is not run:** every 180° detection in testing was false.
   Upside-down photos rely on the EXIF orientation the decoder already applies.
 - **Time is not a constraint here; accuracy is.** Measured in Chromium on a desktop: 0.2–14 s per
-  image. Small images are the slowest, because they get upscaled 1920 and 2560 passes. A
-  3240 × 2160 photo takes about 8 s.
+  image in one worker. Small images are the slowest, because they get upscaled 1920 and 2560
+  passes. A 3240 × 2160 photo takes about 8 s. About 90% of it is the detector itself; the model
+  stays loaded in each worker, so there is no start-up cost to save. Preview splits a scan across
+  its workers (below), which cut a scan from about 10 s to under 4 s (2026-12-07, Apple M1).
 - Boxes can extend slightly past the image edge (a face cut off by the frame). They are stored that
   way; only the masking loops are clamped. Fitting the ellipse to a clamped box would leave the
   visible half of a cut-off face uncovered at the edge.
@@ -107,10 +109,16 @@ engines where they exist.
   `src/ui/faces/faces-service.ts` (`ensureFaces`) returns the stored boxes or runs one scan and
   stores its result, so an image is scanned once however many encodes follow. Its only state is
   the scans in flight, each removed when it settles.
+- **A Preview scan is split by orientation across the pool's workers** (one job each for 0°, 90°
+  and 270° on a three-worker pool), because Preview waits for the scan and its other workers would
+  sit idle. Each job returns its detections unmerged (`detectCandidates`), and `ensureFaces` merges
+  them in orientation order, which is the order a single worker would produce them in, so the boxes
+  are identical. A one-worker pool (mobile) gets a single job, without the extra decodes.
 - **Preview drops scans of images it has left** while they still wait for a worker
   (`dropQueuedScans`, `pool.dropIfQueued`). Otherwise stepping through eight images would queue
-  eight scans, and the image on screen would wait behind all of them. A scan already running
-  finishes and stores its boxes.
+  eight scans, and the image on screen would wait behind all of them. A job already running
+  finishes; a scan with any of its jobs dropped stores nothing, and the image is scanned again if
+  it is shown again.
 - **The run does not scan separately.** Every image's job starts at once, so separate scans would
   all queue ahead of every encode and nothing would finish until the whole batch was scanned. The
   run sends the boxes Preview already stored, if any; otherwise the encode detects them itself and
@@ -162,6 +170,7 @@ engines where they exist.
   transparency, cut-off faces, and the smiley's colors.
 - `src/domain/job.spec.ts`: masking blocks pass-through; animated sources are never masked.
 - `src/ui/faces/faces-service.spec.ts`: one scan per image, stored and reused; a failed scan retries;
+  a scan split across workers is merged in orientation order and stores nothing if any part fails;
   scans of images Preview has left are dropped; returned boxes never overwrite stored ones.
 - `src/app/shell/SidePanelAdditional.spec.ts`: the disclosure, the default, the detector preload in
   both pools.

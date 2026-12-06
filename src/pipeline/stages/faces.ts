@@ -10,19 +10,33 @@ import {
   resizeBgr,
   rotateRgbaToBgr,
   toSourceCandidate,
+  ROTATIONS,
   type Candidate,
   type FaceBox,
   type PixelBuffer,
+  type Rotation,
 } from './faces-plan'
 
 export type { FaceBox, Point } from './faces-plan'
 
 export async function detectFaces(image: PixelBuffer): Promise<FaceBox[]> {
+  return mergeCandidates(await detectCandidates(image, ROTATIONS))
+}
+
+/**
+ * Every detection in `rotations`, unmerged, in source pixels. Concatenating the results of calls
+ * that split `ROTATIONS` into consecutive runs gives exactly one call's list, in the same order, so
+ * `mergeCandidates` keeps the same boxes either way.
+ */
+export async function detectCandidates(
+  image: PixelBuffer,
+  rotations: readonly Rotation[],
+): Promise<Candidate[]> {
   await initFaceDetector()
   const passes = planPasses(image.width, image.height)
   const candidates: Candidate[] = []
 
-  for (const rotation of new Set(passes.map((pass) => pass.rotation))) {
+  for (const rotation of rotations) {
     const rotated = rotateRgbaToBgr(image, rotation)
     for (const pass of passes.filter((each) => each.rotation === rotation)) {
       const input = resizeBgr(rotated, pass.width, pass.height)
@@ -39,7 +53,7 @@ export async function detectFaces(image: PixelBuffer): Promise<FaceBox[]> {
     }
   }
 
-  return mergeCandidates(candidates)
+  return candidates
 }
 
 export { initFaceDetector } from '../codecs/face-detector'
