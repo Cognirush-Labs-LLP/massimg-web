@@ -154,7 +154,8 @@ engines where they exist.
 ## Testing
 
 - `src/pipeline/stages/faces-plan.spec.ts` (Vitest): the pass plan, the rotation mapping, tiling and
-  merge rules.
+  merge rules, and the detector's input (rotate and resize output) pinned byte for byte, since a
+  rounding change there changes which faces are found.
 - `tests/e2e/faces.spec.ts` (all three engines): committed public-domain photos of adults in
   `tests/fixtures/faces/`, listed in `SOURCES.md`. `expected.json` holds the faces that must be
   found, by box, and how many false hits are tolerated. It covers a frontal group, the same group

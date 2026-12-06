@@ -113,6 +113,49 @@ describe('pixel conversion', () => {
     expect(out.data[3]).toBe(25)
     expect(out.data[9]).toBe(100)
   })
+
+  // The detector's input decides which faces are found, so any change to these bytes, even one
+  // rounding step, is a change in behavior. The checksums were taken from the implementation the
+  // 2026-12-06 measurement used. Update them only together with a new measurement.
+  describe('output is pinned byte for byte', () => {
+    function checksum(bytes: Uint8Array): string {
+      let hash = 0x811c9dc5
+      for (const byte of bytes) hash = Math.imul(hash ^ byte, 0x01000193) >>> 0
+      return hash.toString(16).padStart(8, '0')
+    }
+
+    function noise(length: number): Uint8Array {
+      const out = new Uint8Array(length)
+      let seed = 2026
+      for (let index = 0; index < length; index++) {
+        seed = (seed * 1103515245 + 12345) >>> 0
+        out[index] = seed >>> 24
+      }
+      return out
+    }
+
+    it.each([
+      [0, '56380f2e'],
+      [90, '3887788e'],
+      [270, '27ca20ce'],
+    ] as const)('rotating by %i°', (rotation, expected) => {
+      const image = { data: noise(23 * 17 * 4), width: 23, height: 17 }
+      expect(checksum(rotateRgbaToBgr(image, rotation).data)).toBe(expected)
+    })
+
+    // From 23 × 17: shrinking both ways; enlarging both ways (4× wide, so source rows are reused);
+    // and each mix of shrinking one axis while enlarging the other.
+    it.each([
+      [10, 7, 'd5412154'],
+      [92, 41, '4b0966ed'],
+      [9, 68, 'd41fb5b4'],
+      [61, 9, '4ce56fc0'],
+      [7, 50, '1bcb0f2d'],
+    ])('resizing to %i × %i', (width, height, expected) => {
+      const image = { data: noise(23 * 17 * 3), width: 23, height: 17 }
+      expect(checksum(resizeBgr(image, width, height).data)).toBe(expected)
+    })
+  })
 })
 
 describe('tiling', () => {

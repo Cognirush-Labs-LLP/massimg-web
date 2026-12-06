@@ -106,7 +106,7 @@ describe('ensureFaces', () => {
     await retry
   })
 
-  it("splits the scan by orientation across the pool's workers and merges it in order", async () => {
+  it("splits the scan by orientation across the pool's workers and merges the parts", async () => {
     const pool = fakePool(3)
     const scan = ensureFaces(imageId, source, pool)
     expect(jobs.map((job) => (job.kind === 'detect-faces' ? job.rotations : null))).toEqual([
@@ -126,6 +126,21 @@ describe('ensureFaces', () => {
     expect(expected).toHaveLength(1)
     expect(await scan).toEqual(expected)
     expect(useBatchStore().images[0]!.faces).toEqual(expected)
+  })
+
+  it('merges in orientation order, not the order the parts finish in', async () => {
+    const pool = fakePool(3)
+    const scan = ensureFaces(imageId, source, pool)
+
+    // Two boxes over the same face with the same score: the merge keeps whichever comes first, so
+    // the upright one must win even though its part finishes last.
+    const upright: Candidate = { ...face, score: 85 }
+    const sideways: Candidate = { ...face, rotation: 90, score: 85, x: 30 }
+    settles[1]!(completed([sideways]))
+    settles[2]!(completed([]))
+    settles[0]!(completed([upright]))
+
+    expect(await scan).toEqual(toMaskBoxes([upright], SIZE, SIZE))
   })
 
   it('stores nothing when any part of a split scan does not complete', async () => {
