@@ -397,6 +397,7 @@ All of this is pure arithmetic in `domain/edit.ts`, so the table above is litera
 | `upng-js` | Animated PNG assembly | MIT | small, pure JS |
 | `apng-optimizer` | Animated PNG optimisation | ISC | 276 KB |
 | `client-zip` | ZIP streaming | MIT | small |
+| libfacedetection, built by `3rd_party_builds/libfacedetection/` | Face detection for Hide Faces (`docs/hide-faces.md`) | BSD-3-Clause | 345 KB |
 
 ### 7.2 Licensing
 
@@ -413,6 +414,7 @@ AGPL is the deliberate choice for a web tool: anyone may host a modified clone, 
 | libimagequant | GPL v3 | Yes, see below |
 | `upng-js`, `client-zip` | MIT | Yes |
 | `apng-optimizer` | ISC | Yes |
+| libfacedetection | BSD-3-Clause | Yes |
 | gifsicle | **GPL v2-only** | Not under the GPL route, see below |
 
 **libimagequant.** GPL v3 contains an explicit permission to link or combine a covered work with software licensed under AGPL v3 into a single combined work. A GPL v3 dependency therefore composes into an AGPL v3 project without conflict.
@@ -440,13 +442,14 @@ A second question sits underneath: whether separately compiled WASM modules exch
   upng-js/            LICENSE
   apng-optimizer/     LICENSE
   client-zip/         LICENSE
+  libfacedetection/   LICENSE
 ```
 
 Note that the ImageMagick WASM binary statically links many of these. Their licence texts are not recoverable from the shipped artefact, so each must be sourced from upstream and committed deliberately. A build step that only walks `node_modules` will miss every one of them.
 
 **Manifest.** `components.json` is the single source of truth for which components are credited, holding a display name, licence name, SPDX identifier (or `null` where no single identifier is honest for a dual-licensed component), upstream source URL and licence filenames for each. It is read by `scripts/check-licenses.mjs`, by `scripts/copy-licenses.mjs` and by the credits page itself, so the audited set, the served set and the credited set cannot drift apart.
 
-It holds 16 entries over 14 directories: two directories carry a JavaScript wrapper's own licence alongside the upstream library's (`gifsicle-wasm-browser` beside gifsicle, the jSquash wrapper beside oxipng), and crediting each separately is what lets the wrapper's licence be stated accurately rather than folded into a compound string.
+It holds 17 entries over 15 directories: two directories carry a JavaScript wrapper's own licence alongside the upstream library's (`gifsicle-wasm-browser` beside gifsicle, the jSquash wrapper beside oxipng), and crediting each separately is what lets the wrapper's licence be stated accurately rather than folded into a compound string.
 
 `scripts/check-licenses.mjs` checks both directions: a manifest entry with no licence text on disk fails, and licence text on disk that no entry claims — a whole directory or a single file — fails too. The second direction is what keeps R-V4 true as dependencies change, rather than only at the moment someone last looked. It runs as its own CI step rather than inside `pnpm check`, which deliberately excludes this tree from its lint and format tooling.
 

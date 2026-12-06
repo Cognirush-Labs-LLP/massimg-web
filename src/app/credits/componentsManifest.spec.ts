@@ -26,6 +26,7 @@ const REQUIRED_DIRECTORIES = [
   'upng-js',
   'apng-optimizer',
   'client-zip',
+  'libfacedetection',
 ]
 
 function validEntry(overrides: Record<string, unknown> = {}): Record<string, unknown> {

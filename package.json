@@ -23,6 +23,7 @@
     "format:check": "prettier --check .",
     "check": "vue-tsc -b --force && eslint . && stylelint \"src/**/*.{css,vue}\" && prettier --check .",
     "check:licenses": "node scripts/check-licenses.mjs",
+    "build:facedetect": "bash 3rd_party_builds/libfacedetection/build.sh",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "test:e2e:pwa": "playwright test --config=playwright.pwa.config.ts",

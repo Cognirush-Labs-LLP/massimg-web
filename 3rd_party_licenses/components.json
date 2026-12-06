@@ -127,6 +127,14 @@
       "licenseId": "MIT",
       "sourceUrl": "https://github.com/Touffy/client-zip",
       "files": ["LICENSE"]
+    },
+    {
+      "directory": "libfacedetection",
+      "name": "libfacedetection",
+      "license": "BSD-3-Clause",
+      "licenseId": "BSD-3-Clause",
+      "sourceUrl": "https://github.com/ShiqiYu/libfacedetection",
+      "files": ["LICENSE"]
     }
   ]
 }

@@ -89,6 +89,8 @@ docs/
   task-notes/          T01.md, T02.md, ... — one handover note per completed task
   sample_design/        imported Claude Design prototype — visual/interaction reference only, see its README
 3rd_party_licenses/    one directory per bundled component (populated by T06)
+3rd_party_builds/      build scripts for WASM we compile ourselves; each fetches its upstream source at a
+                        pinned commit, and the built output is committed under src/
 src/                   application code — see docs/technical-design.md §2 for the module structure
   config/site.ts        canonical base URL, supported locales and default locale — single source of truth (T31);
                         also the `operator` block (legal name, support email, source and desktop URLs) that

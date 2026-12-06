@@ -18,6 +18,8 @@ export default tseslint.config(
       'playwright-report/**',
       'test-results/**',
       'src/pipeline/codecs/oxipng-wasm.generated.*',
+      'src/pipeline/codecs/facedetect-wasm.generated.*',
+      '3rd_party_builds/*/.source/**',
     ],
   },
   eslint.configs.recommended,

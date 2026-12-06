@@ -1,0 +1,177 @@
+{
+  "crew-group.jpg": {
+    "faces": [
+      {
+        "x": 396,
+        "y": 178,
+        "width": 63,
+        "height": 88
+      },
+      {
+        "x": 587,
+        "y": 276,
+        "width": 69,
+        "height": 88
+      },
+      {
+        "x": 192,
+        "y": 260,
+        "width": 69,
+        "height": 89
+      },
+      {
+        "x": 365,
+        "y": 371,
+        "width": 76,
+        "height": 96
+      }
+    ],
+    "maxExtra": 2
+  },
+  "profile.jpg": {
+    "faces": [
+      {
+        "x": 155,
+        "y": 246,
+        "width": 329,
+        "height": 406
+      }
+    ],
+    "maxExtra": 0
+  },
+  "crowd.jpg": {
+    "faces": [
+      {
+        "x": 351,
+        "y": 144,
+        "width": 23,
+        "height": 29
+      },
+      {
+        "x": 153,
+        "y": 170,
+        "width": 22,
+        "height": 27
+      },
+      {
+        "x": 126,
+        "y": 191,
+        "width": 22,
+        "height": 27
+      },
+      {
+        "x": 75,
+        "y": 150,
+        "width": 24,
+        "height": 30
+      },
+      {
+        "x": 311,
+        "y": 184,
+        "width": 22,
+        "height": 28
+      },
+      {
+        "x": 285,
+        "y": 245,
+        "width": 28,
+        "height": 34
+      },
+      {
+        "x": 131,
+        "y": 287,
+        "width": 28,
+        "height": 30
+      },
+      {
+        "x": 207,
+        "y": 169,
+        "width": 28,
+        "height": 37
+      },
+      {
+        "x": 362,
+        "y": 285,
+        "width": 24,
+        "height": 32
+      },
+      {
+        "x": 34,
+        "y": 283,
+        "width": 30,
+        "height": 30
+      },
+      {
+        "x": 395,
+        "y": 186,
+        "width": 24,
+        "height": 31
+      },
+      {
+        "x": 80,
+        "y": 96,
+        "width": 22,
+        "height": 27
+      },
+      {
+        "x": 41,
+        "y": 93,
+        "width": 20,
+        "height": 27
+      },
+      {
+        "x": 304,
+        "y": 136,
+        "width": 19,
+        "height": 24
+      },
+      {
+        "x": 417,
+        "y": 276,
+        "width": 28,
+        "height": 31
+      },
+      {
+        "x": 194,
+        "y": 300,
+        "width": 47,
+        "height": 42
+      },
+      {
+        "x": 228,
+        "y": 258,
+        "width": 43,
+        "height": 57
+      },
+      {
+        "x": 235,
+        "y": 179,
+        "width": 18,
+        "height": 25
+      },
+      {
+        "x": 247,
+        "y": 137,
+        "width": 17,
+        "height": 23
+      }
+    ],
+    "maxExtra": 1
+  },
+  "close-up.jpg": {
+    "faces": [
+      {
+        "x": -2,
+        "y": 2,
+        "width": 182,
+        "height": 242
+      }
+    ],
+    "maxExtra": 0,
+    "minIou": 0.8
+  },
+  "no-faces.jpg": {
+    "faces": [],
+    "maxExtra": 2
+  }
+}
