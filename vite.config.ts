@@ -139,6 +139,10 @@ export default defineConfig({
     // cannot express the top-level await the WASM codec glue (e.g. imagequant) uses —
     // 'es' matches what the runtime already asks for and is what production build needs.
     format: 'es',
+    // Vite strips comments from the minified main build but leaves worker output on rolldown's
+    // default, which keeps `@__PURE__` annotations. A chunk shared by the page and a worker, such
+    // as ImageMagick's JS, then differs by those comments, gets two hashes, and ships twice.
+    rolldownOptions: { output: { comments: false } },
   },
   // vite-ssg (T31, Technical Design §12.3): `vite-ssg build` reads this same config, so its
   // route-by-route Node prerender options live here rather than a separate file.

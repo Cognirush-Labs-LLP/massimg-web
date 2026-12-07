@@ -1,0 +1,9 @@
+# Security fixes for build and test tooling that its parents do not pick up. fast-uri and
+# serialize-javascript stay within their parents' ranges. glob and minimatch move past them: their
+# only users are workbox-build's globSync, which glob 14 keeps, and js-beautify's CLI, which
+# @vue/test-utils never loads. Remove an entry once `pnpm audit` passes without it.
+overrides:
+  fast-uri@<3.1.9: ^3.1.9
+  serialize-javascript@<7.1.3: ^7.1.3
+  glob@<14.0.6: ^14.0.6
+  minimatch@>=7.0.0 <11.0.8: ^11.0.8

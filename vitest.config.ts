@@ -12,7 +12,12 @@ export default mergeConfig(
   defineConfig({
     test: {
       environment: 'jsdom',
-      exclude: [...configDefaults.exclude, 'verification/**', 'tests/**'],
+      exclude: [
+        ...configDefaults.exclude,
+        'verification/**',
+        'tests/**',
+        '3rd_party_builds/*/.source/**',
+      ],
       root: fileURLToPath(new URL('./', import.meta.url)),
     },
   }),
