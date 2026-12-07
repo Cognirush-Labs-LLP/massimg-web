@@ -93,7 +93,7 @@ jobs:
     name: browser tests (playwright, ${{ matrix.project }})
     runs-on: ubuntu-latest
     container:
-      image: mcr.microsoft.com/playwright:v1.63.0-noble
+      image: mcr.microsoft.com/playwright:v1.65.2-noble
       options: --ipc=host
     strategy:
       fail-fast: false
@@ -110,8 +110,8 @@ jobs:
       - name: Playwright matches the container image
         run: |
           actual=$(pnpm exec playwright --version | awk '{print $2}')
-          if [ "$actual" != "1.63.0" ]; then
-            echo "::error::package.json resolves Playwright $actual but this job's image is v1.63.0; update the image tag and this check in .github/workflows/ci.yml"
+          if [ "$actual" != "1.65.2" ]; then
+            echo "::error::package.json resolves Playwright $actual but this job's image is v1.65.2; update the image tag and this check in .github/workflows/ci.yml"
             exit 1
           fi
       - run: pnpm exec playwright test --project=${{ matrix.project }}
@@ -128,7 +128,7 @@ jobs:
     name: PWA/offline tests (playwright, ${{ matrix.project }})
     runs-on: ubuntu-latest
     container:
-      image: mcr.microsoft.com/playwright:v1.63.0-noble
+      image: mcr.microsoft.com/playwright:v1.65.2-noble
       options: --ipc=host
     strategy:
       fail-fast: false
@@ -147,8 +147,8 @@ jobs:
       - name: Playwright matches the container image
         run: |
           actual=$(pnpm exec playwright --version | awk '{print $2}')
-          if [ "$actual" != "1.63.0" ]; then
-            echo "::error::package.json resolves Playwright $actual but this job's image is v1.63.0; update the image tag and this check in .github/workflows/ci.yml"
+          if [ "$actual" != "1.65.2" ]; then
+            echo "::error::package.json resolves Playwright $actual but this job's image is v1.65.2; update the image tag and this check in .github/workflows/ci.yml"
             exit 1
           fi
       - run: pnpm exec playwright test --config=playwright.pwa.config.ts --project=${{ matrix.project }}
@@ -165,7 +165,7 @@ jobs:
     name: public routes and SEO files (playwright, ${{ matrix.project }})
     runs-on: ubuntu-latest
     container:
-      image: mcr.microsoft.com/playwright:v1.63.0-noble
+      image: mcr.microsoft.com/playwright:v1.65.2-noble
       options: --ipc=host
     strategy:
       fail-fast: false
@@ -182,8 +182,8 @@ jobs:
       - name: Playwright matches the container image
         run: |
           actual=$(pnpm exec playwright --version | awk '{print $2}')
-          if [ "$actual" != "1.63.0" ]; then
-            echo "::error::package.json resolves Playwright $actual but this job's image is v1.63.0; update the image tag and this check in .github/workflows/ci.yml"
+          if [ "$actual" != "1.65.2" ]; then
+            echo "::error::package.json resolves Playwright $actual but this job's image is v1.65.2; update the image tag and this check in .github/workflows/ci.yml"
             exit 1
           fi
       - run: pnpm exec playwright test --config=playwright.site.config.ts --project=${{ matrix.project }}
