@@ -109,7 +109,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Playwright matches the container image
         run: |
-          actual=$(pnpm exec playwright --version | awk '{print $2}')
+          actual=$(pnpm exec playwright --version | awk '/^Version /{print $2}')
           if [ "$actual" != "1.65.2" ]; then
             echo "::error::package.json resolves Playwright $actual but this job's image is v1.65.2; update the image tag and this check in .github/workflows/ci.yml"
             exit 1
@@ -146,7 +146,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Playwright matches the container image
         run: |
-          actual=$(pnpm exec playwright --version | awk '{print $2}')
+          actual=$(pnpm exec playwright --version | awk '/^Version /{print $2}')
           if [ "$actual" != "1.65.2" ]; then
             echo "::error::package.json resolves Playwright $actual but this job's image is v1.65.2; update the image tag and this check in .github/workflows/ci.yml"
             exit 1
@@ -181,7 +181,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Playwright matches the container image
         run: |
-          actual=$(pnpm exec playwright --version | awk '{print $2}')
+          actual=$(pnpm exec playwright --version | awk '/^Version /{print $2}')
           if [ "$actual" != "1.65.2" ]; then
             echo "::error::package.json resolves Playwright $actual but this job's image is v1.65.2; update the image tag and this check in .github/workflows/ci.yml"
             exit 1
