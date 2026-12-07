@@ -16,9 +16,13 @@ is copied into `dist/` by the build and carries every server rule (Technical Des
 pnpm package:release
 ```
 
-This builds with `VITE_SITE_BASE_URL` set to `https://massimg.com`, runs `verify:ssg`, refuses to
-continue if the placeholder address is still in any page or the sitemap does not list the real one,
-and writes `release/massimg.com-<date>-<time>.zip`. The zip holds the contents of `dist/` without
+Commit and push first. The FAQ links the commit the site was built from, so the script refuses to
+start with uncommitted or untracked changes, or with a commit no remote branch contains (as of your
+last push or fetch).
+
+It then builds with `VITE_SITE_BASE_URL` set to `https://massimg.com`, runs `verify:ssg`, refuses to
+continue if the placeholder address is still in any page, the sitemap does not list the real one or
+the FAQ does not link the commit, and writes `release/massimg.com-<date>-<time>.zip`. The zip holds the contents of `dist/` without
 `.vite/` (build bookkeeping the site never reads) and without `.DS_Store`. It includes
 `.htaccess`, which Finder hides but a zip keeps. It needs no `zip` program, so it works on Windows
 too.

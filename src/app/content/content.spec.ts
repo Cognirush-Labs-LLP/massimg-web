@@ -47,6 +47,22 @@ describe('substituteOperatorTokens', () => {
     expect(() => substituteOperatorTokens('write to {{supportEmal}}')).toThrow(/supportEmal/)
   })
 
+  it('links the commit the build was made from', () => {
+    const commit = '0123456789abcdef0123456789abcdef01234567'
+    const out = substituteOperatorTokens('built from [{{sourceCommit}}]({{sourceCommitUrl}})', commit)
+
+    expect(out).toBe(`built from [0123456](${operator.sourceUrl}/tree/${commit})`)
+  })
+
+  it('drops only the lines naming the commit when the build has none', () => {
+    const out = substituteOperatorTokens(
+      'before\nbuilt from [{{sourceCommit}}]({{sourceCommitUrl}})\nafter {{sourceUrl}}',
+      '',
+    )
+
+    expect(out).toBe(`before\nafter ${operator.sourceUrl}`)
+  })
+
   it('leaves text without tokens untouched', () => {
     expect(substituteOperatorTokens('no tokens, {single} braces')).toBe('no tokens, {single} braces')
   })

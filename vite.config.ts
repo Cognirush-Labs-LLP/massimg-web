@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process'
 import { createReadStream, existsSync, statSync } from 'node:fs'
 import { join, posix } from 'node:path'
 import { fileURLToPath, URL } from 'node:url'
@@ -65,8 +66,25 @@ const serveThirdPartyLicenses = () => {
   }
 }
 
+// Empty when the source is not a git checkout, or git refuses it (a container's "dubious
+// ownership" check): the build still succeeds and the FAQ omits the line naming the commit.
+const sourceCommit = (() => {
+  try {
+    const out = execFileSync('git', ['rev-parse', 'HEAD'], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim()
+    return /^[0-9a-f]{40}$/.test(out) ? out : ''
+  } catch {
+    return ''
+  }
+})()
+
 // https://vite.dev/config/
 export default defineConfig({
+  define: {
+    __SOURCE_COMMIT__: JSON.stringify(sourceCommit),
+  },
   plugins: [
     // Absolute template URLs (`/icons/...`) point into public/ and need no bundling. Left as
     // imports, Vitest resolves them to a drive-less `file:///icons/...` that Node rejects on

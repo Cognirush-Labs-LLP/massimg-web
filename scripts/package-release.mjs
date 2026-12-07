@@ -43,7 +43,34 @@ function run(command, args) {
   }
 }
 
-console.log(`Building for ${siteBaseUrl}\n`)
+function git(args) {
+  const result = spawnSync('git', args, { encoding: 'utf8' })
+  if (result.status !== 0) {
+    console.error(
+      `\`git ${args.join(' ')}\` failed; a release needs a git checkout.\n${result.stderr ?? ''}`,
+    )
+    process.exit(1)
+  }
+  return result.stdout.trim()
+}
+
+// The FAQ links the commit the site was built from. Uncommitted or untracked changes would ship
+// code that commit does not contain, and an unpushed commit would be a broken link.
+const changes = git(['status', '--porcelain'])
+if (changes) {
+  console.error(`Commit or stash these changes first; no zip written.\n${changes}`)
+  process.exit(1)
+}
+const commit = git(['rev-parse', 'HEAD'])
+// Remote-tracking refs as of the last push or fetch; no network call.
+if (!git(['branch', '--remotes', '--contains', commit])) {
+  console.error(
+    `Commit ${commit.slice(0, 7)} is not on any remote branch. Push it first; no zip written.`,
+  )
+  process.exit(1)
+}
+
+console.log(`Building ${commit.slice(0, 7)} for ${siteBaseUrl}\n`)
 run('pnpm', ['build'])
 run('pnpm', ['verify:ssg'])
 
@@ -59,6 +86,11 @@ if (placeholder.length > 0) {
 }
 if (!readFileSync(join(dist, 'sitemap.xml'), 'utf8').includes(`<loc>${siteBaseUrl}/`)) {
   console.error(`dist/sitemap.xml does not list ${siteBaseUrl}. No zip written.`)
+  process.exit(1)
+}
+// The build drops the FAQ's commit line when git failed inside it, which would pass silently.
+if (!readFileSync(join(dist, 'faq.html'), 'utf8').includes(`/tree/${commit}`)) {
+  console.error(`dist/faq.html does not link commit ${commit}. No zip written.`)
   process.exit(1)
 }
 
