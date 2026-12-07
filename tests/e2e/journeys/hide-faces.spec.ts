@@ -140,3 +140,119 @@ test('a photo without faces says so in Preview and in the run report', async ({ 
   const noFaces = [...report.matchAll(/- file: "([^"]+)"\n {4}note: "[^"\n]*no faces found/g)]
   expect(noFaces.map((match) => match[1])).toEqual(['pattern.png'])
 })
+
+// crew-group.jpg's width, to map its pixels onto Edit's drawn image.
+const CREW_WIDTH = 819
+
+interface Point {
+  x: number
+  y: number
+}
+
+/** A source pixel of the image shown, unrotated, in Edit, as a page point. */
+async function onEditImage(page: Page, source: Point): Promise<Point> {
+  const box = (await page.getByTestId('edit-frame-image').boundingBox())!
+  const scale = box.width / CREW_WIDTH
+  return { x: box.x + source.x * scale, y: box.y + source.y * scale }
+}
+
+/** Opens crew.jpg in Edit once its faces are known, with `others` added to the batch too. */
+async function openEditWithFaces(
+  page: Page,
+  name: string,
+  options: { smiley?: boolean; others?: [string, Buffer][] } = {},
+): Promise<void> {
+  const dir = scratchDir(name)
+  const others = options.others ?? []
+  await page.goto('/')
+  await turnOnHideFaces(page)
+  if (options.smiley) await page.getByRole('radio', { name: 'Draw smiley' }).check()
+  await selectFiles(page, [
+    writeAt(dir, 'crew.jpg', readFixture('faces', 'crew-group.jpg')),
+    ...others.map(([file, bytes]) => writeAt(dir, file, bytes)),
+  ])
+  if (others.length > 0) {
+    await page.getByTestId('gallery-tile-open').filter({ hasText: 'crew.jpg' }).click()
+  }
+  await expect(page.getByTestId('preview-image')).toBeVisible({ timeout: RUN_TIMEOUT })
+  await page.getByTestId('preview-edit').click()
+  await expect(page.getByTestId('edit-faces-status')).toContainText('Faces to hide:')
+}
+
+test('Edit: a removed face is left as it is, and a face drawn by hand is hidden', async ({
+  page,
+}) => {
+  test.slow()
+  const original = readFixture('faces', 'crew-group.jpg')
+  // The smiley rather than the blur: blurring the plain background patch would change it too
+  // little to tell from re-encoding.
+  await openEditWithFaces(page, 'hide-faces-edit', { smiley: true })
+
+  // Remove the face over FACE's center.
+  const center = await onEditImage(page, {
+    x: FACE.x + FACE.width / 2,
+    y: FACE.y + FACE.height / 2,
+  })
+  const ellipses = page.getByTestId('edit-face')
+  const count = await ellipses.count()
+  let over = -1
+  for (let index = 0; index < count; index++) {
+    const box = (await ellipses.nth(index).boundingBox())!
+    const inside =
+      center.x > box.x &&
+      center.x < box.x + box.width &&
+      center.y > box.y &&
+      center.y < box.y + box.height
+    if (inside) over = index
+  }
+  expect(over).toBeGreaterThanOrEqual(0)
+  await page.getByTestId('edit-face-remove').nth(over).click()
+  await expect(ellipses).toHaveCount(count - 1)
+
+  // Draw a face whose ellipse takes in the whole BACKGROUND patch.
+  await page.getByTestId('edit-faces-add').click()
+  const from = await onEditImage(page, { x: 0, y: 0 })
+  const to = await onEditImage(page, { x: 120, y: 120 })
+  await page.mouse.move(from.x + 1, from.y + 1)
+  await page.mouse.down()
+  await page.mouse.move(to.x, to.y, { steps: 5 })
+  await page.mouse.up()
+  await expect(ellipses).toHaveCount(count)
+  // Escape while drawing only stops drawing; Edit, and the face just drawn, stay.
+  await page.keyboard.press('Escape')
+  await expect(page.getByTestId('edit-faces-add')).toBeVisible()
+  await expect(ellipses).toHaveCount(count)
+  await page.getByTestId('edit-apply').click()
+
+  await expect(page.getByTestId('preview-image')).toBeVisible({ timeout: RUN_TIMEOUT })
+  await pressCompress(page)
+  await waitForRunFinished(page)
+  const delivered = await downloadResult(page)
+
+  expect(await meanDifference(page, original, delivered.bytes, FACE)).toBeLessThan(8)
+  expect(await meanDifference(page, original, delivered.bytes, BACKGROUND)).toBeGreaterThan(40)
+})
+
+test('Edit: with every face removed, nothing says no faces were found', async ({ page }) => {
+  test.slow()
+  await openEditWithFaces(page, 'hide-faces-edit-none', {
+    others: [['pattern.png', buildPng(320, 240)]],
+  })
+
+  const removes = page.getByTestId('edit-face-remove')
+  while ((await removes.count()) > 0) await removes.first().click()
+  await expect(page.getByTestId('edit-faces-status')).toHaveText('Faces to hide: 0')
+  await page.getByTestId('edit-apply').click()
+
+  await expect(page.getByTestId('preview-image')).toBeVisible({ timeout: RUN_TIMEOUT })
+  await expect(page.getByTestId('preview-no-faces-note')).toHaveCount(0)
+
+  await pressCompress(page)
+  await waitForRunFinished(page)
+  const report = readZip((await downloadResult(page)).bytes)
+    .find((entry) => entry.name === 'image_compression_report.txt')!
+    .bytes.toString('utf8')
+  // The pattern was scanned and had none; crew.jpg's faces were removed on purpose.
+  const noFaces = [...report.matchAll(/- file: "([^"]+)"\n {4}note: "[^"\n]*no faces found/g)]
+  expect(noFaces.map((match) => match[1])).toEqual(['pattern.png'])
+})

@@ -29,8 +29,8 @@ No. No image bytes, file names, dimensions or sizes are sent to us or to any ana
 **Is it safe to use this in a private/incognito window?**
 Yes, but with a small difference: some browsers (Firefox and Safari, in their private modes) don't allow the on-device temporary storage the app normally uses for results, so it automatically switches to keeping results in memory for the run instead. Selected images also need temporary browser storage; if that is blocked or full, affected images are not added and an explanation is shown. It may handle somewhat smaller batches in private mode. The exact reduced limit for private browsing hasn't been finalized yet.
 
-**How does Hide faces work, and can it miss a face?**
-Turn on **Hide faces** under **Additional options** and the app looks for faces in each still image, on your device, then blurs them or covers them with a smiley before saving. Nothing is uploaded. It looks for faces at several sizes and turned sideways, and it is tuned to find too many rather than too few, so it sometimes covers something that is not a face. It can still miss a face that is very small, blurred, mostly hidden or seen from behind, and a face seen from the side can show a little past the edge of the cover, so check the result before sharing it. If it finds no face in an image, the preview and the report say so. It does not work on animated images, which are saved without hiding faces.
+**Can it hide faces in my photos?**
+Yes. Turn on **Hide faces** under **Additional options** and faces are blurred, or covered with a smiley, in the saved images. It all happens on your device; nothing is uploaded. It can miss a face, or cover something that isn't one, so check the preview before saving. In **Edit** you can remove a cover or drag over a missed face to hide it. Animated images are saved without hiding faces.
 
 ## 3. Files, formats & folders
 

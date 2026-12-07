@@ -33,7 +33,9 @@ export function useEditKeyboard(): void {
 
     if (event.key === 'Escape') {
       event.preventDefault()
-      draft.cancel()
+      // In draw mode Escape only stops adding faces; a second Escape cancels Edit.
+      if (draft.addingFace) draft.setAddingFace(false)
+      else draft.cancel()
     } else if (event.key === 'Enter' && !isButton(event.target)) {
       event.preventDefault()
       draft.apply()

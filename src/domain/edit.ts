@@ -299,6 +299,34 @@ export function imageRectInFrame(
   }
 }
 
+/**
+ * Turns a rect in fractions of an image clockwise with the image, by `quarterTurns` quarters. One
+ * turn moves a point (x, y) to (1 − y, x).
+ */
+export function rotateNormalisedRect(
+  rect: NormalisedRect,
+  quarterTurns: QuarterTurns,
+): NormalisedRect {
+  let turned = rect
+  for (let turn = 0; turn < quarterTurns; turn++) {
+    turned = {
+      x: 1 - (turned.y + turned.height),
+      y: turned.x,
+      width: turned.height,
+      height: turned.width,
+    }
+  }
+  return turned
+}
+
+/** The inverse of `rotateNormalisedRect`. */
+export function unrotateNormalisedRect(
+  rect: NormalisedRect,
+  quarterTurns: QuarterTurns,
+): NormalisedRect {
+  return rotateNormalisedRect(rect, QUARTER_TURNS[(4 - quarterTurns) % 4]!)
+}
+
 /** Converts a frame rectangle into fractions of the drawn image. */
 export function toNormalisedRect(rect: FrameRect, imageRect: FrameRect): NormalisedRect {
   return {

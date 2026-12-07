@@ -67,6 +67,11 @@ export interface ImageRecord {
    * non-null `edit` changes sizing and pass-through.
    */
   faces?: NormalisedRect[]
+  /**
+   * The user changed `faces` in Edit. An empty list then means "nothing to hide", not "no face
+   * found", so no notice says otherwise.
+   */
+  facesEdited?: true
   /** Store mutations keep `failure` and `skipReason` mutually exclusive for this status. */
   status: 'ready' | 'failed' | 'skipped'
   failure: FailureReason | null
@@ -129,6 +134,8 @@ export interface Job {
    * and returns them on the output (`OutputJobResult.faces`), which is how a run gets its boxes.
    */
   faces?: NormalisedRect[]
+  /** `ImageRecord.facesEdited`: an empty `faces` is the user's choice, so no caveat reports it. */
+  facesEdited?: true
 }
 
 export interface JpegRecoveryJob {

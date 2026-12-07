@@ -76,7 +76,7 @@ engines where they exist.
 
 - The mask covers the **face, not the head**. The detector's box is enlarged by 10% (width and
   height, about its center) as a margin. Side faces can still show the nose tip and lips past the
-  ellipse; Edit (task 3) is where a user fixes a box that is too small.
+  ellipse; in Edit the user removes a box that is too small and draws a bigger one.
 - **Mask shape: an ellipse 10% smaller than the enlarged box**, for blur and smiley alike, so it
   covers about the detector's own box. The full box's ellipse covered more of the surroundings than
   needed. The stored box stays enlarged; only the drawn ellipse is smaller (`ELLIPSE_SCALE`).
@@ -148,8 +148,32 @@ engines where they exist.
   When Hide Faces is on and an image has no face, Preview says "No faces found." and the run report
   carries the "No faces found" caveat for that file (Functional Design R-X46). The report's settings
   list "Hide faces" only when the option was on.
-- **Edit mode** shows the detected boxes and lets the user delete a box or add one the detector
-  missed.
+
+## Fixing the boxes in Edit
+
+- While Hide Faces applies to the image, Edit shows a row ("Faces to hide: N", **Add face**) and
+  draws each box over the image as the **ellipse the mask will cover**, turned with the image, so
+  what the user sees is what gets hidden. Code: `src/ui/edit/EditFacesRow.vue`,
+  `EditFaceLayer.vue`.
+- **Remove and add only, no move or resize** (the user's decision). Each ellipse has a ×. **Add
+  face** turns on draw mode, in which a drag over the image draws a face instead of moving the
+  crop; it stays on for several faces until **Done** or Escape. A box that is too small is
+  removed and drawn again.
+- A drawn ellipse is stored as the box whose mask is exactly that ellipse (`boxForMaskBounds`,
+  the inverse of the `ELLIPSE_SCALE` shrink), in source fractions (`unrotateNormalisedRect`), so
+  it does not depend on the crop or rotation.
+- The ellipses ignore the pointer: the crop rectangle under them still drags. Only the × buttons,
+  and the draw surface while drawing, take input.
+- Changes are part of the Edit session: **Apply** stores them, **Cancel** drops them, and
+  **Remove edit** (crop and rotation) leaves them alone. Apply writes the boxes directly rather
+  than through `storeFaces`, whose never-overwrite rule exists for scans.
+- Applied changes set `ImageRecord.facesEdited`. With every box removed, the image then has
+  nothing to hide, and neither Preview's "No faces found." nor the report's caveat appears: the
+  user removed the faces, nothing failed to find them.
+- If Edit opens before Preview's scan has finished, Edit waits for it (or runs one) in Preview's
+  pool, with **Add face** disabled meanwhile.
+- **Known gap:** drawing needs a pointer. Keyboard users can remove a box (each × is a button) but
+  cannot add one.
 
 ## Testing
 
@@ -170,6 +194,12 @@ engines where they exist.
   untouched pixels outside the ellipse, the mask's ellipse 10% inside the box, no dark fringe beside
   transparency, cut-off faces, and the smiley's colors.
 - `src/domain/job.spec.ts`: masking blocks pass-through; animated sources are never masked.
+- `src/domain/edit.spec.ts` and `src/pipeline/stages/mask.spec.ts`: turning a box with the image
+  and back; the drawn ellipse and the stored box convert both ways.
+- `src/stores/edit-draft.spec.ts`, `src/ui/edit/EditFaceLayer.spec.ts`, `EditFacesRow.spec.ts`:
+  Apply stores changed boxes and marks them edited, Cancel drops them; ellipses placed upright and
+  turned; × removes the right box; a drawn face masks exactly what was drawn, kept on the image;
+  the row's scan when Preview had not finished.
 - `src/ui/faces/faces-service.spec.ts`: one scan per image, stored and reused; a failed scan retries;
   a scan split across workers is merged in orientation order and stores nothing if any part fails;
   scans of images Preview has left are dropped; returned boxes never overwrite stored ones.
@@ -180,4 +210,5 @@ engines where they exist.
 - `tests/e2e/journeys/hide-faces.spec.ts` (all three engines): the detector loads when the option is
   turned on; Preview says "Finding faces…"; the saved file is blurred inside a face and unchanged
   far from it; "No faces found." in Preview and in the run report. Its no-face image is generated,
-  because the street photo in the fixtures can draw a false hit.
+  because the street photo in the fixtures can draw a false hit. In Edit: a removed face is saved
+  as it was, a drawn one is covered, and with every face removed nothing reports "no faces found".

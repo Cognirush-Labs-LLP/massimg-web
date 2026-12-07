@@ -115,7 +115,7 @@ async function maskFaces(
 
 /** Carried on the job's own caveats so every output branch, pass-through included, reports it. */
 function withNoFacesCaveat(job: Job): Job {
-  return job.settings.faceMask !== undefined && job.faces?.length === 0
+  return job.settings.faceMask !== undefined && job.faces?.length === 0 && !job.facesEdited
     ? { ...job, caveats: [...(job.caveats ?? []), { kind: 'no-faces-found' }] }
     : job
 }

@@ -8,6 +8,7 @@ import type { ImageId, ImageRecord } from '@/domain/types'
 import { imageRecordFixture } from '@/domain/types.fixtures'
 import { useBatchStore } from '@/stores/batch'
 import { useEditDraftStore } from '@/stores/edit-draft'
+import { useSettingsStore } from '@/stores/settings'
 import { useUiStore } from '@/stores/ui'
 
 const sourceFiles = new Map<ImageId, File>()
@@ -231,5 +232,19 @@ describe('EditFrame', () => {
     await pointer(handle, 'pointerup', { pointerId: 12 })
 
     expect(draft.displayRect).toEqual({ left: 0, top: 150, width: 200, height: 80 })
+  })
+
+  it('shows the faces to hide only while Hide Faces applies to the image', async () => {
+    seedAndInit({ faces: [{ x: 0.1, y: 0.1, width: 0.2, height: 0.2 }] })
+    const wrapper = await mountFrame()
+    expect(wrapper.find('[data-testid="edit-face-layer"]').exists()).toBe(false)
+
+    useSettingsStore().hideFaces = 'smiley'
+    await nextTick()
+    expect(wrapper.findAll('[data-testid="edit-face"]')).toHaveLength(1)
+
+    useBatchStore().updateImage(useEditDraftStore().currentImageId!, { isAnimated: true })
+    await nextTick()
+    expect(wrapper.find('[data-testid="edit-face-layer"]').exists()).toBe(false)
   })
 })

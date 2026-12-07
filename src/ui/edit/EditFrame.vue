@@ -26,6 +26,7 @@ import { getSourceFile } from '@/platform/source-files'
 import { t, type MessageKey } from '@/i18n/t'
 import { useBatchStore } from '@/stores/batch'
 import { useEditDraftStore } from '@/stores/edit-draft'
+import EditFaceLayer from './EditFaceLayer.vue'
 
 /** Frame-pixel nudge steps for arrow-key move/resize (R-K4). Not specified by any design
  * document; chosen as sensible, feel-tuned defaults — see docs/task-notes/T37.md. */
@@ -57,7 +58,7 @@ const ARROW_DELTAS: Record<string, { dx: number; dy: number }> = {
 }
 
 const draft = useEditDraftStore()
-const { geometry, quarterTurns, source, currentImageId } = storeToRefs(draft)
+const { geometry, quarterTurns, source, currentImageId, hidesFaces } = storeToRefs(draft)
 const { images } = storeToRefs(useBatchStore())
 
 const image = computed(
@@ -439,6 +440,12 @@ function onHandleKeydown(corner: Corner, event: KeyboardEvent): void {
           @keydown="onHandleKeydown(corner, $event)"
         ></div>
       </div>
+
+      <EditFaceLayer
+        v-if="resolved && hidesFaces"
+        :image-rect="resolved.imageRect"
+        :quarter-turns="quarterTurns"
+      />
     </div>
   </div>
 </template>

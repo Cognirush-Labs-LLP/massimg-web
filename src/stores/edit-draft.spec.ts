@@ -6,6 +6,7 @@ import type { EditRecord, ImageRecord } from '@/domain/types'
 import { cropOpFixture, imageRecordFixture, rotateOpFixture } from '@/domain/types.fixtures'
 import { useBatchStore } from './batch'
 import { useEditDraftStore } from './edit-draft'
+import { useSettingsStore } from './settings'
 import { useUiStore } from './ui'
 
 /** 2:1 source inside a square frame, chosen so `fitScale` is a clean 0.5 and every arithmetic
@@ -343,5 +344,103 @@ describe('useEditDraftStore background row visibility', () => {
 
     vi.advanceTimersByTime(100) // t=1900 — a full debounce window after the *last* change
     expect(draft.visibleBackgroundRow).toBe(true)
+  })
+})
+
+describe('useEditDraftStore: Hide Faces boxes', () => {
+  const first = { x: 0.1, y: 0.1, width: 0.2, height: 0.2 }
+  const second = { x: 0.5, y: 0.5, width: 0.2, height: 0.2 }
+  const drawn = { x: 0.7, y: 0.1, width: 0.1, height: 0.1 }
+
+  function stored(id: ImageRecord['id']): ImageRecord | undefined {
+    return useBatchStore().images.find((candidate) => candidate.id === id)
+  }
+
+  it('applies only when Hide Faces is on and the image is still', () => {
+    const image = seed()
+    const draft = useEditDraftStore()
+    draft.initFor(image, FRAME)
+    expect(draft.hidesFaces).toBe(false)
+
+    useSettingsStore().hideFaces = 'blur'
+    expect(draft.hidesFaces).toBe(true)
+
+    useBatchStore().updateImage(image.id, { isAnimated: true })
+    expect(draft.hidesFaces).toBe(false)
+  })
+
+  it("shows the image's boxes, and once changed, this session's", () => {
+    const image = seed({ faces: [first, second] })
+    const draft = useEditDraftStore()
+    draft.initFor(image, FRAME)
+    expect(draft.faces).toEqual([first, second])
+
+    draft.removeFace(0)
+    draft.addFace(drawn)
+
+    expect(draft.faces).toEqual([second, drawn])
+    expect(stored(image.id)?.faces).toEqual([first, second])
+  })
+
+  it('apply stores the changed boxes and marks them edited', () => {
+    const image = seed({ faces: [first, second] })
+    const draft = useEditDraftStore()
+    draft.initFor(image, FRAME)
+    draft.removeFace(1)
+
+    draft.apply()
+
+    expect(stored(image.id)?.faces).toEqual([first])
+    expect(stored(image.id)?.facesEdited).toBe(true)
+  })
+
+  it('apply with every box removed stores an empty, edited list', () => {
+    const image = seed({ faces: [first] })
+    const draft = useEditDraftStore()
+    draft.initFor(image, FRAME)
+    draft.removeFace(0)
+
+    draft.apply()
+
+    expect(stored(image.id)?.faces).toEqual([])
+    expect(stored(image.id)?.facesEdited).toBe(true)
+  })
+
+  it('apply with the boxes untouched leaves them, and a scan still to store them, alone', () => {
+    const image = seed()
+    const draft = useEditDraftStore()
+    draft.initFor(image, FRAME)
+
+    draft.apply()
+
+    expect(stored(image.id)?.faces).toBeUndefined()
+    expect(stored(image.id)?.facesEdited).toBeUndefined()
+  })
+
+  it('cancel discards changed boxes, and reset forgets them and draw mode', () => {
+    const image = seed({ faces: [first] })
+    const draft = useEditDraftStore()
+    draft.initFor(image, FRAME)
+    draft.addFace(drawn)
+    draft.setAddingFace(true)
+
+    draft.cancel()
+    expect(stored(image.id)?.faces).toEqual([first])
+
+    draft.reset()
+    expect(draft.addingFace).toBe(false)
+    draft.initFor(image, FRAME)
+    expect(draft.faces).toEqual([first])
+  })
+
+  it('adds and removes nothing before the image has been scanned', () => {
+    const image = seed()
+    const draft = useEditDraftStore()
+    draft.initFor(image, FRAME)
+
+    draft.addFace(drawn)
+    draft.removeFace(0)
+
+    expect(draft.faces).toBeUndefined()
   })
 })

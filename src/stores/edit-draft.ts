@@ -26,7 +26,7 @@ import {
   type TypedDimension,
 } from '@/domain/edit'
 import { isAlphaCapable } from '@/domain/format'
-import type { EditOp, EditRecord, ImageId, ImageRecord, Rgba } from '@/domain/types'
+import type { EditOp, EditRecord, ImageId, ImageRecord, NormalisedRect, Rgba } from '@/domain/types'
 import { useBatchStore } from './batch'
 import { useSettingsStore } from './settings'
 import { useUiStore } from './ui'
@@ -102,6 +102,29 @@ export const useEditDraftStore = defineStore('edit-draft', () => {
   const entryOps = ref<EditOp[]>([])
   const entryTrailingResize = ref<Extract<EditOp, { kind: 'resize' }> | null>(null)
   const entryVersion = ref(0)
+
+  // Hide Faces' boxes as changed in this session, in the stored form (source-normalized, enlarged);
+  // `null` while untouched, so Apply leaves the record's own boxes, and a scan still storing them,
+  // alone. `addingFace` is draw mode: a drag on the frame adds a face instead of moving the crop.
+  const editedFaces = ref<NormalisedRect[] | null>(null)
+  const addingFace = ref(false)
+
+  const currentImage = computed(() =>
+    useBatchStore().images.find((image) => image.id === currentImageId.value),
+  )
+
+  /** Hide Faces applies to this image: the option is on and the image is still (`resolveSettings`). */
+  const hidesFaces = computed(
+    () =>
+      useSettingsStore().hideFaces !== 'off' &&
+      currentImage.value !== undefined &&
+      !currentImage.value.isAnimated,
+  )
+
+  /** The boxes Edit shows: this session's, else the image's own. `undefined` while not scanned. */
+  const faces = computed<readonly NormalisedRect[] | undefined>(
+    () => editedFaces.value ?? currentImage.value?.faces,
+  )
 
   const input = computed<CropGeometryInput>(() => ({
     source: source.value,
@@ -260,6 +283,24 @@ export const useEditDraftStore = defineStore('edit-draft', () => {
     entryOps.value = []
     entryTrailingResize.value = null
     entryVersion.value = 0
+    editedFaces.value = null
+    addingFace.value = false
+  }
+
+  function removeFace(index: number): void {
+    const current = faces.value
+    if (current === undefined) return
+    editedFaces.value = current.filter((_, at) => at !== index)
+  }
+
+  function addFace(box: NormalisedRect): void {
+    const current = faces.value
+    if (current === undefined) return
+    editedFaces.value = [...current, box]
+  }
+
+  function setAddingFace(value: boolean): void {
+    addingFace.value = value
   }
 
   /**
@@ -363,7 +404,16 @@ export const useEditDraftStore = defineStore('edit-draft', () => {
     const nextEdit: EditRecord | null =
       finalOps.length === 0 ? null : { ops: finalOps, version: entryVersion.value + 1 }
 
-    useBatchStore().updateImage(id, { edit: nextEdit })
+    useBatchStore().updateImage(id, {
+      edit: nextEdit,
+      // Written directly rather than through `storeFaces`, which never overwrites: that rule keeps a
+      // late scan from replacing boxes, and here the user's own boxes must replace the scan's. Each
+      // box is copied to a plain object, because boxes read off the store are reactive Proxies,
+      // which a job cannot carry to a worker (the same `DataCloneError` as `sanitizedEdit`'s).
+      ...(editedFaces.value === null
+        ? {}
+        : { faces: editedFaces.value.map((box) => ({ ...box })), facesEdited: true as const }),
+    })
     useUiStore().closeEdit()
   }
 
@@ -401,6 +451,12 @@ export const useEditDraftStore = defineStore('edit-draft', () => {
     showsBackgroundRow,
     visibleBackgroundRow,
     hasStoredEdit,
+    hidesFaces,
+    faces,
+    addingFace,
+    removeFace,
+    addFace,
+    setAddingFace,
     initFor,
     reset,
     setFrame,

@@ -590,7 +590,7 @@ A WASM encode cannot be interrupted once it has started. Cancellation therefore 
 | PNG quantized | PNG output below a slider value of 85. States that PNG was not written losslessly. |
 | Colour converted | Colour information could not be carried by the output format and pixels were converted to sRGB. |
 | Auxiliary images dropped | A Live Photo or depth-carrying HEIC was processed to its primary image only. |
-| No faces found | Hide faces was on and no face was found in a still image, so nothing in it was hidden (`docs/hide-faces.md`). |
+| No faces found | Hide faces was on and no face was found in a still image, so nothing in it was hidden (`docs/hide-faces.md`). Not reported when the user removed every face in Edit. |
 - R-X35 Ordinary successes are counted in the summary but not listed individually. A four hundred line list of files that worked is noise.
 - R-X36 Files that are not images are never mentioned, in any section. That a spreadsheet was not compressed needs no explanation.
 - R-X37 Relative paths are used throughout when the batch came from a folder, so an entry identifies one file unambiguously.

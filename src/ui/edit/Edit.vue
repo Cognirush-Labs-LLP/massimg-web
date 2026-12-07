@@ -12,6 +12,7 @@ import { useBatchStore } from '@/stores/batch'
 import { useEditDraftStore } from '@/stores/edit-draft'
 import { useUiStore } from '@/stores/ui'
 import EditBackgroundRow from './EditBackgroundRow.vue'
+import EditFacesRow from './EditFacesRow.vue'
 import EditFrame from './EditFrame.vue'
 import EditRatioRow from './EditRatioRow.vue'
 import { useEditKeyboard } from './useEditKeyboard'
@@ -66,6 +67,7 @@ useEditKeyboard()
 <template>
   <div v-if="image" class="edit-mode" data-testid="edit-root">
     <EditRatioRow />
+    <EditFacesRow v-if="draft.hidesFaces" :image-id="image.id" />
     <EditFrame />
     <EditBackgroundRow v-if="draft.visibleBackgroundRow" />
   </div>

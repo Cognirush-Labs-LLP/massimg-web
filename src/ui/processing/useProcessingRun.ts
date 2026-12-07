@@ -236,7 +236,8 @@ export function useProcessingRun(): ProcessingRunState {
     // and returns them. A separate scan per image would queue every scan ahead of every encode, so
     // nothing would finish until the whole batch had been scanned. Read off the live record, which
     // Preview may have filled since the run's snapshot was taken.
-    const stored = batchStore.images.find((candidate) => candidate.id === image.id)?.faces
+    const live = batchStore.images.find((candidate) => candidate.id === image.id)
+    const stored = live?.faces
     const faces = resolution.settings.faceMask === undefined || !stored ? undefined : toRaw(stored)
 
     const job: Job = {
@@ -247,6 +248,7 @@ export function useProcessingRun(): ProcessingRunState {
       intent: 'run',
       caveats: resolution.caveats,
       ...(faces ? { faces } : {}),
+      ...(live?.facesEdited ? { facesEdited: true } : {}),
     }
 
     const outcome = await pool.run(job).done

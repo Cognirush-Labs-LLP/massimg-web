@@ -18,11 +18,13 @@ import {
   geometryEdit,
   trailingResizeOp,
   rotateCropInput,
+  rotateNormalisedRect,
   rotateSize,
   snapMoveToImage,
   snapResizeToImage,
   toFrameRect,
   toNormalisedRect,
+  unrotateNormalisedRect,
   withTrailingResize,
   type CropGeometryInput,
   type FrameRect,
@@ -639,5 +641,27 @@ describe('snapResizeToImage', () => {
   it('does not snap just past the threshold', () => {
     const rect = { left: 91, top: 50, width: 200, height: 150 } satisfies FrameRect // 9px from left 100
     expect(snapResizeToImage(rect, 'bottom-right', imageRect)).toEqual(rect)
+  })
+})
+
+describe('rotateNormalisedRect', () => {
+  const topLeft = { x: 0.1, y: 0.2, width: 0.3, height: 0.1 }
+
+  it('turns a box with the image, a quarter clockwise per turn', () => {
+    // A quarter turn clockwise carries the top-left corner to the top-right.
+    expect(rotateNormalisedRect(topLeft, 1)).toEqual({ x: 0.7, y: 0.1, width: 0.1, height: 0.3 })
+    const half = rotateNormalisedRect(topLeft, 2)
+    expect(half.x).toBeCloseTo(0.6)
+    expect(half.y).toBeCloseTo(0.7)
+    expect([half.width, half.height]).toEqual([0.3, 0.1])
+    expect(rotateNormalisedRect(topLeft, 0)).toEqual(topLeft)
+  })
+
+  it.each([0, 1, 2, 3] as const)('is undone by unrotateNormalisedRect after %i turns', (turns) => {
+    const back = unrotateNormalisedRect(rotateNormalisedRect(topLeft, turns), turns)
+    expect(back.x).toBeCloseTo(topLeft.x)
+    expect(back.y).toBeCloseTo(topLeft.y)
+    expect(back.width).toBeCloseTo(topLeft.width)
+    expect(back.height).toBeCloseTo(topLeft.height)
   })
 })

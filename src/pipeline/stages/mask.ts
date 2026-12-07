@@ -55,6 +55,27 @@ export function toMaskBoxes(
   })
 }
 
+/** The bounds of the ellipse `applyFaceMask` paints for `box`: what Edit draws. */
+export function maskBoundsOf(box: NormalisedRect): NormalisedRect {
+  return scaleAboutCenter(box, ELLIPSE_SCALE)
+}
+
+/** The box whose mask ellipse has exactly these bounds: how Edit stores a drawn face. */
+export function boxForMaskBounds(bounds: NormalisedRect): NormalisedRect {
+  return scaleAboutCenter(bounds, 1 / ELLIPSE_SCALE)
+}
+
+function scaleAboutCenter(rect: NormalisedRect, scale: number): NormalisedRect {
+  const width = rect.width * scale
+  const height = rect.height * scale
+  return {
+    x: rect.x + (rect.width - width) / 2,
+    y: rect.y + (rect.height - height) / 2,
+    width,
+    height,
+  }
+}
+
 interface Ellipse {
   cx: number
   cy: number

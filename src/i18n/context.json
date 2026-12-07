@@ -1019,6 +1019,41 @@
     "control": "ARIA label on a small focusable handle with no visible text of its own.",
     "maxLength": 40
   },
+  "edit.faces.groupLabel": {
+    "situation": "Accessible name for the Edit-mode row about Hide Faces: how many faces will be blurred or covered, and the button to add one the app missed. Shown only when the Hide faces option is on.",
+    "control": "ARIA label on a group of a status text and one or two buttons, not rendered as visible text.",
+    "maxLength": 30
+  },
+  "edit.faces.finding": {
+    "situation": "Shown in Edit mode while the app is still looking for faces in this image, before the faces it will hide can be shown. Can take several seconds.",
+    "control": "Short status text in a row above the image. Not interactive.",
+    "maxLength": 30
+  },
+  "edit.faces.count": {
+    "situation": "How many faces the app will blur or cover in this image: the ones it found, after the user removed or added any. {count} is a whole number, possibly 0.",
+    "control": "Short status text in a row above the image, beside the Add face button. Not interactive.",
+    "maxLength": 30
+  },
+  "edit.faces.add": {
+    "situation": "Starts drawing mode, in which the user drags over a face the app missed so that it is hidden too.",
+    "control": "Button label in a row above the image.",
+    "maxLength": 20
+  },
+  "edit.faces.drawHint": {
+    "situation": "Shown while drawing mode is on: dragging over the image now marks a face to hide instead of moving the crop area. Several faces can be added in a row.",
+    "control": "Short instruction text in a row above the image, beside the Done button. Not interactive.",
+    "maxLength": 40
+  },
+  "edit.faces.done": {
+    "situation": "Ends drawing mode, so dragging over the image moves the crop area again. Nothing is saved until the user applies the edit.",
+    "control": "Button label in a row above the image.",
+    "maxLength": 15
+  },
+  "edit.faces.remove": {
+    "situation": "Accessible name for the small × button on each face the app will hide; pressing it stops that face from being blurred or covered. {number} counts the faces from 1.",
+    "control": "ARIA label on a small icon-only button at the corner of an outlined face.",
+    "maxLength": 30
+  },
   "rejection.heading": {
     "situation": "Heading above the selection-time rejection list (T39, R-E2), one dismissible panel shown once per selection action rather than one alert per file.",
     "control": "Static section heading above a dismissible panel.",

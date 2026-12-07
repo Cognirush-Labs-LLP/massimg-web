@@ -3,6 +3,8 @@ import {
   ELLIPSE_SCALE,
   MASK_ENLARGE,
   applyFaceMask,
+  boxForMaskBounds,
+  maskBoundsOf,
   toMaskBoxes,
   type MaskablePixels,
 } from './mask'
@@ -149,5 +151,21 @@ describe('applyFaceMask: smiley', () => {
     expect(pixel(image, 100, 123)).toEqual([61, 43, 31, 255])
     expect(pixel(image, 51, 51)).toEqual(pixel(before, 51, 51))
     expect(pixel(image, 10, 100)).toEqual(pixel(before, 10, 100))
+  })
+})
+
+describe('maskBoundsOf and boxForMaskBounds', () => {
+  it('give the bounds of the ellipse the mask paints, and the box that paints given bounds', () => {
+    const box = { x: 0.25, y: 0.25, width: 0.5, height: 0.5 }
+    const bounds = maskBoundsOf(box)
+    // The mask's ellipse has a 45 px radius about (100, 100) in a 200 px image (see above).
+    expect(bounds.x * 200).toBeCloseTo(55)
+    expect(bounds.width * 200).toBeCloseTo(90)
+
+    const back = boxForMaskBounds(bounds)
+    expect(back.x).toBeCloseTo(box.x)
+    expect(back.y).toBeCloseTo(box.y)
+    expect(back.width).toBeCloseTo(box.width)
+    expect(back.height).toBeCloseTo(box.height)
   })
 })

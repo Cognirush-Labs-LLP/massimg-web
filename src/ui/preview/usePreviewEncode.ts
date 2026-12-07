@@ -359,6 +359,7 @@ export function usePreviewEncode(options: PreviewEncodeOptions): PreviewEncodeSt
       settings: resolution.settings,
       intent: 'preview',
       ...(faces ? { faces } : {}),
+      ...(image.facesEdited ? { facesEdited: true } : {}),
     }
     const outcome = await pool.run(job).done
 
@@ -394,8 +395,8 @@ export function usePreviewEncode(options: PreviewEncodeOptions): PreviewEncodeSt
       compressedBytes.value = outcome.result.bytes.byteLength
       outputSelection.value = outcome.result.selection
       // From the result rather than `faces`: when the scan did not complete, the encode detected
-      // for itself and returns what it found.
-      facesFound.value = outcome.result.faces?.length ?? null
+      // for itself and returns what it found. Boxes the user edited are not a finding to report.
+      facesFound.value = image.facesEdited ? null : (outcome.result.faces?.length ?? null)
       if (faces === undefined && outcome.result.faces !== undefined) {
         storeFaces(image.id, outcome.result.faces)
       }
