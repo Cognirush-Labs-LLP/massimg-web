@@ -23,8 +23,16 @@ const toggle = '[data-testid="additional-options-toggle"]'
 const hideFaces = '[data-testid="hide-faces-toggle"]'
 
 describe('SidePanelAdditional', () => {
-  it('starts collapsed and expands in place', async () => {
+  it('starts expanded with Hide faces off, and collapses and expands in place', async () => {
     const wrapper = mount(SidePanelAdditional)
+    expect(wrapper.find(toggle).attributes('aria-expanded')).toBe('true')
+    expect(wrapper.find<HTMLInputElement>(hideFaces).element.checked).toBe(false)
+    expect(useSettingsStore().hideFaces).toBe('off')
+    expect(warmPreview).not.toHaveBeenCalled()
+    expect(warmRun).not.toHaveBeenCalled()
+
+    await wrapper.find(toggle).trigger('click')
+
     expect(wrapper.find(toggle).attributes('aria-expanded')).toBe('false')
     expect(wrapper.find(hideFaces).exists()).toBe(false)
 
@@ -40,7 +48,6 @@ describe('SidePanelAdditional', () => {
 
   it('turns Hide faces on with Blur face, and loads the detector straight away', async () => {
     const wrapper = mount(SidePanelAdditional)
-    await wrapper.find(toggle).trigger('click')
     await wrapper.find(hideFaces).setValue(true)
 
     expect(useSettingsStore().hideFaces).toBe('blur')
@@ -53,7 +60,6 @@ describe('SidePanelAdditional', () => {
 
   it('switches to the smiley and remembers it when turned off and on again', async () => {
     const wrapper = mount(SidePanelAdditional)
-    await wrapper.find(toggle).trigger('click')
     await wrapper.find(hideFaces).setValue(true)
     await wrapper.find('[data-testid="hide-faces-smiley"]').setValue(true)
     expect(useSettingsStore().hideFaces).toBe('smiley')

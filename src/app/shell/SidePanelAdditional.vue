@@ -12,9 +12,7 @@ import { getProcessingPool } from '@/ui/processing/processing-pool'
 const settings = useSettingsStore()
 const { hideFaces } = storeToRefs(settings)
 
-// The mobile Drawer remounts the panel each time it opens, so an option that is on starts expanded
-// rather than hidden behind a closed disclosure.
-const open = ref(hideFaces.value !== 'off')
+const open = ref(true)
 const lastStyle = ref<FaceMaskStyle>(hideFaces.value === 'off' ? 'blur' : hideFaces.value)
 
 function choose(style: FaceMaskStyle | 'off'): void {

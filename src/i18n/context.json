@@ -535,7 +535,7 @@
     "maxLength": 90
   },
   "panel.additional.toggle": {
-    "situation": "At the bottom of the side panel, below the Format section. Expands in place to show less common options (currently only Hide faces).",
+    "situation": "At the bottom of the side panel, below the Format section. Collapses or expands less common options (currently only Hide faces) in place. Starts expanded.",
     "control": "Link-styled button with a chevron; toggles the section open and closed.",
     "maxLength": 30
   },

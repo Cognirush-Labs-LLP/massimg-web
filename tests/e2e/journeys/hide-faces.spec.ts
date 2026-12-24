@@ -69,7 +69,6 @@ async function meanDifference(page: Page, a: Buffer, b: Buffer, rect: Rect): Pro
 }
 
 async function turnOnHideFaces(page: Page): Promise<void> {
-  await page.getByRole('button', { name: 'Additional options' }).click()
   await page.getByRole('checkbox', { name: 'Hide faces' }).check()
 }
 

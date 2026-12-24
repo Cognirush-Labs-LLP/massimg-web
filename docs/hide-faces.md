@@ -138,7 +138,9 @@ engines where they exist.
   note can state one simple rule.
 - The option lives inside the **Options** panel, under an **Additional options** control at the
   bottom. It looks like a link but has a full touch-sized target, and it expands in place like a
-  tree. It opens no dialog and takes no space from the main stage. Inside it: **Hide Faces**, with
+  tree. It starts expanded, including each time the mobile Options drawer opens, so **Hide Faces**
+  is visible without an extra click; the user can collapse it. Hide Faces itself starts off.
+  It opens no dialog and takes no space from the main stage. Inside it: **Hide Faces**, with
   **Blur face** (default) or **Draw smiley**.
 - The detector is loaded **when the option is turned on**, not when processing starts, so it is ready
   by then: the panel asks both worker pools, Preview's and the run's, to load it

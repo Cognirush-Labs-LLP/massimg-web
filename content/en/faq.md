@@ -30,7 +30,7 @@ No. There are no accounts, tracking cookies or fingerprinting. The website count
 Yes. In private windows, some browsers (Firefox and Safari) don't let websites store temporary files, so the app keeps your results in memory instead. Because of that, it may handle fewer or smaller images at once. If the browser has no room for an image you add, that image isn't added and the app tells you why.
 
 **Can it hide faces in my photos?**
-Yes. Open **Additional options**, turn on **Hide faces**, and choose whether to blur faces or cover them with a smiley. This all happens on your device. It can miss a face or cover something that isn't one, so check the preview before saving. In **Edit** you can remove a cover, or drag over a face it missed to hide it. Faces in animated images aren't hidden.
+Yes. Under **Additional options**, turn on **Hide faces** and choose whether to blur faces or cover them with a smiley. This all happens on your device. It can miss a face or cover something that isn't one, so check the preview before saving. In **Edit** you can remove a cover, or drag over a face it missed to hide it. Faces in animated images aren't hidden.
 
 ## 3. Files, formats & folders
 
