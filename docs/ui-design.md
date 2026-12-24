@@ -519,6 +519,9 @@ background.
 A segmented control with two options: **Quality** and **Size**. Only one target
 type is active per batch.
 
+Each half carries a radio dot, as the Dimension rows do, and the selected half has a
+grey fill. A solid tint fill here competes with the mobile drawer's **Hide** button.
+
 ### Quality target (default)
 
 - Slider, range 10–100, with a large mono numeric readout above it.

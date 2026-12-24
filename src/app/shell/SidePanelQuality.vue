@@ -240,8 +240,30 @@ function setUnit(unit: SizeUnit): void {
 
 .target-toggle-button.active,
 .unit-toggle-button.active {
-  background: var(--color-tint);
+  background: var(--color-border-group);
   color: var(--color-primary);
+}
+
+.target-toggle-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+/* Same dot as SidePanelDimension.vue's rows. */
+.target-toggle-button::before {
+  content: '';
+  flex: none;
+  inline-size: 16px;
+  block-size: 16px;
+  border: 1.5px solid var(--color-border-control);
+  border-radius: 50%;
+}
+
+.target-toggle-button.active::before {
+  border-width: 4px;
+  border-color: var(--color-tint);
 }
 
 .target-toggle-button:disabled {
