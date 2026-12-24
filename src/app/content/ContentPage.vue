@@ -1,20 +1,30 @@
 <script setup lang="ts">
 // Renders one of the four public content pages (FAQ, Privacy, Terms, Desktop) from markdown
-// (Technical Design §12.4, R-S4, R-S5). Locale is hardcoded to the default for now, matching
-// src/i18n/t.ts's own "no real switcher yet" state — wiring the active locale through is T48's
-// job, once more than one locale exists.
+// (Technical Design §12.4, R-S4, R-S5). `lang` names the language the text is written in, which is
+// not the page's own when the locale has no translation: screen readers and font choice follow it.
 import { computed } from 'vue'
-import { defaultLocale } from '@/config/site'
-import { loadRawContent, type ContentPageId } from './content'
+import { useRoute } from 'vue-router'
+import { localeFromPath, pathInLocale } from '@/i18n/localePaths'
+import { contentLocale, loadRawContent, type ContentPageId } from './content'
 import { renderMarkdown } from './renderMarkdown'
 
 const props = defineProps<{ page: ContentPageId }>()
 
-const html = computed(() => renderMarkdown(loadRawContent(defaultLocale, props.page)))
+const route = useRoute()
+const locale = computed(() => localeFromPath(route.path))
+const html = computed(() =>
+  renderMarkdown(loadRawContent(locale.value, props.page), (path) =>
+    pathInLocale(path, locale.value),
+  ),
+)
 </script>
 
 <template>
-  <article :class="['content-page', `content-page--${page}`]" v-html="html" />
+  <article
+    :class="['content-page', `content-page--${page}`]"
+    :lang="contentLocale(locale, page)"
+    v-html="html"
+  />
 </template>
 
 <style>

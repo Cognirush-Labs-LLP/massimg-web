@@ -11,24 +11,23 @@ single-image cropping. No server, no accounts — everything happens in the brow
 ## Read these first, in order
 
 1. `docs/functional-design.md` — requirements (`R-xx` IDs), UI behaviour, principles.
-2. `docs/technical-design.md` — architecture, stack, module structure, the sections tasks point at.
+2. `docs/technical-design.md` — architecture, stack, module structure.
 3. `docs/assumptions.md` — the Assumptions Register (`A1`, `B4`, `D7`, ...). Anything below 75%
    confidence has a fallback documented against it.
-4. `docs/tasks.md` — the sequential build plan. **Start here for "what do I do next."**
 
-## Working through `docs/tasks.md`
+`docs/tasks.md` and `docs/task-notes/` are the history of how the first release was built. Do not
+plan work from them, add to them or write handover notes. Read a note when a code comment cites it.
+If a change makes an entry there misleading, add a one-line "Changed later" pointer under it and
+leave the original text alone.
 
-Tasks run in order; a task's dependencies are always earlier in the list. Before starting a task:
+## Documenting new work
 
-1. Read `docs/functional-design.md` for every requirement ID the task names.
-2. Read the `docs/technical-design.md` section(s) the task names.
-3. Read the handover notes (`docs/task-notes/T<nn>.md`) of the two or three most recently completed
-   tasks — not all of them.
+- Most changes need no document: the code, its comments and its tests are the reference.
+- Correct any line in the design documents that a change makes untrue.
+- A new feature whose decisions a later change could undo by accident gets its own document under
+  `docs/`, as `docs/hide-faces.md` does, or its own folder if it needs more than one.
 
-A task is finished only when its **Done when** conditions all hold *and* its handover note
-(`docs/task-notes/T<nn>.md`) is written, using the template in `docs/tasks.md`.
-
-### Rules (from `docs/tasks.md` — do not weaken these)
+## Rules (do not weaken these)
 
 - **The UI mockup is a reference, not a spec.** `docs/sample_design/` (see its README) is a click-through
   prototype made early, with simulated compression, that predates and does not fully track
@@ -36,16 +35,15 @@ A task is finished only when its **Done when** conditions all hold *and* its han
   interaction behaviour where the design docs are silent, but where it conflicts with them — including
   changes made to the design docs after the mockup was created — the design docs win.
 - **Do not invent requirements.** If the design documents don't answer a question, that's not yours to
-  decide silently. Small implementation choices go in the handover note under "Decisions made." Anything
-  that changes user-visible behaviour is a blocker: stop, write the note with status `blocked`, and state
-  the question.
+  decide silently. Mention small implementation choices when you hand the work over. Anything that
+  changes user-visible behaviour is a blocker: stop and ask.
 - **When measurement contradicts the Assumptions Register, update it.** It's a living document — change
-  the entry in place, record new confidence and evidence, note it under "Surprises." If a failed
-  assumption invalidates a Technical Design decision, say so rather than quietly working around it.
+  the entry in place and record new confidence and evidence. If a failed assumption invalidates a
+  Technical Design decision, say so rather than quietly working around it.
 - **Principles outrank requirements** (Functional Design §1.4). A requirement that conflicts with a
   principle is wrong — flag it, don't implement it.
-- **Tests are part of the task, not a later task.** A task that adds a pure function adds its unit tests.
-  There is no cleanup phase at the end of the list.
+- **Tests are part of the change, not a later one.** A change that adds a pure function adds its unit
+  tests.
 
 ## Keeping `content/en/faq.md` current
 
@@ -85,8 +83,10 @@ docs/
   functional-design.md
   technical-design.md
   assumptions.md
-  tasks.md
-  task-notes/          T01.md, T02.md, ... — one handover note per completed task
+  hide-faces.md         one feature's decisions and why they were made
+  lang/                 future_notes.md: the plan for the first language after English
+  tasks.md              history: the plan the first release was built from
+  task-notes/           history: T01.md, T02.md, ... — one handover note per task
   sample_design/        imported Claude Design prototype — visual/interaction reference only, see its README
 3rd_party_licenses/    one directory per bundled component (populated by T06)
 3rd_party_builds/      build scripts for WASM we compile ourselves; each fetches its upstream source at a
@@ -107,11 +107,7 @@ CONTRIBUTING.md        contributor guide: what to run, what a green run proves, 
 LICENSE                AGPL v3 (added by T06)
 ```
 
-`src/` holds the Vite/Vue/TypeScript/Pinia/Vitest scaffold from **T04** onward, and the
-core pipeline (decode, resize, encode, formats) through **T30**. Phase 5 onward
-(interface, public site, completeness, release) is still ahead of it.
-
-## Stack (once T04 is done)
+## Stack
 
 TypeScript (`strict`, `noUncheckedIndexedAccess`), Vue 3 (`<script setup>`), Vite, Pinia, Vitest,
 Playwright (Chromium/Firefox/WebKit), Prettier, ESLint, `vue-tsc`. Full rationale in
@@ -144,8 +140,7 @@ Both describe a fact about the outside world the code can't express by itself �
 about how the change came to be. An `R-xx` or `T<nn>` tag may ride along as a pointer to the
 spec, but it must never be the comment's only substance — a comment whose entire content is "this
 exists because of R-xx" or "per T<nn>'s decision" is decision-journal narration, not a mechanism
-or a caution, and belongs in the commit message or the task's handover note
-(`docs/task-notes/T<nn>.md`) instead. A tag attached to a comment is also a claim that it was
+or a caution, and belongs in the commit message or the feature's document instead. A tag attached to a comment is also a claim that it was
 traced correctly — a wrong one (citing a requirement that actually governs something else
 entirely) is worse than no tag, because it misleads anyone later auditing requirement coverage.
 
@@ -175,12 +170,12 @@ fixture sets) live **outside the repo**, on disk at a path given by the user. Th
 ## Version control — do not commit
 
 Agents working in this repo **do not run `git commit`, `git add`/`git stage` (or `git push`)**, even
-at the end of a completed task. Leave changes as working-tree edits and tell the user what's ready;
+when the work is complete. Leave changes as working-tree edits and tell the user what's ready;
 the user stages and commits manually. This holds regardless of general instructions elsewhere that
 assume staging/committing is fine once approved — in this repo it isn't, unless the user explicitly
 says so for that specific action in the moment.
 
-Instead, once a task's changes are ready for review, propose a short commit message (don't commit)
+Instead, once the changes are ready for review, propose a short commit message (don't commit)
 following `docs/commit-guide.md`, so the user can verify the implementation and commit it themselves
 if it looks good. Keep it to the one-line `type: Short description` form unless the change genuinely
 needs the longer body format.

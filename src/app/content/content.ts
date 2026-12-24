@@ -51,14 +51,14 @@ export function substituteOperatorTokens(raw: string, commit: string = __SOURCE_
  * which is an authoring bug (every page must exist at least in the default locale).
  */
 export function loadRawContent(locale: string, page: ContentPageId): string {
-  const localized = rawFiles[keyFor(locale, page)]
-  if (localized !== undefined) {
-    return substituteOperatorTokens(localized)
-  }
-
-  const fallback = rawFiles[keyFor(defaultLocale, page)]
-  if (fallback === undefined) {
+  const raw = rawFiles[keyFor(contentLocale(locale, page), page)]
+  if (raw === undefined) {
     throw new Error(`content: no "${page}" page found for locale "${locale}" or fallback "${defaultLocale}"`)
   }
-  return substituteOperatorTokens(fallback)
+  return substituteOperatorTokens(raw)
+}
+
+/** The locale `page` is actually written in when shown in `locale` (R-S5's fallback). */
+export function contentLocale(locale: string, page: ContentPageId): string {
+  return keyFor(locale, page) in rawFiles ? locale : defaultLocale
 }

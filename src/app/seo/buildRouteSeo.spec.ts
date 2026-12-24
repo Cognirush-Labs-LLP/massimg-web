@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Script } from '@unhead/vue'
-import { buildRouteSeo } from './buildRouteSeo'
+import { buildRouteSeo, type RouteSeoInput } from './buildRouteSeo'
 import { siteBaseUrl, siteName } from '@/config/site'
 
 // Scripts in this test are always ones buildRouteSeo built itself from a JSON.stringify call, so
@@ -9,9 +9,12 @@ function scriptJson<T = unknown>(script: Script): T {
   return JSON.parse(script.innerHTML as string) as T
 }
 
+const english = { lang: 'en', dir: 'ltr', alternates: [] } as const satisfies Partial<RouteSeoInput>
+
 describe('buildRouteSeo', () => {
   it('sets title, description, canonical and Open Graph/Twitter tags from its input', () => {
     const head = buildRouteSeo({
+      ...english,
       path: '/faq',
       title: 'FAQ — Example',
       description: 'FAQ description.',
@@ -37,6 +40,7 @@ describe('buildRouteSeo', () => {
 
   it('tells search engines to skip a noindex route and names no canonical URL for it', () => {
     const head = buildRouteSeo({
+      ...english,
       path: '/some/unknown/address',
       title: 'Not found',
       description: 'Not found description.',
@@ -52,6 +56,7 @@ describe('buildRouteSeo', () => {
 
   it('leaves ordinary routes indexable', () => {
     const head = buildRouteSeo({
+      ...english,
       path: '/faq',
       title: 'FAQ',
       description: 'FAQ description.',
@@ -63,6 +68,7 @@ describe('buildRouteSeo', () => {
 
   it('adds no JSON-LD for an ordinary content route', () => {
     const head = buildRouteSeo({
+      ...english,
       path: '/privacy',
       title: 'Privacy',
       description: 'Privacy description.',
@@ -74,6 +80,7 @@ describe('buildRouteSeo', () => {
 
   it('adds WebApplication JSON-LD for the tool route (R-S7)', () => {
     const head = buildRouteSeo({
+      ...english,
       path: '/',
       title: 'Tool',
       description: 'Tool description.',
@@ -97,6 +104,7 @@ describe('buildRouteSeo', () => {
 
   it('adds FAQPage JSON-LD built from the given entries (R-S7), without duplicating them by hand', () => {
     const head = buildRouteSeo({
+      ...english,
       path: '/faq',
       title: 'FAQ',
       description: 'FAQ description.',
@@ -129,6 +137,7 @@ describe('buildRouteSeo', () => {
 
   it('escapes "<" in JSON-LD so a crafted answer cannot close the script tag early', () => {
     const head = buildRouteSeo({
+      ...english,
       path: '/faq',
       title: 'FAQ',
       description: 'FAQ description.',

@@ -40,7 +40,7 @@ function collectAnswerText(children: Token[], start: number): string {
  * Extracts {question, answer} pairs from a FAQ markdown document for FAQPage JSON-LD (R-S7).
  *
  * content/en/faq.md's established authoring pattern is one paragraph per entry: a bold question
- * ending in "?", a soft line break, then the plain-text answer — never a separate heading per
+ * ending in "?" (or the full-width "？" of Japanese and Chinese), a soft line break, then the plain-text answer — never a separate heading per
  * question (the ## headings are category groupings, not individual Q&A). This walks the same
  * markdown-it token stream renderMarkdown.ts renders from, rather than hand-duplicating the FAQ
  * text into a second, driftable copy (AGENTS.md: content/en/faq.md is the one source of truth).
@@ -69,7 +69,7 @@ export function extractFaqEntries(raw: string): FaqEntry[] {
     }
 
     const { text: question, next } = collectStrongText(children, leadIndex + 1)
-    if (!question.trim().endsWith('?')) {
+    if (!/[?？]$/.test(question.trim())) {
       continue
     }
 

@@ -11,7 +11,7 @@ import { useUiStore } from '@/stores/ui'
 import { removeIngestedImage } from './ingest'
 import { animationOutcome } from '@/domain/job'
 import { useSettingsStore } from '@/stores/settings'
-import { badgeLabel, badgesFor, metaTextFor } from './imageMeta'
+import { badgeLabelFor, badgesFor, metaTextFor } from './imageMeta'
 
 const props = defineProps<{
   image: ImageRecord
@@ -44,7 +44,7 @@ function remove(event: MouseEvent): void {
   <div class="tile" data-testid="gallery-tile" :data-image-id="image.id">
     <div v-if="badges.length > 0" class="badges">
       <span v-for="badge in badges" :key="badge" class="badge" :class="`badge-${badge}`">
-        {{ badgeLabel[badge] }}
+        {{ badgeLabelFor(badge) }}
       </span>
     </div>
     <button

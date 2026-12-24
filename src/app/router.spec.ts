@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { routes } from './router'
 import { supportedLocales } from '@/config/site'
+import { t, type MessageKey } from '@/i18n/t'
 import ToolPage from './ToolPage.vue'
 import FaqPage from './FaqPage.vue'
 import PrivacyPage from './PrivacyPage.vue'
@@ -86,14 +87,12 @@ describe('router', () => {
       router.resolve(path),
     )
 
-    for (const route of resolved) {
-      expect(typeof route.meta.title).toBe('string')
-      expect(route.meta.title).not.toBe('')
-      expect(typeof route.meta.description).toBe('string')
-      expect(route.meta.description).not.toBe('')
-    }
+    const titles = resolved.map((route) => t(route.meta.titleKey as MessageKey))
+    const descriptions = resolved.map((route) => t(route.meta.descriptionKey as MessageKey))
 
-    expect(new Set(resolved.map((route) => route.meta.title)).size).toBe(resolved.length)
-    expect(new Set(resolved.map((route) => route.meta.description)).size).toBe(resolved.length)
+    expect(titles).not.toContain('')
+    expect(descriptions).not.toContain('')
+    expect(new Set(titles).size).toBe(resolved.length)
+    expect(new Set(descriptions).size).toBe(resolved.length)
   })
 })

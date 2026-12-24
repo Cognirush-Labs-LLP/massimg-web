@@ -35,6 +35,12 @@ describe('extractFaqEntries', () => {
     expect(entries).toEqual([])
   })
 
+  it('accepts the full-width question mark Japanese and Chinese use', () => {
+    const entries = extractFaqEntries('**無料ですか？**\nはい、無料です。')
+
+    expect(entries).toEqual([{ question: '無料ですか？', answer: 'はい、無料です。' }])
+  })
+
   it('skips a plain paragraph with no leading bold run', () => {
     const entries = extractFaqEntries('Just a sentence, no bold lead-in.')
 

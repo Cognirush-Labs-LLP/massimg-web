@@ -8,7 +8,7 @@
 // File names to probe are taken from the local dist/, so run it from the checkout that produced
 // the uploaded build.
 
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const base = (process.argv[2] ?? '').replace(/\/+$/, '')
@@ -94,6 +94,23 @@ check(
   slash.status === 301 && new URL(slash.headers.get('location') ?? '', base).pathname === '/faq',
   `${slash.status} ${slash.headers.get('location')}`,
 )
+
+// Translated home pages, dist/ja/index.html served at /ja/.
+const localeHomes = readdirSync(join(process.cwd(), 'dist'), { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => entry.name)
+  .filter((name) => existsSync(join(process.cwd(), 'dist', name, 'index.html')))
+for (const name of localeHomes) {
+  const home = await get(`/${name}/`)
+  check(`/${name}/ answers 200`, home.status === 200, `got ${home.status}`)
+  const bare = await get(`/${name}`)
+  check(
+    `/${name} redirects to /${name}/`,
+    bare.status === 301 &&
+      new URL(bare.headers.get('location') ?? '', base).pathname === `/${name}/`,
+    `${bare.status} ${bare.headers.get('location')}`,
+  )
+}
 
 const wasmResponse = await get(`/assets/${wasm}`, { method: 'HEAD' })
 check(

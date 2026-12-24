@@ -1,5 +1,11 @@
 # Mass Image Compressor Web: Tasks
 
+> **History, not a to-do list.** This is the plan the first release was built from, and it is
+> complete. New work is not added here. The same goes for the handover notes in `docs/task-notes/`,
+> which code comments still cite for the reasoning behind a choice. For how the app works now, read
+> the code and the design documents. Where a later change makes an entry misleading, a "Changed
+> later" line under it says where to look.
+
 A sequential build plan. Each task is sized for one agent session: large enough to be a coherent unit of work, small enough that the whole task fits comfortably in context alongside the code it touches.
 
 ## Repository layout
@@ -1231,6 +1237,8 @@ Production build, content-hashed WASM with long cache lifetimes, deployment to H
   Vite middleware; production is this task's half, and `tests/e2e/credits.spec.ts` asserts the
   content type, so a missing rule is visible rather than silent.
 - Locale routing as real paths with `hreflang` is built in T43, not here; this task verifies it survives the production deploy rather than building it.
+  *Changed later: T43 built the routes only. `hreflang` and the rest of the language support came
+  after the release; see Technical Design §11.*
 
 **Done when:** the site serves over HTTPS, headers verified by fetching them, B6 and B9 updated, and first paint measured on a throttled mobile connection.
 

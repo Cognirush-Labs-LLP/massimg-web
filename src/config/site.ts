@@ -6,19 +6,26 @@
 // Distinct from Vite's own `build.base` option, which is a deployment sub-path for built assets
 // and has nothing to do with which URL the site is canonicalized to or which locales exist.
 
+// Read docs/lang/future_notes.md before adding a language: choosing and switching languages is not
+// built yet.
+//
+// Adding an entry here publishes a language: its pages are routed under /<code>/ and listed in
+// the sitemap. The compiler then asks for its messages in src/i18n/t.ts.
+// Pages in content/<code>/ are optional, and any that is missing shows the default locale's text.
+const locales = [{ code: 'en', label: 'English' }] as const
+
+export type SiteLocaleCode = (typeof locales)[number]['code']
+
 export interface SiteLocale {
-  /** Matches the directory name under src/i18n/ and content/ for this locale. */
-  code: string
-  /** Human-readable name, for a future locale switcher (not built yet). */
+  /** BCP 47 language tag. Also the directory name under src/i18n/ and content/. */
+  code: SiteLocaleCode
+  /** The language's name in that language, for the control that switches language (not built yet). */
   label: string
 }
 
-// Only English exists today (T08). Additional entries arrive as their src/i18n/<code>/ and
-// content/<code>/ directories do (T48 and later) — nothing about the router (src/app/router.ts)
-// or this module's shape changes to accommodate that, only this list grows.
-export const supportedLocales: readonly SiteLocale[] = [{ code: 'en', label: 'English' }] as const
+export const supportedLocales: readonly SiteLocale[] = locales
 
-export const defaultLocale: SiteLocale['code'] = 'en'
+export const defaultLocale: SiteLocaleCode = 'en'
 
 // Reused in Open Graph `og:site_name` and JSON-LD `name` fields (T45, Technical Design §12.5) so
 // every route's structured data agrees with the one name index.html's static fallback title uses.

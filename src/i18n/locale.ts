@@ -8,12 +8,13 @@
 // src/config/site.ts's supportedLocales — that list drives real routing/hreflang/sitemap
 // generation, and a pseudo-locale must never become a routed, indexed locale.
 import { ref } from 'vue'
+import { defaultLocale, type SiteLocaleCode } from '@/config/site'
 
-export type LocaleCode = 'en' | 'pseudo'
+export type LocaleCode = SiteLocaleCode | 'pseudo'
 
 const RTL_LOCALES: ReadonlySet<LocaleCode> = new Set(['pseudo'])
 
-export const currentLocale = ref<LocaleCode>('en')
+export const currentLocale = ref<LocaleCode>(defaultLocale)
 
 export function setLocale(code: LocaleCode): void {
   currentLocale.value = code

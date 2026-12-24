@@ -3,7 +3,7 @@
 // real per-route HTML to dist/ — this script must run after that step (see package.json's
 // `build` script).
 //
-// Reads the actual build output (dist/*.html) rather than re-importing the TypeScript route
+// Reads the actual build output (dist/**/*.html, translated pages being in dist/<locale>/) rather than re-importing the TypeScript route
 // config (src/app/router.ts, src/config/site.ts): this project has no tsx/ts-node/vite-node to
 // run a TS/ESM module with path aliases from a plain Node script, and reading what was really
 // built guarantees the sitemap can never list a route that didn't actually get produced — the
@@ -17,7 +17,7 @@
 // not be listed. Any other non-route HTML file added to dist/ needs the same treatment.
 
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { join, sep } from 'node:path'
 
 const dist = join(process.cwd(), 'dist')
 
@@ -39,13 +39,14 @@ const siteBaseUrl = resolveSiteBaseUrl(process.env.VITE_SITE_BASE_URL)
 const AI_CRAWLERS = ['GPTBot', 'ClaudeBot', 'Google-Extended']
 
 function routeHtmlFiles() {
-  return readdirSync(dist)
+  return readdirSync(dist, { recursive: true })
+    .map((name) => name.split(sep).join('/'))
     .filter((name) => name.endsWith('.html') && name !== '404.html')
     .sort()
 }
 
 function routePathFor(file) {
-  return file === 'index.html' ? '/' : `/${file.slice(0, -'.html'.length)}`
+  return `/${file.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '')}`
 }
 
 function extractTitle(html) {

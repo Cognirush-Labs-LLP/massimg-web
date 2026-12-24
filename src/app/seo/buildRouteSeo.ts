@@ -1,8 +1,14 @@
 import type { Link, Meta, Script } from '@unhead/vue'
 import { siteBaseUrl, siteName } from '@/config/site'
+import type { LocaleCode } from '@/i18n/locale'
 import type { FaqEntry } from '@/app/content/extractFaqEntries'
 
 export interface RouteSeoInput {
+  /** Language and writing direction of the page, set on <html>. */
+  lang: LocaleCode
+  dir: 'ltr' | 'rtl'
+  /** This page's path in every published language, itself included; empty if there is only one. */
+  alternates: { hreflang: string; path: string }[]
   /** Router path, e.g. '/', '/faq'. Combined with siteBaseUrl for the canonical URL and JSON-LD `url`. */
   path: string
   title: string
@@ -22,6 +28,7 @@ export interface RouteSeoInput {
 // function returns is guaranteed assignable straight into useHead() — see useRouteSeo.ts.
 export interface RouteSeoHead {
   title: string
+  htmlAttrs: { lang: string; dir: 'ltr' | 'rtl' }
   meta: Meta[]
   link: Link[]
   script: Script[]
@@ -94,8 +101,18 @@ export function buildRouteSeo(input: RouteSeoInput): RouteSeoHead {
 
   return {
     title: input.title,
+    htmlAttrs: { lang: input.lang, dir: input.dir },
     meta,
-    link: input.noindex ? [] : [{ rel: 'canonical', href: canonical }],
+    link: input.noindex
+      ? []
+      : [
+          { rel: 'canonical', href: canonical },
+          ...input.alternates.map(({ hreflang, path }) => ({
+            rel: 'alternate' as const,
+            hreflang,
+            href: `${siteBaseUrl}${path}`,
+          })),
+        ],
     script,
   }
 }

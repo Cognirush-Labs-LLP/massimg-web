@@ -166,6 +166,9 @@ export default defineConfig({
   // route-by-route Node prerender options live here rather than a separate file.
   ssgOptions: {
     script: 'async',
+    // One page at a time: every page renders in one Node process and the interface language is a
+    // module-level value (src/i18n/locale.ts), so pages rendered together would share a language.
+    concurrency: 1,
     formatting: 'minify',
     // `paths` includes the not-found route's wildcard pattern, which is not a page address, so
     // it is dropped and the route is rendered once at /404 instead. That writes dist/404.html,

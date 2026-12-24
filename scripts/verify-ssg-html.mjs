@@ -5,8 +5,8 @@
 // headless browser with JS disabled is still a browser engine, not a disk read. Run via
 // `pnpm build && pnpm verify:ssg`; see docs/task-notes/T31.md and T43.md.
 
-import { existsSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { join, sep } from 'node:path'
 
 const dist = join(process.cwd(), 'dist')
 
@@ -121,23 +121,54 @@ function firstDuplicate(values) {
 
 let seoFailed = false
 
-const seoEntries = routeChecks.map(({ file }) => {
-  const html = readFileSync(file, 'utf8')
-  return { file, title: extractTitle(html), canonical: extractCanonical(html) }
+// Every page the build wrote, translated ones (dist/<locale>/...) included, so a language added
+// to the site is checked without being listed here.
+const pageFiles = readdirSync(dist, { recursive: true })
+  .map((name) => name.split(sep).join('/'))
+  .filter((name) => name.endsWith('.html') && name !== '404.html')
+
+const seoEntries = pageFiles.map((file) => {
+  const html = readFileSync(join(dist, file), 'utf8')
+  return {
+    file,
+    title: extractTitle(html),
+    canonical: extractCanonical(html),
+    lang: /<html[^>]*\blang="([^"]*)"/i.exec(html)?.[1] ?? '',
+    alternates: [...html.matchAll(/<link[^>]*\brel="alternate"[^>]*>/gi)].map(
+      ([tag]) => /\bhref="([^"]*)"/i.exec(tag)?.[1] ?? '',
+    ),
+  }
 })
 
-for (const { file, title, canonical } of seoEntries) {
-  if (!title) {
-    console.error(`T45 check: ${file} has no <title>.`)
-    seoFailed = true
+const rootLang = seoEntries.find((entry) => entry.file === 'index.html')?.lang
+const canonicals = new Set(seoEntries.map((entry) => entry.canonical))
+
+for (const { file, title, canonical, lang, alternates } of seoEntries) {
+  const problems = []
+  if (!title) problems.push('has no <title>')
+  if (!canonical) problems.push('has no canonical <link>')
+
+  // Files in dist/ja/ are Japanese; files directly in dist/ are in the default language.
+  const expectedLang = file.includes('/') ? file.split('/')[0] : rootLang
+  if (!lang || lang !== expectedLang) {
+    problems.push(`declares lang="${lang}", expected "${expectedLang}"`)
   }
-  if (!canonical) {
-    console.error(`T45 check: ${file} has no canonical <link>.`)
+
+  if (alternates.length > 0 && !alternates.includes(canonical)) {
+    problems.push('leaves itself out of its hreflang alternates')
+  }
+  for (const href of alternates.filter((href) => !canonicals.has(href))) {
+    problems.push(`names a hreflang alternate that is not a page: ${href}`)
+  }
+
+  for (const problem of problems) {
+    console.error(`T45 check: ${file} ${problem}.`)
     seoFailed = true
   }
 }
 
-const duplicateTitle = firstDuplicate(seoEntries.map((entry) => entry.title))
+// Within one language: a translation may legitimately keep a title such as "FAQ" unchanged.
+const duplicateTitle = firstDuplicate(seoEntries.map((entry) => `${entry.lang}: ${entry.title}`))
 if (duplicateTitle) {
   console.error(`T45 check: title "${duplicateTitle}" is shared by more than one route.`)
   seoFailed = true
@@ -164,9 +195,9 @@ if (!existsSync(sitemapFile)) {
   const sitemapXml = readFileSync(sitemapFile, 'utf8')
   const sitemapLocs = [...sitemapXml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((match) => match[1])
 
-  if (sitemapLocs.length !== routeChecks.length) {
+  if (sitemapLocs.length !== pageFiles.length) {
     console.error(
-      `T45 check: sitemap.xml lists ${sitemapLocs.length} URLs, expected exactly ${routeChecks.length} real routes.`,
+      `T45 check: sitemap.xml lists ${sitemapLocs.length} URLs, expected exactly ${pageFiles.length} real routes.`,
     )
     seoFailed = true
   }

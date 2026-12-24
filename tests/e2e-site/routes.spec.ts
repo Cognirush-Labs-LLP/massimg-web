@@ -1,5 +1,5 @@
 import { readdirSync } from 'node:fs'
-import { join } from 'node:path'
+import { join, sep } from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
 
 // T51: the public routes, and the three files search engines and crawlers read, as the production
@@ -42,7 +42,7 @@ function watchForErrors(page: Page): string[] {
 }
 
 function routePathFor(file: string): string {
-  return file === 'index.html' ? '/' : `/${file.slice(0, -'.html'.length)}`
+  return `/${file.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '')}`
 }
 
 function canonicalOf(html: string): string {
@@ -51,7 +51,8 @@ function canonicalOf(html: string): string {
 }
 
 test('every page the build produced is covered by this file', () => {
-  const built = readdirSync(DIST)
+  const built = readdirSync(DIST, { recursive: true, encoding: 'utf8' })
+    .map((name) => name.split(sep).join('/'))
     // 404.html is the page the host serves for an unknown address, not a page of the site: it
     // has its own tests below and is not in the sitemap.
     .filter((name) => name.endsWith('.html') && name !== '404.html')

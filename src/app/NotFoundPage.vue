@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { localizedRouteName } from '@/i18n/localePaths'
 import { t } from '@/i18n/t'
 </script>
 
@@ -6,7 +7,7 @@ import { t } from '@/i18n/t'
   <article class="not-found-page">
     <h1>{{ t('notFound.heading') }}</h1>
     <p>{{ t('notFound.body') }}</p>
-    <RouterLink :to="{ name: 'tool' }">{{ t('notFound.homeLink') }}</RouterLink>
+    <RouterLink :to="{ name: localizedRouteName('tool') }">{{ t('notFound.homeLink') }}</RouterLink>
   </article>
 </template>
 

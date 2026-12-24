@@ -77,7 +77,7 @@ run('pnpm', ['verify:ssg'])
 // verify:ssg proves the pages agree with each other, not that they agree with the real address:
 // a build whose environment variable did not reach the sitemap script would be consistent and
 // still wrong.
-const placeholder = readdirSync(dist)
+const placeholder = readdirSync(dist, { recursive: true })
   .filter((name) => /\.(html|xml|txt)$/.test(name))
   .filter((name) => readFileSync(join(dist, name), 'utf8').includes('.invalid'))
 if (placeholder.length > 0) {

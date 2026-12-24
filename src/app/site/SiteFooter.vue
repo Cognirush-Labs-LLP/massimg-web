@@ -7,6 +7,7 @@
 // tool still fits the viewport with no page scroll) and regular (every other route — GitHub link
 // carries a visible label too, roomier padding).
 import { operator } from '@/config/site'
+import { localizedRouteName } from '@/i18n/localePaths'
 import { t } from '@/i18n/t'
 
 defineProps<{ compact: boolean }>()
@@ -46,13 +47,17 @@ defineProps<{ compact: boolean }>()
          second row, costing 30px of stage height — measured, and visible as a shorter Preview
          frame. R-V1's reachability is carried by this link; the claim itself is stated in full in
          the Gallery empty state. -->
-    <RouterLink :to="{ name: 'privacy' }">{{ t('site.nav.privacy') }}</RouterLink>
+    <RouterLink :to="{ name: localizedRouteName('privacy') }">{{
+      t('site.nav.privacy')
+    }}</RouterLink>
     <a class="for-desktops-link" :href="operator.desktopDownloadUrl" target="_blank" rel="noopener">
       {{ t('site.nav.desktop') }}
     </a>
-    <RouterLink :to="{ name: 'terms' }">{{ t('site.nav.terms') }}</RouterLink>
-    <RouterLink :to="{ name: 'credits' }">{{ t('site.nav.credits') }}</RouterLink>
-    <RouterLink :to="{ name: 'faq' }">{{ t('site.nav.faq') }}</RouterLink>
+    <RouterLink :to="{ name: localizedRouteName('terms') }">{{ t('site.nav.terms') }}</RouterLink>
+    <RouterLink :to="{ name: localizedRouteName('credits') }">{{
+      t('site.nav.credits')
+    }}</RouterLink>
+    <RouterLink :to="{ name: localizedRouteName('faq') }">{{ t('site.nav.faq') }}</RouterLink>
   </footer>
 </template>
 

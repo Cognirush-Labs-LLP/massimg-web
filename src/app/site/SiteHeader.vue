@@ -4,20 +4,23 @@
 // width, since the tool's own inner header (ToolPage.vue's Header.vue) already provides its
 // chrome and the footer carries every site-level link there instead (per the user's explicit
 // simplification over the shell's original compact/regular split).
+import { localizedRouteName } from '@/i18n/localePaths'
 import { t } from '@/i18n/t'
 </script>
 
 <template>
   <header class="site-header">
-    <RouterLink class="home-link" :to="{ name: 'tool' }">
+    <RouterLink class="home-link" :to="{ name: localizedRouteName('tool') }">
       <!-- mic192.png, not mic32.png: displayed at 32px but sourced at 6x that size so it stays
            sharp on 2x/3x-density screens rather than upscaling an already-32px source. -->
       <img class="site-icon" src="/icons/mic192.png" alt="" width="32" height="32" />
       <span class="home-text">{{ t('site.nav.home') }}</span>
     </RouterLink>
     <nav class="site-nav" :aria-label="t('site.nav.home')">
-      <RouterLink :to="{ name: 'faq' }">{{ t('site.nav.faq') }}</RouterLink>
-      <RouterLink :to="{ name: 'desktop' }">{{ t('site.nav.desktop') }}</RouterLink>
+      <RouterLink :to="{ name: localizedRouteName('faq') }">{{ t('site.nav.faq') }}</RouterLink>
+      <RouterLink :to="{ name: localizedRouteName('desktop') }">{{
+        t('site.nav.desktop')
+      }}</RouterLink>
     </nav>
   </header>
 </template>
