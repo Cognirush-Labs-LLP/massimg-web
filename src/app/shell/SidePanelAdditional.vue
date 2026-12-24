@@ -107,9 +107,13 @@ function onToggle(event: Event): void {
   border: none;
   color: var(--color-text-muted);
   font-size: 13px;
+  cursor: pointer;
+}
+
+/* Not on the button: the arrow would be underlined too, and its line turns with it. */
+.additional-toggle > :first-child {
   text-decoration: underline;
   text-underline-offset: 3px;
-  cursor: pointer;
 }
 
 .additional-toggle:hover {
