@@ -898,16 +898,16 @@ One file per locale, plus a single context file shared by all of them:
 
 ```
 i18n/
-  context.json      key -> translator context, English only, never duplicated per locale
+  context.json      key -> note for translators, English only, never duplicated per locale
   en/
     messages.json    key -> string
-  es/
+  ja/
     messages.json    key -> string
 ```
 
-`context.json` exists once for the whole project, keyed the same way as every locale's messages. It carries, per key, the situation the string appears in, what the surrounding control does, and any length constraint, all written against the English source string — that is what a translator needs regardless of which locale they are translating into, so the file is never translated and never duplicated per locale. Every locale's `messages.json` is read alongside this same one file. A CI check fails when a key exists in any locale's `messages.json` without an entry in `context.json`, or when a key exists in `context.json` with no entry in the default locale's `messages.json`. T08 built both directions of that check.
+`context.json` exists once for the whole project, keyed the same way as every locale's messages. It carries one short note per key: which screen and control the string is on, what it means where that is unclear, what each placeholder stands for, what stays in English and whether space is tight. A translator needs that whichever locale they are translating into, so the file is never translated and never duplicated per locale. Every locale's `messages.json` is read alongside this same one file. A CI check fails when a key exists in any locale's `messages.json` without an entry in `context.json`, or when a key exists in `context.json` with no entry in the default locale's `messages.json`. The same test fails when a note is empty or does not name every placeholder of its English string.
 
-The same test holds every translation to English's exact set of keys and placeholders, because `t()` throws on a missing one.
+It also holds every translation to English's exact set of keys and placeholders, because `t()` throws on a missing one.
 
 Other rules with implementation consequences:
 
@@ -918,7 +918,7 @@ Other rules with implementation consequences:
 
 Locale routing is a real path, `massimg.com/es/`, with `hreflang`. Client-side switching alone would give one indexable page, which defeats the point for a site whose job is to rank. The static per-locale path is produced by the same build-time static-generation step described in §12.3, not by a second routing mechanism.
 
-The interface follows the address: `src/i18n/localePaths.ts` reads the language from the path after each navigation, so changing the language means changing the path. Adding a locale to `src/config/site.ts` publishes its pages. Opening in the visitor's own language, switching and remembering the choice are planned with the first translation (`docs/lang/future_notes.md`).
+The interface follows the address: `src/i18n/localePaths.ts` reads the language from the path after each navigation, so changing the language means changing the path. Adding a locale to `src/config/locales.ts` publishes its pages. An address without a language prefix opens in the language the visitor chose before, or else in their browser's; how, and what must not be undone by accident, is in `docs/lang/README.md`.
 
 ---
 

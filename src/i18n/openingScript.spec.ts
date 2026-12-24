@@ -1,0 +1,53 @@
+import { describe, expect, it, vi } from 'vitest'
+import { LANGUAGE_STORAGE_KEY, openingScript } from './openingScript'
+
+/** Where the script sends a visitor, or null when it leaves them on the page they opened. */
+function openedAt(
+  address: string,
+  { saved, languages }: { saved?: string | Error; languages?: string[] },
+): string | null {
+  const { pathname, search, hash } = new URL(address, 'https://example.org')
+  const replace = vi.fn<(url: string) => void>()
+  const localStorage = {
+    getItem: (key: string) => {
+      if (saved instanceof Error) throw saved
+      return key === LANGUAGE_STORAGE_KEY ? (saved ?? null) : null
+    },
+  }
+  new Function('location', 'localStorage', 'navigator', openingScript())(
+    { pathname, search, hash, replace },
+    localStorage,
+    { languages },
+  )
+  return replace.mock.calls[0]?.[0] ?? null
+}
+
+describe('openingScript', () => {
+  it('opens in the first of the browser’s languages that the site has', () => {
+    expect(openedAt('/', { languages: ['ja-JP', 'en'] })).toBe('/ja/')
+    expect(openedAt('/', { languages: ['fr', 'JA'] })).toBe('/ja/')
+    expect(openedAt('/', { languages: ['en-GB', 'ja'] })).toBeNull()
+    expect(openedAt('/', { languages: ['fr', 'de'] })).toBeNull()
+    expect(openedAt('/', {})).toBeNull()
+  })
+
+  it('prefers the language chosen before', () => {
+    expect(openedAt('/', { saved: 'ja', languages: ['en'] })).toBe('/ja/')
+    expect(openedAt('/', { saved: 'en', languages: ['ja'] })).toBeNull()
+  })
+
+  it('ignores a saved value the site does not have, and storage it may not read', () => {
+    expect(openedAt('/', { saved: 'xx', languages: ['ja'] })).toBe('/ja/')
+    expect(openedAt('/', { saved: new Error('blocked'), languages: ['ja'] })).toBe('/ja/')
+  })
+
+  it('keeps the page, query and fragment', () => {
+    expect(openedAt('/faq?a=1#b', { languages: ['ja'] })).toBe('/ja/faq?a=1#b')
+  })
+
+  it('leaves an address that names its language alone', () => {
+    expect(openedAt('/ja/faq', { saved: 'en', languages: ['en'] })).toBeNull()
+    expect(openedAt('/ja/', { languages: ['ja'] })).toBeNull()
+    expect(openedAt('/japan', { languages: ['ja'] })).toBe('/ja/japan')
+  })
+})

@@ -19,7 +19,7 @@ If you ever email our support team, the clauses below explain exactly how that's
 That's the whole story; the rest of this page just says it in the more formal way a policy is
 expected to.
 
-*Last updated: 25 October 2026*
+*Last updated: 24 December 2026*
 
 ## 1. Scope of this policy
 
@@ -42,6 +42,10 @@ the compression results screen attempts to remove its temporary results. After s
 finished, **Clear temporary data and start again** attempts to remove that batch's temporary sources
 and results together. It does not delete your original photos or files already saved or received by
 another app, and it leaves the App's offline files and settings intact.
+
+If you choose a language from the language menu, the App remembers that choice in your browser's local
+storage on your device, so it can open in that language next time. The choice is not sent to us.
+Clearing this site's data in your browser settings removes it.
 
 On startup, the App attempts to clean copies belonging to abandoned sessions while preserving copies
 owned by other live tabs. Cleanup is best effort: browser restrictions, errors, crashes, or interrupted

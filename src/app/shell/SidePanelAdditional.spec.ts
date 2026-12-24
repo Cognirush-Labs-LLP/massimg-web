@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { mount as mountComponent } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
+import { createMemoryHistory, createRouter } from 'vue-router'
 import SidePanelAdditional from './SidePanelAdditional.vue'
 import { useSettingsStore } from '@/stores/settings'
 
@@ -12,6 +13,13 @@ vi.mock('@/ui/preview/preview-pool', () => ({
 vi.mock('@/ui/processing/processing-pool', () => ({
   getProcessingPool: () => ({ warmFaceDetector: warmRun }),
 }))
+
+const router = createRouter({
+  history: createMemoryHistory(),
+  routes: [{ path: '/', component: { render: () => null } }],
+})
+const mount = (component: typeof SidePanelAdditional) =>
+  mountComponent(component, { global: { plugins: [router] } })
 
 beforeEach(() => {
   setActivePinia(createPinia())
@@ -78,5 +86,16 @@ describe('SidePanelAdditional', () => {
 
     expect(wrapper.find(toggle).attributes('aria-expanded')).toBe('true')
     expect(wrapper.find<HTMLInputElement>(hideFaces).element.checked).toBe(true)
+  })
+
+  it('ends with the language menu, each language under its own name', () => {
+    const wrapper = mount(SidePanelAdditional)
+    const last = wrapper.get('#additional-options').element.lastElementChild!
+
+    expect(last.textContent).toContain('Language')
+    expect(
+      [...last.querySelectorAll('option')].map((option) => option.textContent?.trim()),
+    ).toEqual(['English', '日本語'])
+    expect(last.querySelector('select')!.value).toBe('en')
   })
 })

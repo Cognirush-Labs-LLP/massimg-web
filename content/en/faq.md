@@ -175,7 +175,7 @@ A few well-known open-source image libraries do the actual opening, compressing 
 ## 10. Contributing & contact
 
 **Can I help translate the app into my language?**
-Yes, we'd welcome that. The app is only in English for now. Open a pull request on [GitHub]({{sourceUrl}}), or email [{{supportEmail}}](mailto:{{supportEmail}}) to tell us which language you'd like to help with.
+Yes, we'd welcome that. The app is in English and Japanese for now. Open a pull request on [GitHub]({{sourceUrl}}), or email [{{supportEmail}}](mailto:{{supportEmail}}) to tell us which language you'd like to help with.
 
 **Can I contribute to the software itself, for example a bug fix or support for a newer image format?**
 Yes. Open a pull request on [GitHub]({{sourceUrl}}), or email [{{supportEmail}}](mailto:{{supportEmail}}) first if you'd like to talk the idea through.

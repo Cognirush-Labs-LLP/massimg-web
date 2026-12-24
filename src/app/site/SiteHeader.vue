@@ -29,8 +29,9 @@ import { t } from '@/i18n/t'
 .site-header {
   display: flex;
   flex: none;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
+  gap: 8px;
   padding-block: 14px;
   padding-inline: 20px;
   border-block-end: 1px solid var(--color-border-group);
@@ -61,13 +62,14 @@ import { t } from '@/i18n/t'
   display: flex;
   flex: 1;
   justify-content: flex-end;
-  gap: 20px;
+  gap: 14px;
 }
 
 .site-nav a {
   color: var(--color-primary);
   font-size: 13.5px;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .site-nav a:hover {

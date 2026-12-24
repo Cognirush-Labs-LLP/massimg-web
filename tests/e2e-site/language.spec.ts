@@ -1,0 +1,119 @@
+import { expect, test, type Page } from '@playwright/test'
+
+// Which language a page opens in, changing it, and remembering the change, against the production
+// build: the prerendered pages and the script at the top of each are what decide the first of these.
+
+declare const document: { documentElement: { lang: string } }
+declare const history: { back: () => void }
+
+const PNG = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
+  'base64',
+)
+
+const languageOf = (page: Page) => page.evaluate(() => document.documentElement.lang)
+const menu = (page: Page) => page.getByTestId('language-select')
+const pathOf = (page: Page) => new URL(page.url()).pathname
+
+async function expectEnglishTool(page: Page): Promise<void> {
+  await expect(page.getByRole('button', { name: 'Select images' })).toBeVisible()
+  await expect(menu(page)).toHaveValue('en')
+  expect(pathOf(page)).toBe('/')
+}
+
+async function expectJapaneseTool(page: Page): Promise<void> {
+  await expect(page.getByRole('button', { name: '画像を選択' })).toBeVisible()
+  await expect(menu(page)).toHaveValue('ja')
+  expect(pathOf(page)).toBe('/ja/')
+}
+
+test.describe('a browser set to Japanese', () => {
+  test.use({ locale: 'ja-JP' })
+
+  test('opens the tool and an English link in Japanese', async ({ page }) => {
+    await page.goto('/')
+    await expectJapaneseTool(page)
+
+    await page.goto('/faq?from=test#q')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('よくある質問')
+    await expect(page).toHaveURL(/\/ja\/faq\?from=test#q$/)
+    expect(await languageOf(page)).toBe('ja')
+  })
+
+  test('stays in English once English is chosen, on later visits too', async ({ page }) => {
+    await page.goto('/')
+    await expectJapaneseTool(page)
+    await menu(page).selectOption('en')
+    await expectEnglishTool(page)
+    expect(await languageOf(page)).toBe('en')
+
+    await page.reload()
+    await expectEnglishTool(page)
+    await page.goto('/faq')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Frequently Asked Questions')
+  })
+})
+
+test.describe('a browser set to a language the site does not have', () => {
+  test.use({ locale: 'fr-FR' })
+
+  test('opens in English', async ({ page }) => {
+    await page.goto('/')
+    await expectEnglishTool(page)
+  })
+})
+
+test('changing the language keeps the images, and Back does not undo it', async ({ page }) => {
+  await page.goto('/')
+  await expectEnglishTool(page)
+  const chooser = page.waitForEvent('filechooser')
+  await page.getByRole('button', { name: 'Select images' }).click()
+  await (
+    await chooser
+  ).setFiles([
+    { name: 'a.png', mimeType: 'image/png', buffer: PNG },
+    { name: 'b.png', mimeType: 'image/png', buffer: PNG },
+  ])
+  await expect(page.getByText('SELECTED IMAGES')).toBeVisible()
+
+  // Inside Preview, so that there are earlier history entries holding the English address.
+  await page.locator('[data-testid=gallery-tile-open]').first().click()
+  await expect(page.getByTestId('preview-root')).toBeVisible()
+  await menu(page).selectOption('ja')
+  await expect(page.getByRole('button', { name: '圧縮 (2)' })).toBeVisible()
+  await expect(page.getByTestId('preview-root')).toBeVisible()
+
+  await page.goBack()
+  await expect(page.getByText('選択した画像')).toBeVisible()
+  await expect(page.getByRole('button', { name: '圧縮 (2)' })).toBeVisible()
+  await expect(page).toHaveURL(/\/ja\/$/)
+
+  // The next Back reaches the entry the visit began on and asks before leaving the app. Not
+  // page.goBack(): in Firefox that does nothing when it would land on a tab's first entry.
+  await page.evaluate(() => history.back())
+  await expect(page.getByRole('dialog')).toContainText('iCompress を離れますか?')
+  await page.getByRole('button', { name: 'とどまる' }).click()
+  await expect(page).toHaveURL(/\/ja\/$/)
+  await expect(page.getByRole('button', { name: '圧縮 (2)' })).toBeVisible()
+})
+
+test('the other pages have the menu in their footer, and it changes the page in place', async ({
+  page,
+}) => {
+  await page.goto('/desktop')
+  await page.getByRole('contentinfo').getByTestId('language-select').selectOption('ja')
+  await expect(page).toHaveURL(/\/ja\/desktop$/)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('デスクトップ版')
+
+  // Remembered: the plain address now opens in Japanese.
+  await page.goto('/')
+  await expectJapaneseTool(page)
+
+  // An address that names its language wins over the saved choice, and does not replace it.
+  await menu(page).selectOption('en')
+  await expectEnglishTool(page)
+  await page.goto('/ja/desktop')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('デスクトップ版')
+  await page.goto('/')
+  await expectEnglishTool(page)
+})

@@ -9,6 +9,7 @@
 import { operator } from '@/config/site'
 import { localizedRouteName } from '@/i18n/localePaths'
 import { t } from '@/i18n/t'
+import LanguageSelect from './LanguageSelect.vue'
 
 defineProps<{ compact: boolean }>()
 </script>
@@ -58,6 +59,9 @@ defineProps<{ compact: boolean }>()
       t('site.nav.credits')
     }}</RouterLink>
     <RouterLink :to="{ name: localizedRouteName('faq') }">{{ t('site.nav.faq') }}</RouterLink>
+    <!-- The tool has it in Additional options instead: here it would add a row to the compact footer
+         on a phone, taking that height from the stage. -->
+    <LanguageSelect v-if="!compact" />
   </footer>
 </template>
 

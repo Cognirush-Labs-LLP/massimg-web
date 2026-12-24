@@ -22,6 +22,20 @@ describe('context.json (R-L2)', () => {
   it('has no entry without an English message', () => {
     expect(Object.keys(context).filter((key) => !(key in english))).toEqual([])
   })
+
+  it('has a note for every message that names each of its placeholders', () => {
+    const notes: Record<string, string> = context
+    const broken = Object.entries(english)
+      .filter(([key]) => key in notes)
+      .filter(
+        ([key, message]) =>
+          notes[key]!.trim() === '' ||
+          placeholdersOf(message).some((placeholder) => !notes[key]!.includes(placeholder)),
+      )
+      .map(([key]) => key)
+
+    expect(broken).toEqual([])
+  })
 })
 
 // t() throws on a missing message or an unknown placeholder, which would blank the page.

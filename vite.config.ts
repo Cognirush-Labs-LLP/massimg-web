@@ -11,6 +11,8 @@ import { VitePWA } from 'vite-plugin-pwa'
 // `ssgOptions` below doesn't type-check as a known Vite config field.
 import type {} from 'vite-ssg'
 
+import { openingScript } from './src/i18n/openingScript'
+
 // Serves 3rd_party_licenses/** as readable plain text in dev and preview (T49, R-V4). The
 // licence files are LICENSE/COPYING/PATENTS with no extension, so neither Vite's static
 // middleware nor Apache gives them a Content-Type and a browser offers a download instead of
@@ -66,6 +68,17 @@ const serveThirdPartyLicenses = () => {
   }
 }
 
+// Placed right after the charset, which has to be within the first 1024 bytes, and ahead of the
+// stylesheets, which would delay a script that follows them.
+const openInVisitorsLanguage = () => ({
+  name: 'open-in-visitors-language',
+  transformIndexHtml: (html: string) => {
+    const charset = '<meta charset="UTF-8" />'
+    if (!html.includes(charset)) throw new Error(`index.html has no ${charset}`)
+    return html.replace(charset, () => `${charset}\n    <script>${openingScript()}</script>`)
+  },
+})
+
 // Empty when the source is not a git checkout, or git refuses it (a container's "dubious
 // ownership" check): the build still succeeds and the FAQ omits the line naming the commit.
 const sourceCommit = (() => {
@@ -91,6 +104,7 @@ export default defineConfig({
     // Windows, failing every spec that mounts a header.
     vue({ template: { transformAssetUrls: { includeAbsolute: false } } }),
     serveThirdPartyLicenses(),
+    openInVisitorsLanguage(),
     // T46, Technical Design §12.6. `manifest: false`: T43 already hand-authored and linked
     // public/manifest.json with the real icon set — this plugin's only job here is the service
     // worker. `injectRegister: 'auto'` injects a plain registration script into every

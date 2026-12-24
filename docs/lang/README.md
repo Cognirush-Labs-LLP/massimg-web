@@ -1,0 +1,87 @@
+# Languages
+
+| File | Read it when |
+| --- | --- |
+| `future_notes.md` | You are about to deploy a new language. It lists what is still open. |
+| `ja/translation-decisions.md` | You write or review Japanese text. |
+
+| Language | Interface | FAQ, Desktop page | Privacy, Terms | Reviewed by a native speaker |
+| --- | --- | --- | --- | --- |
+| English | Source | Source | Source | |
+| Japanese | Complete | Complete | English, on purpose | No |
+
+## Where the text is
+
+- `src/i18n/<language>/messages.json`: the interface text, one entry per key.
+- `src/i18n/context.json`: one note per key, in English, shared by all languages.
+- `content/<language>/`: the public pages.
+
+A language is available when it is listed in `src/config/locales.ts`. The next deployment then makes
+it public. Do not import the messages of a language that is not listed, and do not leave its pages in
+`content/`: every visitor would download them.
+
+## Which language a page opens in
+
+1. An address with a language prefix (`/ja/faq`) opens in that language.
+2. Otherwise, the language the visitor chose before.
+3. Otherwise, the first language in the browser's list that we have. Websites see this list, not the
+   system setting; the two usually match.
+4. Otherwise, English.
+
+English addresses have no prefix, so they cannot mean "English on purpose". A Japanese visitor who
+opens a shared `/faq` link gets `/ja/faq` unless they have chosen English.
+
+The language menu is the last item in **Additional options**. The FAQ, Privacy and other pages have it
+in their footer. The tool's own footer does not: on a phone it would add a row and shrink the stage.
+Only the menu saves a choice, in `localStorage`; opening a `/ja/` address does not.
+
+Things that look removable but are not:
+
+- `src/i18n/openingScript.ts` is an inline script at the top of `<head>`. Run any later, the
+  prerendered English page shows first.
+- `switchLocale` saves the choice before anything else. Otherwise a Japanese browser that asks for
+  English is sent back to Japanese on the next visit.
+- `switchLocale` changes the address without reloading, so loaded images stay loaded.
+- `keepLocaleOnBack`: history entries made before a change still hold the old address, so without it
+  the Back button would undo the change.
+- `localStorage` can throw, and Safari deletes it after seven days of browsing without a visit to the
+  site. The browser's language applies again.
+
+## Adding or changing interface text
+
+1. Change the English text.
+2. Check that its note is still right. A note says which screen and control the text is on, what it
+   means if that is unclear, what each `{placeholder}` stands for and what must stay in English.
+   Add "Keep it short" where space is tight.
+3. Change every translation in the same change.
+
+`src/i18n/i18n-consistency.spec.ts` fails when a key, a note or a placeholder is missing. It cannot
+tell that a translation no longer matches changed English text.
+
+The translated FAQ is not updated with every English change. The language's own document records the
+English commit it was translated from.
+
+## Review sheet
+
+To have a translation reviewed, or to start a new language, make a spreadsheet:
+
+```
+node scripts/translation-sheet.mjs ja <output.csv>
+```
+
+It has the same columns as the Windows app's language files: Key, English, Translation, Verified by
+human and Notes. A language with no text yet gets an empty Translation column. The JSON files are the
+source: copy corrections into them, and do not commit the sheet.
+
+## Adding a language
+
+1. Send the review sheet to a translator, or write `src/i18n/<language>/messages.json` directly.
+2. Translate `content/en/faq.md` and `content/en/desktop.md`. Leave Privacy and Terms in English
+   until someone qualified has reviewed a translation.
+3. Add the language to `src/config/locales.ts` and `src/i18n/t.ts`, and its pages to
+   `tests/e2e-site/routes.spec.ts`. The opening script matches a browser's language by its first
+   part (`ja-JP` as `ja`), so a code such as `pt-BR` or `zh-Hans` needs a change there first.
+4. Correct the FAQ answer that lists the languages, in every language.
+5. Record the terms and style in `<language>/translation-decisions.md`, and add the language to the
+   tables above.
+6. Look at every screen at desktop and phone widths.

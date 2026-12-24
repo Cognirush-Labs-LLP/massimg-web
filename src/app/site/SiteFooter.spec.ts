@@ -48,6 +48,13 @@ describe('SiteFooter', () => {
     }
   })
 
+  it('has the language menu only where there is no Additional options', async () => {
+    const select = '[data-testid="language-select"]'
+
+    expect((await mountFooter(false)).find(select).exists()).toBe(true)
+    expect((await mountFooter(true)).find(select).exists()).toBe(false)
+  })
+
   it.each([true, false])(
     'links the credits page in both variants (compact: %s)',
     async (compact) => {

@@ -5,14 +5,22 @@ import { createHead, renderDOMHead } from '@unhead/vue/client'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import App from '@/app/App.vue'
 import { routes } from '@/app/router'
-import { siteBaseUrl } from '@/config/site'
+import { siteBaseUrl, supportedLocales } from '@/config/site'
 import { getLocale, setLocale } from './locale'
-import { followRouteLocale, localeFromPath, localizedRouteName, pathInLocale } from './localePaths'
+import {
+  followRouteLocale,
+  keepLocaleOnBack,
+  localeFromPath,
+  localizedRouteName,
+  pathInLocale,
+  switchLocale,
+} from './localePaths'
+import { LANGUAGE_STORAGE_KEY } from './openingScript'
 import enMessages from './en/messages.json'
 
-// Publishes the test-only 'pseudo' locale as a second language, so that everything a real one goes
-// through is exercised while English is the only one shipped. Its text is English wrapped in
-// direction marks, so it is never equal to the English text.
+// Publishes the test-only 'pseudo' locale too, so that these tests do not depend on which languages
+// ship. It is right-to-left and has no pages of its own, and its text is English wrapped in direction
+// marks, so it is never equal to the English text.
 vi.mock('@/config/site', async (importOriginal) => {
   const site = await importOriginal<typeof import('@/config/site')>()
   return {
@@ -31,6 +39,8 @@ const PSEUDO = 'pseudo' as Parameters<typeof pathInLocale>[1]
 afterEach(() => {
   setLocale('en')
   document.head.innerHTML = ''
+  localStorage.clear()
+  vi.restoreAllMocks()
 })
 
 async function mountAt(path: string) {
@@ -42,6 +52,7 @@ async function mountAt(path: string) {
   }))
   const router = createRouter({ history: createMemoryHistory(), routes })
   followRouteLocale(router)
+  keepLocaleOnBack(router)
   await router.push(path)
 
   const head = createHead()
@@ -84,9 +95,11 @@ describe('locale paths', () => {
   })
 })
 
-describe('a second published language', () => {
+describe('a published language', () => {
   it('keeps the old language when a navigation is refused', async () => {
-    const { router } = await mountAt('/faq')
+    const router = createRouter({ history: createMemoryHistory(), routes })
+    followRouteLocale(router)
+    await router.push('/faq')
     router.beforeEach((to) => to.path !== '/pseudo/faq')
     await router.push('/pseudo/faq')
 
@@ -120,10 +133,10 @@ describe('a second published language', () => {
     expect(document.title).not.toBe(enMessages['site.seo.faq.title'])
     expect(hrefs('link[rel="canonical"]')).toEqual([`${siteBaseUrl}/pseudo/faq`])
     expect(hrefs('link[rel="alternate"]')).toEqual([
-      `${siteBaseUrl}/faq`,
-      `${siteBaseUrl}/pseudo/faq`,
+      ...supportedLocales.map(({ code }) => `${siteBaseUrl}${pathInLocale('/faq', code)}`),
       `${siteBaseUrl}/faq`,
     ])
+    expect(hrefs('link[rel="alternate"]')).toContain(`${siteBaseUrl}/pseudo/faq`)
   })
 
   it('shows the not-found page in the language of the address', async () => {
@@ -131,5 +144,37 @@ describe('a second published language', () => {
 
     expect(wrapper.get('h1').text()).not.toBe(enMessages['notFound.heading'])
     expect(wrapper.get('main a').attributes('href')).toBe('/pseudo/')
+  })
+})
+
+describe('changing the language', () => {
+  it('stays on the page, keeps its query and fragment, and saves the choice', async () => {
+    const { wrapper, router } = await mountAt('/faq?a=1#b')
+    await switchLocale(router, PSEUDO)
+
+    expect(router.currentRoute.value.fullPath).toBe('/pseudo/faq?a=1#b')
+    expect(getLocale()).toBe('pseudo')
+    expect(wrapper.get('.site-nav a').attributes('href')).toBe('/pseudo/faq')
+    expect(localStorage.getItem(LANGUAGE_STORAGE_KEY)).toBe('pseudo')
+  })
+
+  it('still works where the browser refuses to save it', async () => {
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('blocked')
+    })
+    const { router } = await mountAt('/faq')
+    await switchLocale(router, PSEUDO)
+
+    expect(router.currentRoute.value.path).toBe('/pseudo/faq')
+  })
+
+  it('shows earlier pages in the new language when going back', async () => {
+    const { router } = await mountAt('/privacy')
+    await router.push('/faq')
+    await switchLocale(router, PSEUDO)
+    router.back()
+
+    await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/pseudo/privacy'))
+    expect(getLocale()).toBe('pseudo')
   })
 })

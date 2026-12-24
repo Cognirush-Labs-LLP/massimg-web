@@ -71,6 +71,12 @@ check whether an existing answer no longer matches what the app does.
   sync with a behaviour change is a translation task, not an engineering one, and does
   not block this rule.
 
+## Changing interface text
+
+A change to an English text in `src/i18n/en/messages.json` updates its note in `src/i18n/context.json`
+and every translation in the same change. `docs/lang/README.md` says how. The consistency test catches
+a missing key, note or placeholder, but not a translation that no longer matches changed English text.
+
 ## Repository layout
 
 ```
@@ -78,13 +84,15 @@ content/
   en/                  public site pages — FAQ, Privacy, Terms, Desktop — one markdown
                         file per page; English is the fallback for any locale with no
                         file (docs/technical-design.md §12.4)
-  es/, ...              same pages translated, added per locale as they exist
+  ja/                   Japanese FAQ and Desktop page; Privacy and Terms are English on purpose
+                        (docs/lang/README.md)
 docs/
   functional-design.md
   technical-design.md
   assumptions.md
   hide-faces.md         one feature's decisions and why they were made
-  lang/                 future_notes.md: the plan for the first language after English
+  lang/                 languages: README.md says what is where, how a page's language is chosen, how
+                        to change interface text and how to make a review sheet
   tasks.md              history: the plan the first release was built from
   task-notes/           history: T01.md, T02.md, ... — one handover note per task
   sample_design/        imported Claude Design prototype — visual/interaction reference only, see its README
@@ -92,7 +100,8 @@ docs/
 3rd_party_builds/      build scripts for WASM we compile ourselves; each fetches its upstream source at a
                         pinned commit, and the built output is committed under src/
 src/                   application code — see docs/technical-design.md §2 for the module structure
-  config/site.ts        canonical base URL, supported locales and default locale — single source of truth (T31);
+  i18n/                 interface text: <language>/messages.json, and context.json with a note per key
+  config/site.ts        canonical base URL, supported locales (config/locales.ts) and default locale — single source of truth (T31);
                         also the `operator` block (legal name, support email, source and desktop URLs) that
                         the footer, credits page and content/ `{{tokens}}` read (T51-B)
 verification/          Phase 0 throwaway harnesses (T01, T02, T03), each its own package.json

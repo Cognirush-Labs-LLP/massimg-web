@@ -25,7 +25,7 @@ describe('supportedLocales / defaultLocale', () => {
     expect(supportedLocales.some((locale) => locale.code === defaultLocale)).toBe(true)
   })
 
-  it('ships only English today, matching src/i18n/ and content/', () => {
-    expect(supportedLocales.map((locale) => locale.code)).toEqual(['en'])
+  it('publishes exactly these languages', () => {
+    expect(supportedLocales.map((locale) => locale.code)).toEqual(['en', 'ja'])
   })
 })

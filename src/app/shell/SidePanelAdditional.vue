@@ -1,8 +1,10 @@
 <script setup lang="ts">
 // "Additional options" at the foot of the side panel: a link-styled disclosure that expands in
-// place, holding Hide Faces (docs/hide-faces.md). It opens no dialog and takes no stage space.
+// place, holding Hide Faces (docs/hide-faces.md) and the language menu, which stays last. It opens no
+// dialog and takes no stage space.
 import { ref } from 'vue'
 import { storeToRefs } from 'pinia'
+import LanguageSelect from '@/app/site/LanguageSelect.vue'
 import { t } from '@/i18n/t'
 import type { FaceMaskStyle } from '@/domain/types'
 import { useSettingsStore } from '@/stores/settings'
@@ -82,6 +84,8 @@ function onToggle(event: Event): void {
           <span>{{ t('panel.additional.drawSmiley') }}</span>
         </label>
       </fieldset>
+
+      <LanguageSelect />
     </div>
   </div>
 </template>

@@ -1,1372 +1,276 @@
 {
-  "gallery.title": {
-    "situation": "Heading shown above the image grid/list once the batch is non-empty (Functional Design §3.2, 'Populated state'). Sits above the mono meta line (image count and total input size) and above the toolbar row (Add images / Add folder / Clear / view mode toggle).",
-    "control": "Static heading text, not an interactive control. Reads as a short label in English ('SELECTED IMAGES'), styled as an unobtrusive section label rather than a prominent page title; translators are free to restructure into whatever phrasing a section label takes in the target language.",
-    "maxLength": null
-  },
-  "action.compressLabel": {
-    "situation": "Label on the single primary action button that starts a compression run (Functional Design R-A1). {count} is the number of images currently in the batch; the button is only ever shown with count >= 1, since it is disabled and unreachable when the batch is empty.",
-    "control": "The one primary call-to-action button in the app: solid tint-red, always visible (panel footer on desktop, fixed bottom bar on mobile). Must read as a verb followed by a parenthesised count, e.g. 'Compress (6)' — translators should keep the count in parentheses rather than folding it into a full sentence, because it sits inside a fixed-width button, not a paragraph.",
-    "maxLength": 24
-  },
-  "panel.section.quality": {
-    "situation": "Section heading above the Quality controls (target selector, slider, LOW/MED/HIGH shortcut chips) in the side panel (Functional Design §4.1). Sibling headings in the same visual family are Dimension and Format (§4.2, §4.3) — not yet added as keys, but translators should expect this word to read consistently with those when they arrive.",
-    "control": "Static section heading, rendered uppercase with wide letter-tracking (Functional Design §14.2, 'Section headings are uppercase with wide tracking'). Not a button — do not translate as a call to action.",
-    "maxLength": 12
-  },
-  "panel.section.dimension": {
-    "situation": "Section heading above the Dimension accordion (Original size / Fit within long edge / Fixed width / Fixed height rows) in the side panel (Functional Design §4.2, docs/ui-design.md §9). Sibling of panel.section.quality and panel.section.format — should read consistently with both.",
-    "control": "Static section heading, rendered uppercase with wide letter-tracking, same treatment as panel.section.quality. Not a button.",
-    "maxLength": 12
-  },
-  "panel.section.format": {
-    "situation": "Section heading above the output-format dropdown in the side panel (Functional Design §4.3, docs/ui-design.md §10). Sibling of panel.section.quality and panel.section.dimension — should read consistently with both.",
-    "control": "Static section heading, rendered uppercase with wide letter-tracking, same treatment as panel.section.quality. Not a button.",
-    "maxLength": 12
-  },
-  "shell.optionsButton": {
-    "situation": "Mobile-only header button (docs/ui-design.md §2) that opens the settings drawer. Rendered next to a decorative menu glyph (☰) that is not part of this string — the glyph is marked aria-hidden and carries no translatable text of its own.",
-    "control": "Solid tint-red pill button, same visual weight as the primary Compress action. This is the button's full visible label, so it also serves as its accessible name (R-K10) — no separate aria-label is added.",
-    "maxLength": 12
-  },
-  "shell.hideButton": {
-    "situation": "Sticky button pinned to the top of the mobile settings drawer (docs/ui-design.md §2) that closes it. Rendered next to a decorative arrow glyph (→) that is not part of this string.",
-    "control": "Small button at the top of the drawer's scroll area. This is the button's full visible label and accessible name (R-K10) — no separate aria-label is added.",
-    "maxLength": 10
-  },
-  "shell.panelLabel": {
-    "situation": "Not visible text — the accessible name (aria-label) for the side panel landmark, used identically whether it renders as the static desktop column or the mobile drawer (docs/ui-design.md §2). Lets a screen-reader user identify the region without relying on its visual position.",
-    "control": "ARIA label on a region/dialog container, never rendered as visible text.",
-    "maxLength": 40
-  },
-  "shell.modeNotYetBuilt": {
-    "situation": "Placeholder body text shown inside each of the four stage-mode components (Gallery/Preview/Edit/Processing) as built by T31, before T33-T38 give each one real content. Temporary — removed as each mode's real task lands.",
-    "control": "Plain paragraph text inside the stage body.",
-    "maxLength": null
-  },
-  "shell.leaveConfirm.title": {
-    "situation": "Heading of the confirmation dialog (R-M9) raised by a second browser back-button press once already at Gallery — the app's one route has no further internal state to unwind, so this press is genuine leave intent.",
-    "control": "Dialog heading text, focus-trapped (R-K12).",
-    "maxLength": 40
-  },
-  "shell.leaveConfirm.body": {
-    "situation": "Body copy of the R-M9 leave-intent dialog, explaining what a further back press (Leave) does.",
-    "control": "Plain dialog body text.",
-    "maxLength": 100
-  },
-  "shell.leaveConfirm.stay": {
-    "situation": "Default-focused action (R-K12) in the R-M9 leave-intent dialog that re-arms the guard and keeps the user on Gallery.",
-    "control": "Button with visible text, full accessible name (R-K10).",
-    "maxLength": 12
-  },
-  "shell.leaveConfirm.leave": {
-    "situation": "Action in the R-M9 leave-intent dialog that lets the browser's own back navigation proceed.",
-    "control": "Button with visible text, full accessible name (R-K10).",
-    "maxLength": 12
-  },
-  "shell.helpDialog.closeLabel": {
-    "situation": "Label on the one dismiss button of HelpDialog.vue, the small centred informational dialog opened by a '?' help affordance (first used by R-D5's Dimension-row help; the component is written to be reusable by future '?' affordances too).",
-    "control": "Text-labeled button, visible text is its full accessible name (R-K10) — the dialog's only interactive control besides the scrim and Escape.",
-    "maxLength": 16
-  },
-  "processing.leaveConfirm.title": {
-    "situation": "Heading of R-X18's three-way confirmation, raised when navigating away (including via browser back, R-M8) from a completed Processing run whose results haven't been downloaded yet.",
-    "control": "Dialog heading text, focus-trapped (R-K9).",
-    "maxLength": 40
-  },
-  "processing.leaveConfirm.body": {
-    "situation": "Body copy of the R-X18 dialog, stating that the results will be discarded if the user leaves without downloading.",
-    "control": "Plain dialog body text.",
-    "maxLength": 120
-  },
-  "processing.leaveConfirm.stay": {
-    "situation": "Default-focused action (R-K9) in the R-X18 dialog that re-arms the guard and keeps the user on Processing.",
-    "control": "Button with visible text, full accessible name (R-K10).",
-    "maxLength": 12
-  },
-  "processing.leaveConfirm.leaveWithoutDownloading": {
-    "situation": "Action in the R-X18 dialog that discards the undownloaded results and returns to Gallery.",
-    "control": "Button with visible text, full accessible name (R-K10).",
-    "maxLength": 28
-  },
-  "processing.leaveConfirm.downloadAndLeave": {
-    "situation": "Action in the R-X18 dialog that downloads the finished run's output before returning to Gallery.",
-    "control": "Button with visible text, full accessible name (R-K10).",
-    "maxLength": 20
-  },
-  "processing.counter": {
-    "situation": "The Processing view's primary status line (R-X3), e.g. '2 / 10 processed'. {processed} is succeeded+failed+skipped so far, {total} is the batch size. Updates as each image settles.",
-    "control": "Mono text with tabular figures, the most prominent element on the screen besides the donut.",
-    "maxLength": 40
-  },
-  "processing.figure.succeeded": {
-    "situation": "One of four always-visible text figures beside the Processing donut (R-X4): the count of images that compressed successfully so far. Exists so every number the donut encodes is also readable as plain text, with no information existing only inside the chart.",
-    "control": "Small text row beside/below the donut, not inside its SVG.",
-    "maxLength": 24
-  },
-  "processing.figure.failed": {
-    "situation": "One of four always-visible text figures beside the Processing donut (R-X4): the count of images that failed so far.",
-    "control": "Small text row beside/below the donut, not inside its SVG.",
-    "maxLength": 24
-  },
-  "processing.figure.skipped": {
-    "situation": "One of four always-visible text figures beside the Processing donut (R-X4): the count of accepted images whose size target was unreachable (T36-A), counted separately from failures.",
-    "control": "Small text row beside/below the donut, not inside its SVG.",
-    "maxLength": 24
-  },
-  "processing.figure.pending": {
-    "situation": "One of four always-visible text figures beside the Processing donut (R-X4): the count of images not yet processed.",
-    "control": "Small text row beside/below the donut, not inside its SVG.",
-    "maxLength": 24
-  },
-  "processing.total.reduction": {
-    "situation": "The running size-reduction total (R-X5), shown once at least one image has succeeded. {saved} is a formatted byte amount (domain/sizes.ts's UI formatter), {percent} a whole-number percentage. Measured only from completed successes, never projected from pending images.",
-    "control": "Mono text figure below the counter/donut.",
-    "maxLength": 48
-  },
-  "processing.total.reductionUnderOne": {
-    "situation": "Same as processing.total.reduction, for a measured reduction under 1% — avoids rounding down to a misleading '0%'.",
-    "control": "Mono text figure below the counter/donut.",
-    "maxLength": 48
-  },
-  "processing.total.increase": {
-    "situation": "Same slot as processing.total.reduction, for the (legitimate, non-error) case where completed outputs are larger than their inputs so far.",
-    "control": "Mono text figure below the counter/donut.",
-    "maxLength": 48
-  },
-  "processing.total.increaseUnderOne": {
-    "situation": "Same as processing.total.increase, for a measured increase under 1%.",
-    "control": "Mono text figure below the counter/donut.",
-    "maxLength": 48
-  },
-  "processing.total.unchanged": {
-    "situation": "Shown before any image has succeeded yet (no measured bytes to report), or if input and output bytes are exactly equal.",
-    "control": "Mono text figure below the counter/donut.",
-    "maxLength": 32
-  },
-  "processing.cancel.label": {
-    "situation": "The Processing view's Cancel action (R-X7/R-X26), available throughout an in-progress run.",
-    "control": "Button with visible text, full accessible name (R-K10).",
-    "maxLength": 16
-  },
-  "processing.cancel.stopping": {
-    "situation": "Replaces processing.cancel.label the instant Cancel is pressed (R-X27), staying visible until the run actually halts — bounded to at most one more image completing.",
-    "control": "Same button as processing.cancel.label, label swapped in place.",
-    "maxLength": 16
-  },
-  "processing.complete.back": {
-    "situation": "Shown once the run has finished (R-X14/R-X17). Returns to Gallery with the batch, settings and edits intact.",
-    "control": "Button with visible text, full accessible name (R-K10).",
-    "maxLength": 20
-  },
-  "processing.complete.download": {
-    "situation": "Shown once the run has finished, only when at least one image succeeded (R-X14/R-X16).",
-    "control": "Button with visible text, full accessible name (R-K10).",
-    "maxLength": 16
-  },
-  "processing.complete.share": {
-    "situation": "Second delivery action, shown beside Download on a finished run only when this platform accepted the exact completed files for the system share sheet (R-X14/R-X47/R-X48). Pressing it hands the images straight to the operating system's own share UI, so the label should match whatever that platform calls that gesture in the target language.",
-    "control": "Button with visible text, full accessible name (R-K10), same visual weight as Download beside it.",
-    "maxLength": 16
-  },
-  "processing.complete.downloadStarted": {
-    "situation": "Replaces both Download and Share once a Download has actually been handed to the browser (R-X54). Reports an outcome and is not pressable; it is rendered beside a decorative check mark that is not part of this string. 'Started' is deliberate honesty: the app hands the file to the browser and cannot see where it lands or whether the user later deletes it.",
-    "control": "Static text in the slot the two delivery buttons occupied — not a button, and must not read as one.",
-    "maxLength": 24
-  },
-  "processing.complete.shared": {
-    "situation": "Sibling of processing.complete.downloadStarted, for the Share outcome (R-X54). Shown once navigator.share() resolved, which means the browser handed the files to the chosen target or the operating system — the app cannot know which target was picked or what it did with them (R-X50), so this must not claim the images were sent, received or saved anywhere.",
-    "control": "Static text in the slot the two delivery buttons occupied — not a button, and must not read as one.",
-    "maxLength": 24
-  },
-  "processing.download.assemblyFailed": {
-    "situation": "Inline error beside the completion actions when the finished run's output could not be read back out of browser storage at Download time (§10 'ZIP assembly failure'). Nothing was delivered and no partial file was kept; the results and both delivery actions remain, so the retry is the Download button itself rather than a separate control. Covers the single-image direct file as well as the ZIP, so it should not name a file format.",
-    "control": "Plain status text directly above the completion actions.",
-    "maxLength": 160
-  },
-  "processing.download.blocked": {
-    "situation": "Inline error beside the completion actions when the browser itself refused the download rather than the file being at fault (§10 'Download blocked by browser'). The results survive and the Download button is the retry, so the message names the browser as the cause and states the one thing the user can change.",
-    "control": "Plain status text directly above the completion actions.",
-    "maxLength": 160
-  },
-  "processing.share.failed": {
-    "situation": "Inline error beside the completion actions when the system share handoff failed for any reason other than the user cancelling it (§10 'Share handoff fails', R-X50). User cancellation shows nothing at all and must not be described by this string. The results, Share and Download all remain available, so both named recoveries really are reachable.",
-    "control": "Plain status text directly above the completion actions.",
-    "maxLength": 160
-  },
-  "processing.failure.heading": {
-    "situation": "Heading above the list of failed images (R-X11), shown whenever at least one failure has been recorded.",
-    "control": "Static section heading above a plain list.",
-    "maxLength": 16
-  },
-  "processing.failure.decode": {
-    "situation": "Per-row reason text in the Failed list (R-X11) for a decode failure — the file could not be read as an image at all. The row's own filename is shown separately, so this string does not repeat it.",
-    "control": "Plain text beside a file name in a list row.",
-    "maxLength": 140
-  },
-  "processing.failure.encode": {
-    "situation": "Per-row reason text in the Failed list for an encode failure at the chosen settings. Also used for the rare internal 'unimplemented' pipeline gap and a rejected format resolution, since both are, from the user's perspective, 'could not be compressed as requested'.",
-    "control": "Plain text beside a file name in a list row.",
-    "maxLength": 140
-  },
-  "processing.failure.memory": {
-    "situation": "Per-row reason text in the Failed list for an out-of-memory failure on one image. T38 treats this as an ordinary per-image failure that does not stop the run.",
-    "control": "Plain text beside a file name in a list row.",
-    "maxLength": 160
-  },
-  "processing.skip.heading": {
-    "situation": "Heading above the list of skipped images (§6.3), shown whenever at least one accepted image's size target was unreachable.",
-    "control": "Static section heading above a plain list.",
-    "maxLength": 16
-  },
-  "processing.skip.reason": {
-    "situation": "Per-row reason text in the Skipped list, stating the size target, the effective dimensions/format, and the smallest size actually achieved (§6.3). {target} and {achieved} are formatted byte amounts.",
-    "control": "Plain text beside a file name in a list row.",
-    "maxLength": 160
-  },
-  "processing.announce.started": {
-    "situation": "First text committed to the Processing view's aria-live region (R-K5), the moment a run begins.",
-    "control": "Visually hidden, screen-reader-only status text.",
-    "maxLength": 40
-  },
-  "processing.announce.progress": {
-    "situation": "Text committed to the aria-live region at intervals during a run (R-K5: announced periodically, not per image) — every quarter of the batch processed, not more often, so a long run doesn't flood a screen reader.",
-    "control": "Visually hidden, screen-reader-only status text.",
-    "maxLength": 40
-  },
-  "processing.announce.stopping": {
-    "situation": "Text committed to the aria-live region the instant Cancel is pressed (R-K5/R-X27).",
-    "control": "Visually hidden, screen-reader-only status text.",
-    "maxLength": 24
-  },
-  "processing.announce.complete": {
-    "situation": "Final text committed to the aria-live region once a run halts, naming the three outcome counts (R-K5/R-X14).",
-    "control": "Visually hidden, screen-reader-only status text.",
-    "maxLength": 80
-  },
-  "gallery.emptyState.headline": {
-    "situation": "The large headline inside the empty-state drop zone that covers the whole stage when the batch has no images (Functional Design §3.2). Shown alongside the formats line and two Select buttons.",
-    "control": "Large, bold display text, centred. Not interactive.",
-    "maxLength": 40
-  },
-  "gallery.emptyState.formats": {
-    "situation": "A mono line below the empty-state headline naming the formats this build accepts as input (R-I1). Rendered as a middle-dot-separated list; translators should keep format names as their common technical abbreviations (JPEG, PNG, ...) rather than translating them, and may keep or substitute the '·' separator with whatever list punctuation reads naturally.",
-    "control": "Small, quiet mono text. Not interactive.",
-    "maxLength": 80
-  },
-  "gallery.emptyState.selectImages": {
-    "situation": "Primary button inside the empty-state drop zone that opens the file picker for individual images (R-I24 and its sibling flat-selection entry point).",
-    "control": "Solid tint-red pill button, the empty state's main call to action. This is the button's full visible label and accessible name (R-K10).",
-    "maxLength": 20
-  },
-  "gallery.emptyState.selectFolder": {
-    "situation": "Secondary button inside the empty-state drop zone that opens the folder picker (R-I24). Hidden entirely on a platform where folder selection is unavailable (R-I31) rather than shown disabled.",
-    "control": "Outlined button next to Select images. Full visible label and accessible name.",
-    "maxLength": 20
-  },
-  "gallery.toolbar.addImages": {
-    "situation": "Toolbar button in the populated Gallery state (Functional Design §3.2) that adds more individual images to the existing batch via the file picker. Same underlying action as gallery.emptyState.selectImages, different surrounding chrome (a small toolbar button rather than the empty state's large primary button), so it may read more tersely. Renders via the shared ToolbarButton.vue (also used by Add Folder, Clear and preview.toolbar.addMore), beside a plus glyph on wide viewports; the icon is dropped below the side-panel breakpoint to keep the toolbar from wrapping, leaving the text as the accessible name either way (R-K10).",
-    "control": "Small outlined toolbar button with a leading icon above the side-panel breakpoint, text-only below it. Full visible label and accessible name.",
-    "maxLength": 20
-  },
-  "gallery.toolbar.addFolder": {
-    "situation": "Toolbar button in the populated Gallery state that adds more images from a folder to the existing batch. Hidden when folder selection is unavailable (R-I31), same as gallery.emptyState.selectFolder. Shown beside a folder-with-plus glyph, which carries the \"add\" meaning, so the text itself does not need a \"+\" prefix.",
-    "control": "Toolbar button with a leading icon plus visible text; the text alone is still the accessible name (R-K10).",
-    "maxLength": 20
-  },
-  "gallery.toolbar.clear": {
-    "situation": "Toolbar button that removes every image from the batch and returns to the empty state, with no confirmation prompt (R-G6 — re-selecting files is cheap, and a confirmation dialog costs more on a touch device than the mistake it guards against). Shown beside a trash-can glyph.",
-    "control": "Small quiet toolbar button, visually de-emphasised relative to Add Images/Add Folder since it is destructive. Icon plus visible text; the text alone is still the accessible name (R-K10).",
-    "maxLength": 12
-  },
-  "gallery.toolbar.viewToggleLabel": {
-    "situation": "Accessible name for the grid/list view toggle in the Gallery toolbar (R-G7), which is one switch rather than two buttons — clicking anywhere on it flips the view, the same pattern as preview.comparison.toggleLabel. The app auto-selects an initial mode by file count and folder origin (R-G8); this control lets the user override it for the session.",
-    "control": "The aria-label of a single switch control (role=\"switch\"); aria-checked reflects whether list is the active view. Visible content is icon-only (grid/list glyphs), so this name plus the checked state is what tells a screen-reader user which view is showing (R-K10).",
-    "maxLength": 40
-  },
-  "gallery.meta": {
-    "situation": "Mono meta line shown inline alongside the 'SELECTED IMAGES' title (separated by a middot) in the populated Gallery header, shown above both the grid and list views (docs/ui-design.md §6, 'Populated header row'). {count} is the current batch size and {size} is the total input size using the UI size formatter, never a size estimate — nothing has been compressed yet.",
-    "control": "Small mono text beneath the title. Not interactive.",
-    "maxLength": null
-  },
-  "gallery.affordance": {
-    "situation": "One line of guidance shown above the grid/list body in the populated Gallery header (docs/ui-design.md §6), telling the user what clicking a tile or row does before they've tried it.",
-    "control": "Small quiet text. Not interactive.",
-    "maxLength": 80
-  },
-  "gallery.badge.edited": {
-    "situation": "Tile/row badge shown when an image has a stored rotation, crop, or applied recovery resize (R-G4). Appears first when more than one badge applies (docs/ui-design.md §6: EDITED → ANIMATED → terminal run status).",
-    "control": "Small text label with its own background, not a colour-only indicator (R-K10's colour-never-alone rule). Not interactive.",
-    "maxLength": 12
-  },
-  "gallery.badge.animated": {
-    "situation": "Tile/row badge shown when the source is a multi-frame image that will be written as an animated output format. Second in display order when more than one badge applies.",
-    "control": "Small text label with its own background, same treatment as gallery.badge.edited. Not interactive.",
-    "maxLength": 12
-  },
-  "gallery.badge.firstFrame": {
-    "situation": "Tile/row badge shown when the source is a multi-frame image and the user has turned off \"WebP for animated images\" while the chosen output format cannot animate (JPEG, AVIF), so only the first frame will be written. Replaces the ANIMATED badge because the animation will not survive; it is a warning, not a status.",
-    "control": "Small text label with its own background in the warning colour, plus text so colour is never the only signal (R-K10). Not interactive.",
-    "maxLength": 14
-  },
-  "gallery.badge.failed": {
-    "situation": "Tile/row badge shown when processing failed for this image (Functional Design §10). Last in display order when more than one badge applies.",
-    "control": "Small text label with its own background, same treatment as gallery.badge.edited. Not interactive.",
-    "maxLength": 12
-  },
-  "gallery.badge.skipped": {
-    "situation": "Tile/row badge shown after a completed compression run omitted this accepted image because its hard size ceiling could not be reached. It is distinct from a technical failure and persists until the next run starts.",
-    "control": "Small text status badge, in the same visual family as EDITED, ANIMATED, and FAILED. Not interactive.",
-    "maxLength": 12
-  },
-  "gallery.tile.dimensionPending": {
-    "situation": "Placeholder shown in place of the W×H figure while the background dimension probe (T33-A) has not yet resolved this image's size. Replaced in place once the probe resolves or fails.",
-    "control": "Inline text inside the tile's mono meta line. Not interactive.",
-    "maxLength": 8
-  },
-  "gallery.tile.dimensionError": {
-    "situation": "Shown in place of the W×H figure when the background dimension probe could not read this image's size at all. Distinct from gallery.tile.dimensionPending — this is a terminal state, not a still-resolving one. The image itself may still be processed; only the displayed dimensions are affected.",
-    "control": "Inline text inside the tile's mono meta line. Not interactive.",
-    "maxLength": 12
-  },
-  "gallery.tile.meta": {
-    "situation": "The tile's 'W×H · size' line (docs/ui-design.md §6). {dimensions} is either the real W×H figure or one of gallery.tile.dimensionPending/dimensionError, already resolved to text before this template runs; {size} uses the UI size formatter. One template per R-L5, not a concatenation of two translated fragments.",
-    "control": "Small mono text beneath the filename. Not interactive.",
-    "maxLength": null
-  },
-  "gallery.tile.remove": {
-    "situation": "Accessible name for each tile's remove (×) control, top-right (docs/ui-design.md §6). {filename} disambiguates one tile's remove button from every other tile's in the same grid for a screen-reader user, since the visible glyph alone does not. Clicking it does not open the tile's Preview and does not affect any other tile (R-G2).",
-    "control": "Small icon-only button with no visible text label, so this string is its aria-label rather than a redundant addition to visible text (R-K10).",
-    "maxLength": 60
-  },
-  "panel.quality.targetGroupLabel": {
-    "situation": "Accessible group label for the two-button Quality/Size segmented toggle at the top of the side panel's Quality section (Functional Design §4.1, docs/ui-design.md §8). Not visible text — read by assistive technology to identify the group, same role as gallery.toolbar.viewToggleLabel.",
-    "control": "aria-label on a role=\"group\" wrapping two aria-pressed buttons. Should name what the two buttons choose between, not describe the buttons themselves.",
-    "maxLength": 40
-  },
-  "panel.quality.targetQuality": {
-    "situation": "Label on the first of the two Quality/Size segmented-toggle buttons (Functional Design §4.1). Selecting it switches the panel to show the quality slider instead of the size-target field.",
-    "control": "Button text inside a two-option segmented control. Short — sits in a fixed-width pill alongside 'Size'.",
-    "maxLength": 16
-  },
-  "panel.quality.targetSize": {
-    "situation": "Label on the second of the two Quality/Size segmented-toggle buttons (Functional Design §4.1). Selecting it switches the panel to show the numeric size-target field and KB/MB toggle instead of the slider.",
-    "control": "Button text inside a two-option segmented control. Short — sits in a fixed-width pill alongside 'Quality'.",
-    "maxLength": 16
-  },
-  "panel.quality.sliderLabel": {
-    "situation": "Accessible name for the quality range slider (10–100), shown only when the Quality target is active (Functional Design §4.1). The numeric value itself is displayed separately in a large mono readout above the slider, not part of this string.",
-    "control": "aria-label on a native <input type=\"range\">. Should read as what the slider controls, not include the current value or range.",
-    "maxLength": 24
-  },
-  "panel.quality.chipLow": {
-    "situation": "One of three shortcut chips above the quality slider that jump the slider to a preset value (Functional Design §4.1: LOW 40 / MED 70 / HIGH 90). Clicking it sets the slider to 40; the slider remains freely adjustable afterward.",
-    "control": "Chip button text. The number is part of the fixed English label per the design table, not a separate interpolated value — keep 'LOW' and '40' together as translators see fit for their language's convention.",
-    "maxLength": 12
-  },
-  "panel.quality.chipMed": {
-    "situation": "One of three shortcut chips above the quality slider (Functional Design §4.1: LOW 40 / MED 70 / HIGH 90). Clicking it sets the slider to 70.",
-    "control": "Chip button text, same treatment as panel.quality.chipLow.",
-    "maxLength": 12
-  },
-  "panel.quality.chipHigh": {
-    "situation": "One of three shortcut chips above the quality slider (Functional Design §4.1: LOW 40 / MED 70 / HIGH 90). Clicking it sets the slider to 90.",
-    "control": "Chip button text, same treatment as panel.quality.chipLow.",
-    "maxLength": 12
-  },
-  "panel.quality.sizeFieldLabel": {
-    "situation": "Accessible name for the numeric text field where the user types a target file size, shown only when the Size target is active (Functional Design §4.1). The KB/MB unit is a separate adjacent toggle, not part of this field's value.",
-    "control": "aria-label on a numeric <input>. Should name what the number represents, not include the unit.",
-    "maxLength": 24
-  },
-  "panel.quality.unitGroupLabel": {
-    "situation": "Accessible group label for the KB/MB segmented unit toggle next to the size-target field (Functional Design §4.1). 'KB' and 'MB' themselves are not translated — they are the standard byte-unit abbreviations, same convention as domain/sizes.ts's report/UI size formatters.",
-    "control": "aria-label on a role=\"group\" wrapping two unit-toggle buttons.",
-    "maxLength": 32
-  },
-  "panel.dimension.groupLabel": {
-    "situation": "Accessible group label for the four-row Dimension radio accordion (Functional Design §4.2, docs/ui-design.md §9). The section already has a visible 'DIMENSION' heading (panel.section.dimension) rendered by SidePanelSection; this is a separate string read by assistive technology directly on the radio group, since an <h2> is not programmatically associated with the group it introduces.",
-    "control": "aria-label (or <legend>-equivalent) on the radio group wrapping the four dimension rows.",
-    "maxLength": 24
-  },
-  "panel.dimension.rowOriginal": {
-    "situation": "First row of the Dimension accordion (Functional Design §4.2): the default, no-op dimension rule. Selecting it means the batch's output keeps each image's original pixel size (subject to per-image crop, R-D1).",
-    "control": "Radio row label, clickable text next to a radio dot. No value field or chips appear under this row when selected.",
-    "maxLength": 24
-  },
-  "panel.dimension.rowFitLongEdge": {
-    "situation": "Second row of the Dimension accordion (Functional Design §4.2): downscale-only rule bounding the image's longer edge to a pixel value the user enters or picks via a shortcut chip (HD/FHD/2K/4K/IG).",
-    "control": "Radio row label. When selected, reveals a numeric pixel field and five shortcut chips.",
-    "maxLength": 28
-  },
-  "panel.dimension.rowFixedWidth": {
-    "situation": "Third row of the Dimension accordion (Functional Design §4.2, R-N1, R-N2): sets output width to an exact value (upscaling or downscaling as needed), deriving height to preserve aspect ratio.",
-    "control": "Radio row label. When selected, reveals a numeric pixel field and four shortcut chips (IG/WEB/MAIL/PRINT).",
-    "maxLength": 24
-  },
-  "panel.dimension.rowFixedHeight": {
-    "situation": "Fourth row of the Dimension accordion (Functional Design §4.2, R-N1, R-N2): sets output height to an exact value, deriving width to preserve aspect ratio.",
-    "control": "Radio row label. When selected, reveals a numeric pixel field and three shortcut chips (IG/HD/FHD).",
-    "maxLength": 24
-  },
-  "panel.dimension.helpFitLongEdgeLabel": {
-    "situation": "Accessible name for the icon-only '?' button beside the Fit within long edge row label (Functional Design §4.2 R-D5). The button has no visible text, so this is its only accessible name (R-K10).",
-    "control": "aria-label on a small icon button rendering a literal '?' glyph, sitting inside the same <label> as the row's radio dot and text.",
-    "maxLength": 40
-  },
-  "panel.dimension.helpFitLongEdgeBody": {
-    "situation": "Main, simple one-line explanation in the focus-trapped help dialog (HelpDialog.vue) opened by the Fit within long edge row's '?' button (R-D5). Deliberately short and plain — the shrink-only caveat lives separately in the quieter helpFitLongEdgeNote text below it, and a small landscape/portrait diagram beside it shows which side counts as the 'long edge', so this string does not need to spell either out itself.",
-    "control": "The dialog's main body paragraph, below a title that is the row's own label ('Fit within long edge') and above an illustrative diagram and a smaller, muted note line.",
-    "maxLength": 80
-  },
-  "panel.dimension.helpFitLongEdgeNote": {
-    "situation": "A short, visually de-emphasised caveat below the Fit within long edge help dialog's main body and diagram (R-D5) — a fragment, not required to be a full sentence, stating the rule never enlarges the image (contrast with the Fixed width/height rows' equivalent note, which says the opposite).",
-    "control": "Small, muted text (HelpDialog.vue's .help-note), deliberately quieter than the main body text above it.",
-    "maxLength": 40
-  },
-  "panel.dimension.helpFixedWidthLabel": {
-    "situation": "Accessible name for the icon-only '?' button beside the Fixed width row label (Functional Design §4.2 R-D5). The button has no visible text, so this is its only accessible name (R-K10).",
-    "control": "aria-label on a small icon button rendering a literal '?' glyph, sitting inside the same <label> as the row's radio dot and text.",
-    "maxLength": 40
-  },
-  "panel.dimension.helpFixedWidthBody": {
-    "situation": "Main, simple one-line explanation in the focus-trapped help dialog (HelpDialog.vue) opened by the Fixed width row's '?' button (R-D5). Deliberately short and plain — the enlarge caveat (R-N2) lives separately, in the quieter helpFixedWidthNote text below it, so this string does not need to spell it out itself.",
-    "control": "The dialog's main body paragraph, below a title that is the row's own label ('Fixed width') and above a smaller, muted note line.",
-    "maxLength": 80
-  },
-  "panel.dimension.helpFixedWidthNote": {
-    "situation": "A short, visually de-emphasised caveat below the Fixed width help dialog's main body (R-D5) — a fragment, not required to be a full sentence. Must still convey that this rule can enlarge the image when the source is smaller than the target (R-N2), the one dimension behaviour that works against what a compression tool is otherwise expected to do, even though it is now visually quiet rather than part of the main sentence.",
-    "control": "Small, muted text (HelpDialog.vue's .help-note), deliberately quieter than the main body text above it.",
-    "maxLength": 40
-  },
-  "panel.dimension.helpFixedHeightLabel": {
-    "situation": "Accessible name for the icon-only '?' button beside the Fixed height row label (Functional Design §4.2 R-D5). The button has no visible text, so this is its only accessible name (R-K10).",
-    "control": "aria-label on a small icon button rendering a literal '?' glyph, sitting inside the same <label> as the row's radio dot and text.",
-    "maxLength": 40
-  },
-  "panel.dimension.helpFixedHeightBody": {
-    "situation": "Main, simple one-line explanation in the focus-trapped help dialog (HelpDialog.vue) opened by the Fixed height row's '?' button (R-D5). Deliberately short and plain — the enlarge caveat (R-N2) lives separately, in the quieter helpFixedHeightNote text below it, so this string does not need to spell it out itself.",
-    "control": "The dialog's main body paragraph, below a title that is the row's own label ('Fixed height') and above a smaller, muted note line.",
-    "maxLength": 80
-  },
-  "panel.dimension.helpFixedHeightNote": {
-    "situation": "A short, visually de-emphasised caveat below the Fixed height help dialog's main body (R-D5) — a fragment, not required to be a full sentence. Must still convey that this rule can enlarge the image when the source is smaller than the target (R-N2), the one dimension behaviour that works against what a compression tool is otherwise expected to do, even though it is now visually quiet rather than part of the main sentence.",
-    "control": "Small, muted text (HelpDialog.vue's .help-note), deliberately quieter than the main body text above it.",
-    "maxLength": 40
-  },
-  "panel.dimension.chipHd": {
-    "situation": "A shortcut chip that writes a preset pixel value into the active Dimension row's numeric field (Functional Design §4.2's chip table). 'HD' is reused across two different rows with two different values (1280 on Fit within long edge, 720 on Fixed height) via {value} — the abbreviation itself is translated once here.",
-    "control": "Chip button text, e.g. 'HD 1280'. {value} is a plain pixel number, not locale-formatted (matches gallery.tile dimension display convention).",
-    "maxLength": 16
-  },
-  "panel.dimension.chipFhd": {
-    "situation": "Shortcut chip abbreviation 'FHD' (Full HD), reused across the Fit within long edge row (1920) and Fixed height row (1080) with different {value}s. Same mechanism as panel.dimension.chipHd.",
-    "control": "Chip button text, e.g. 'FHD 1920'.",
-    "maxLength": 16
-  },
-  "panel.dimension.chip2k": {
-    "situation": "Shortcut chip abbreviation '2K', used only on the Fit within long edge row (value 2560).",
-    "control": "Chip button text, e.g. '2K 2560'.",
-    "maxLength": 16
-  },
-  "panel.dimension.chip4k": {
-    "situation": "Shortcut chip abbreviation '4K', used only on the Fit within long edge row (value 3840).",
-    "control": "Chip button text, e.g. '4K 3840'.",
-    "maxLength": 16
-  },
-  "panel.dimension.chipIg": {
-    "situation": "Shortcut chip abbreviation 'IG' (Instagram), reused across three rows with three different {value}s: Fit within long edge (1080), Fixed width (1080) and Fixed height (1350).",
-    "control": "Chip button text, e.g. 'IG 1080'.",
-    "maxLength": 16
-  },
-  "panel.dimension.chipWeb": {
-    "situation": "Shortcut chip abbreviation 'WEB', used only on the Fixed width row (value 1200).",
-    "control": "Chip button text, e.g. 'WEB 1200'.",
-    "maxLength": 16
-  },
-  "panel.dimension.chipMail": {
-    "situation": "Shortcut chip abbreviation 'MAIL', used only on the Fixed width row (value 800).",
-    "control": "Chip button text, e.g. 'MAIL 800'.",
-    "maxLength": 16
-  },
-  "panel.dimension.chipPrint": {
-    "situation": "Shortcut chip abbreviation 'PRINT', used only on the Fixed width row (value 3000).",
-    "control": "Chip button text, e.g. 'PRINT 3000'.",
-    "maxLength": 16
-  },
-  "panel.dimension.noteMultiCropped": {
-    "situation": "R-D2's note, shown above the Dimension accordion when the batch has more than one image and at least one carries a crop. {count} is how many images in the batch are cropped (can be less than the total batch size) — those images take their output size from their own crop and ignore the row selected below; the rest still follow it.",
-    "control": "Informational note text, not a button. Exact wording is specified in docs/ui-design.md §9: \"Crop applied to N images. Their crop overrides the setting below; the rest follow it.\"",
-    "maxLength": 160
-  },
-  "panel.dimension.noteSingleCropped": {
-    "situation": "R-D3's note, shown in place of the accordion (which becomes fully disabled) when the batch has exactly one image and it is cropped — that image's crop already fixes its output size, so there is nothing left for the Dimension rows to control.",
-    "control": "Informational note text, not a button. Exact wording is specified in docs/ui-design.md §9.",
-    "maxLength": 160
-  },
-  "panel.format.selectLabel": {
-    "situation": "Accessible name for the output-format <select> dropdown (Functional Design §4.3, docs/ui-design.md §10). The section already has a visible 'FORMAT' heading (panel.section.format); this is a separate string read directly on the control, since an <h2> is not programmatically associated with the <select> it introduces.",
-    "control": "aria-label on a native <select>.",
-    "maxLength": 24
-  },
-  "panel.format.optionDontChange": {
-    "situation": "The default, first entry in the output-format dropdown (Functional Design R-F1, §4.3): each image keeps its own input format independently rather than being converted. The other five options (JPEG/PNG/WebP/AVIF/GIF) are format names/acronyms and are deliberately left untranslated, same convention as domain/sizes.ts's KB/MB — this is the one option that is an actual sentence fragment needing translation.",
-    "control": "<option> text. Should read as an instruction not to convert, distinct from naming any specific format.",
-    "maxLength": 20
-  },
-  "panel.format.gifWarning": {
-    "situation": "Inline warning note shown beneath the format dropdown only while GIF is the selected output format (Functional Design §4.3: \"Produces worse results than JPEG for photographs, stated inline in the dropdown\"; docs/ui-design.md §10 places the same copy as inline warning text rather than inside the <option> itself, since <option> text can't carry secondary styling).",
-    "control": "Informational note text, not a button.",
-    "maxLength": 80
-  },
-  "panel.format.animatedWebpLabel": {
-    "situation": "Label of the checkbox beneath the output-format dropdown, shown only while the chosen format cannot hold animation (JPEG or AVIF). Checked (the default), an animated source is saved as animated WebP instead; unchecked, only its first frame is saved in the chosen format. WebP is a format name and is not translated.",
-    "control": "Visible label of a native checkbox.",
-    "maxLength": 32
-  },
-  "panel.format.animatedWebpHintOn": {
-    "situation": "Hint under the \"WebP for animated images\" checkbox while it is checked and the batch contains animated images. {count} is how many animated images are in the batch. Written so it reads correctly for a count of one. WebP is a format name and is not translated.",
-    "control": "Small muted hint text beneath the checkbox. Not interactive.",
-    "maxLength": 90
-  },
-  "panel.format.animatedWebpHintOff": {
-    "situation": "Warning under the \"WebP for animated images\" checkbox while it is unchecked and the batch contains animated images: those images lose their animation and only the first frame is written. {count} is how many animated images are in the batch. Written so it reads correctly for a count of one.",
-    "control": "Warning-coloured hint text beneath the checkbox, with an icon so colour is not the only signal. Not interactive.",
-    "maxLength": 90
-  },
-  "panel.additional.toggle": {
-    "situation": "At the bottom of the side panel, below the Format section. Collapses or expands less common options (currently only Hide faces) in place. Starts expanded.",
-    "control": "Link-styled button with a chevron; toggles the section open and closed.",
-    "maxLength": 30
-  },
-  "panel.additional.hideFaces": {
-    "situation": "Label of the checkbox that turns on face hiding: faces found in each still image are blurred or covered by a smiley before saving.",
-    "control": "Checkbox label.",
-    "maxLength": 30
-  },
-  "panel.additional.hideFacesStyle": {
-    "situation": "Group name for the two ways of hiding faces (Blur face, Draw smiley). Not shown on screen; read out by screen readers for the group.",
-    "control": "Visually hidden legend of a radio group.",
-    "maxLength": 40
-  },
-  "panel.additional.blurFace": {
-    "situation": "Option: faces are hidden with a strong blur. The default.",
-    "control": "Radio button label.",
-    "maxLength": 25
-  },
-  "panel.additional.drawSmiley": {
-    "situation": "Option: faces are covered with a drawn yellow smiley face.",
-    "control": "Radio button label.",
-    "maxLength": 25
-  },
-  "panel.additional.stillOnly": {
-    "situation": "Short qualifier right after the \"Hide faces\" checkbox label, on the same line: the option only works on still images; animated images (GIF, animated WebP or PNG) are saved without hiding faces. Keep it short so it fits beside the label in the narrow side panel.",
-    "control": "Smaller, muted text inside the checkbox label. Not interactive.",
-    "maxLength": 35
-  },
-  "action.meta.multiOriginal": {
-    "situation": "Primary action meta line (Functional Design §4.4, R-A2, R-F4) for a batch of more than one image with the format setting on 'Don’t change'. {count} is the batch size. Shown beneath the Compress button's label, states facts only — never an estimated output size.",
-    "control": "Small mono meta text under the primary button. Exact wording per docs/ui-design.md §10 example: '6 images · Original formats · ZIP'. 'Original formats' itself is not re-translated here — it's baked into this template rather than composed from panel.format.optionDontChange, since R-L5 forbids building a sentence by concatenating two translated fragments.",
-    "maxLength": 48
-  },
-  "action.meta.multiFormat": {
-    "situation": "Primary action meta line for a batch of more than one image with a concrete format selected. {count} is the batch size; {format} is the chosen format's acronym (e.g. 'WEBP'), supplied already uppercased and not itself translated (see panel.format.optionDontChange's note on format acronyms).",
-    "control": "Small mono meta text under the primary button. Exact wording per docs/ui-design.md §10 example: '6 images · WEBP · ZIP'.",
-    "maxLength": 48
-  },
-  "action.meta.singleOriginalWithDimensions": {
-    "situation": "Primary action meta line for a single-image batch with the format setting on 'Don’t change' and the image's output pixel size already known. R-F4 applies unconditionally on batch size, so this still reads 'Original formats' rather than naming the one concrete format that would actually be produced. {width}/{height} are the resolved output dimensions (accounting for any crop or the batch dimension rule), not the raw source size.",
-    "control": "Small mono meta text under the primary button, e.g. 'Original formats · 1920×1440'.",
-    "maxLength": 40
-  },
-  "action.meta.singleOriginalPending": {
-    "situation": "Same as action.meta.singleOriginalWithDimensions, but for the moment before the single image's dimensions have been probed (width/height still unresolved, gallery.tile.dimensionPending's same 'not yet known' state) — the pixel figure is omitted rather than shown as a placeholder.",
-    "control": "Small mono meta text under the primary button, e.g. just 'Original formats'.",
-    "maxLength": 24
-  },
-  "action.meta.singleFormatWithDimensions": {
-    "situation": "Primary action meta line for a single-image batch with a concrete format selected (or resolved, e.g. an animated source substituted to WebP per R-F6, or an unencodable source falling back to JPEG per R-F2). {format} is the real resolved output format's acronym, already uppercased. {width}/{height} are the resolved output dimensions.",
-    "control": "Small mono meta text under the primary button. Exact wording per docs/ui-design.md §10 example: 'WEBP · 1920×1440'.",
-    "maxLength": 40
-  },
-  "action.meta.singleFormatPending": {
-    "situation": "Same as action.meta.singleFormatWithDimensions, but before the single image's dimensions have been probed — the pixel figure is omitted.",
-    "control": "Small mono meta text under the primary button, e.g. just 'WEBP'.",
-    "maxLength": 16
-  },
-  "preview.frame.creating": {
-    "situation": "Shown beside an animated progress indicator in the Preview frame, in place of the compressed image, while a real encode of the current image is running (R-P1). Also appears on every settings change, because the previous result is discarded at that moment rather than left on screen as a stale picture (R-B1). Announced to assistive technology as a live status (R-K5).",
-    "control": "Status text centred in the stage frame. Not interactive.",
-    "maxLength": 30
-  },
-  "preview.frame.findingFaces": {
-    "situation": "Shown instead of \"Creating preview…\" while the app looks for faces in the current image, before it can make the preview with those faces hidden. Can take several seconds. Announced to assistive technology as a live status.",
-    "control": "Status text centered in the stage frame, beside an animated progress indicator. Not interactive.",
-    "maxLength": 30
-  },
-  "preview.frame.ready": {
-    "situation": "Announced to screen-reader users the moment an encode finishes, since the change is otherwise only visual: the image appears and the size figures return (R-K5). Never shown to sighted users — the image itself is the visible signal.",
-    "control": "Visually hidden live-region text. Not interactive.",
-    "maxLength": 30
-  },
-  "preview.frame.altOriginal": {
-    "situation": "Alternative text for the Preview frame's image while the Original tab is selected. {filename} is the user's own file name. The image is the content of the screen here, not decoration, so it carries real alternative text rather than an empty alt.",
-    "control": "The alt attribute of the image element in the stage frame.",
-    "maxLength": 60
-  },
-  "preview.frame.altCompressed": {
-    "situation": "Alternative text for the Preview frame's image while the Compressed tab is selected (the default, R-P2). {filename} is the user's own file name — the input name, since this is the same picture rather than a different file.",
-    "control": "The alt attribute of the image element in the stage frame.",
-    "maxLength": 60
-  },
-  "preview.frame.originalUnavailable": {
-    "situation": "Shown in place of the Original tab's image when the browser cannot decode the source file itself — a HEIC on Chromium or Firefox, a TIFF, a JPEG XL. The compressed result is unaffected, because the app decodes those formats itself; only the browser's own rendering of the untouched original is missing. This is deliberately not papered over by transcoding the source to a browser-renderable format just to display it: that would show the user a lossy stand-in and call it 'Original'. Instead this names the file, states the real reason (R-E1), and mentions the desktop application — one of Functional Design §1.3's three named cases ('formats the browser cannot decode') where the limit is the browser's, not this product's, same convention as R-I21.",
-    "control": "Note text centred in the stage frame, in place of the image. Not interactive.",
-    "maxLength": 140
-  },
-  "preview.frame.zoomFit": {
-    "situation": "Zoom toolbar button, in the row beside the Original/Compressed size-comparison pill (not over the image — an overlay was tried and looked bad). Returns the active tab's image to its contain-fit rest state (never upscaled past the image's own pixel size). Disabled when the view is already at rest.",
-    "control": "Small button inside the zoom toolbar row, beside the 'Actual size' button and the zoom readout.",
-    "maxLength": 10
-  },
-  "preview.frame.zoomActualSize": {
-    "situation": "Zoom toolbar button, in the row beside the Original/Compressed size-comparison pill. Sets the zoom to the active tab's true pixel-for-pixel size. Zoom is shared between the Original and Compressed tabs, so after using this on one tab, switching to the other shows the equivalent pixel-for-pixel magnification rather than resetting — comparing the two always means comparing true pixels on both sides, not 100% of each image's own raw size independently. Disabled when already at that exact scale.",
-    "control": "Small button inside the zoom toolbar row, beside the 'Fit' button and the zoom readout.",
-    "maxLength": 10
-  },
-  "preview.frame.zoomPercent": {
-    "situation": "The zoom toolbar's live readout, e.g. '85%', in the row beside the Original/Compressed size-comparison pill. {percent} is the rounded percentage of the active tab's true pixel size currently shown on screen — at rest this is below 100 whenever the image had to shrink to fit the frame.",
-    "control": "Small monospace text between the 'Fit' and 'Actual size' buttons. Display only, not interactive.",
-    "maxLength": 8
-  },
-  "preview.frame.inspectorLabel": {
-    "situation": "Accessible name for the focusable preview frame when it can be zoomed/panned (Functional Design R-K1). When focused, arrow keys pan, + and - zoom, and Shift+0 resets to fit — the same moves the pointer/wheel path already offers.",
-    "control": "ARIA label on a focusable group with no visible text of its own; absent when the frame has nothing to inspect yet.",
-    "maxLength": 30
-  },
-  "preview.error.decode": {
-    "situation": "Inline error in the Preview frame when decoding the image fails (Functional Design §10, \"Corrupt or undecodable file\"). Shown with a retry action beside it. Names the file and says what is wrong rather than \"something went wrong\" (R-E1).",
-    "control": "Error text inside the stage frame, above a retry button.",
-    "maxLength": 140
-  },
-  "preview.error.encode": {
-    "situation": "Inline error in the Preview frame when the encode fails (Functional Design §10, \"Encode failure → Run or preview → in Preview, an inline error in the frame with a retry\"). Says what to change, since the settings are reachable without leaving Preview.",
-    "control": "Error text inside the stage frame, above a retry button.",
-    "maxLength": 140
-  },
-  "preview.error.memory": {
-    "situation": "Inline error in the Preview frame when the browser runs out of memory compressing this image (Functional Design §10, \"Out of memory\"). Mentions the desktop application because the limit is the browser's rather than a product decision (R-I21).",
-    "control": "Error text inside the stage frame, above a retry button.",
-    "maxLength": 180
-  },
-  "preview.error.unsupported": {
-    "situation": "Inline error in the Preview frame for a combination the pipeline does not implement yet — today, an image whose colour is signalled only as CICP values going to a format that cannot carry them. {format} is the output format acronym, already uppercased and not itself translated. Says which control to change (R-E1).",
-    "control": "Error text inside the stage frame, above a retry button.",
-    "maxLength": 140
-  },
-  "preview.error.sourceMissing": {
-    "situation": "Inline error in the Preview frame when the image's stored file cannot be found at all — a state no normal interaction produces, kept as a named message so it can never surface as a blank frame or a generic failure (R-E1).",
-    "control": "Error text inside the stage frame, above a retry button.",
-    "maxLength": 140
-  },
-  "preview.error.retry": {
-    "situation": "The retry action beside an inline Preview error, which runs the same encode again (Functional Design §10 requires a retry on a Preview encode failure).",
-    "control": "Button with visible text, so it needs no separate accessible name (R-K10).",
-    "maxLength": 16
-  },
-  "preview.comparison.toggleLabel": {
-    "situation": "Accessible name for the whole Original/Compressed comparison pill, which is one switch rather than two buttons — clicking anywhere on it flips the view (Functional Design §3.3). Read together with its on/off state, this is what tells a screen-reader user which view is active, which the two visible words alone cannot (R-K6).",
-    "control": "The aria-label of a single switch control. Its visible text is the two view names plus the size figures, so a separate name is warranted here (R-K10).",
-    "maxLength": 40
-  },
-  "preview.comparison.original": {
-    "situation": "The left half of the comparison pill in Preview, selected when the frame is showing the untouched source image (Functional Design §3.3).",
-    "control": "Text inside one half of a two-state pill. The halves are not separately clickable; the whole pill toggles.",
-    "maxLength": 14
-  },
-  "preview.comparison.compressed": {
-    "situation": "The right half of the comparison pill in Preview, selected by default once the encode finishes (R-P2).",
-    "control": "Text inside one half of a two-state pill. The halves are not separately clickable; the whole pill toggles.",
-    "maxLength": 14
-  },
-  "preview.comparison.reduction": {
-    "situation": "The trailing figure of the comparison pill when the compressed file is smaller than the original. {percent} is a positive whole number. The down glyph is part of the string because the direction must not be carried by colour alone (R-K8).",
-    "control": "Small mono figure at the end of the comparison pill, in the tint colour (§14.1 reserves tint for the reduction figure).",
-    "maxLength": 12
-  },
-  "preview.comparison.reductionUnderOne": {
-    "situation": "Replaces preview.comparison.reduction when the saving is real but rounds to less than one percent, so the figure is never shown as a flat 0%.",
-    "control": "Small mono figure at the end of the comparison pill, in the tint colour.",
-    "maxLength": 12
-  },
-  "preview.comparison.increase": {
-    "situation": "The trailing figure of the comparison pill when the compressed file is *larger* than the original — a legitimate result of changing format or of lossless settings. R-P5 requires it to be shown as an increase with an up glyph and a non-tint colour, and never suppressed or shown as zero.",
-    "control": "Small mono figure at the end of the comparison pill, in ordinary text colour rather than tint, with the up glyph carrying the direction as well (R-K8).",
-    "maxLength": 12
-  },
-  "preview.comparison.increaseUnderOne": {
-    "situation": "Replaces preview.comparison.increase when the file grew by less than one percent. R-P5 forbids showing an increase as zero, which rounding alone would do.",
-    "control": "Small mono figure at the end of the comparison pill, in ordinary text colour.",
-    "maxLength": 12
-  },
-  "preview.comparison.unchanged": {
-    "situation": "The trailing figure of the comparison pill when the compressed file is exactly the same number of bytes as the original. No glyph, because nothing moved.",
-    "control": "Small mono figure at the end of the comparison pill.",
-    "maxLength": 12
-  },
-  "preview.transform.line": {
-    "situation": "The Preview transform line (Functional Design §3.3), describing this one image: its own name and pixel size, then the output name and pixel size the current settings produce. Driven by the settings rather than by the encode, so it updates while an encode is still being debounced. One whole template rather than assembled parts (R-L5).",
-    "control": "One line of small mono text below the comparison pill. Not interactive.",
-    "maxLength": 90
-  },
-  "preview.transform.lineNoSizes": {
-    "situation": "The transform line before this image's pixel dimensions are known (the background probe has not reached it yet). The names and the output extension are already correct, so the line is shown without the figures rather than with placeholders.",
-    "control": "One line of small mono text below the comparison pill. Not interactive.",
-    "maxLength": 60
-  },
-  "preview.transform.lineCompact": {
-    "situation": "The same transform line as preview.transform.line, but below the side-panel breakpoint where a full filename on each side would push the line onto a second row. Shows just the source and output file extensions in place of their full names (e.g. \"jpg 1200×1799 → jpg 1200×1799\") — the full filename is never shown anywhere else in Preview below this width, only here, so this is the one place that information narrows to the extension alone.",
-    "control": "One line of small mono text below the comparison pill, narrow viewport only. The arrow is styled more prominently than the rest of the line. Not interactive.",
-    "maxLength": 40
-  },
-  "preview.transform.lineCompactNoSizes": {
-    "situation": "preview.transform.lineCompact's counterpart for before the pixel dimensions are known, the same way lineNoSizes pairs with line.",
-    "control": "One line of small mono text below the comparison pill, narrow viewport only. Not interactive.",
-    "maxLength": 20
-  },
-  "preview.transform.flatten": {
-    "situation": "Shown under the transform line when the chosen output format cannot store transparency, so any transparent pixels will be filled instead (R-C17: \"where transparency will be flattened, the Preview transform line says so\"). {format} is the output format acronym, already uppercased and not itself translated. Worded as something that *will* happen because whether this image actually has transparent pixels is not measured until it is compressed — the report states the measured outcome afterwards.",
-    "control": "Small muted note under the transform line. Not interactive.",
-    "maxLength": 100
-  },
-  "preview.transform.animationSubstituted": {
-    "situation": "Shown under the transform line when the image is animated and the chosen output format cannot hold animation, so WebP is written instead of dropping the frames. R-F6 requires the substitution to be stated on the tile, on this line, and in the report. WebP is a format name and is not translated.",
-    "control": "Small muted note under the transform line. Not interactive.",
-    "maxLength": 120
-  },
-  "preview.transform.animationFlattened": {
-    "situation": "Shown under the transform line when the image is animated, the chosen output format cannot hold animation, and the user turned off \"WebP for animated images\", so only the first frame is written. This is a warning: the animation is lost.",
-    "control": "Small warning-coloured note under the transform line, with an icon so colour is not the only signal. Not interactive.",
-    "maxLength": 120
-  },
-  "preview.transform.originalKeptTarget": {
-    "situation": "Shown after a measured Preview result returns the source bytes because the source already meets the selected size target and no requested format, dimension or edit change requires a new file.",
-    "control": "Small muted result note under the transform line. Not interactive.",
-    "maxLength": 80
-  },
-  "preview.transform.originalKeptNotSmaller": {
-    "situation": "Shown after a measured Preview result returns the source bytes because the same-format encoded candidate was equal in size or larger (R-X24).",
-    "control": "Small muted result note under the transform line. Not interactive.",
-    "maxLength": 80
-  },
-  "preview.transform.originalOptimized": {
-    "situation": "Shown after a measured PNG/APNG Preview result uses the source file's losslessly optimized bytes instead of the ordinary encoded candidate. This is not called Original kept because the optimizer changed the container bytes.",
-    "control": "Small muted result note under the transform line. Not interactive.",
-    "maxLength": 60
-  },
-  "preview.transform.noFacesFound": {
-    "situation": "Shown under the transform line when Hide faces is on and no face was found in this image, so nothing was hidden.",
-    "control": "Small muted result note under the transform line. Not interactive.",
-    "maxLength": 40
-  },
-  "preview.toolbar.back": {
-    "situation": "Preview toolbar action returning to the Gallery with the batch and settings intact (Functional Design §3.1's transition table, docs/ui-design.md §11). Prefixed with a literal \"‹\" as a back-navigation glyph, matching the stepper's own chevron style, so the label stays short.",
-    "control": "Button with visible text, so it needs no separate accessible name (R-K10).",
-    "maxLength": 20
-  },
-  "preview.toolbar.addMore": {
-    "situation": "Preview toolbar action opening the file picker from inside Preview (R-M3). If the batch then holds more than one image the app returns to the Gallery (R-M2), so this action can take the user off this screen. Same wording and plus-glyph icon as gallery.toolbar.addImages (both render via ToolbarButton.vue) so the action reads the same way in both toolbars; the icon is dropped below the side-panel breakpoint, same as there.",
-    "control": "Button with visible text, so it needs no separate accessible name (R-K10).",
-    "maxLength": 20
-  },
-  "preview.toolbar.edit": {
-    "situation": "Preview toolbar action opening Edit mode for the image on screen, shown when that image has no stored rotation or crop yet (docs/ui-design.md §11).",
-    "control": "Button with visible text, so it needs no separate accessible name (R-K10).",
-    "maxLength": 16
-  },
-  "preview.toolbar.editChanges": {
-    "situation": "Replaces preview.toolbar.edit once the image already carries a stored rotation or crop, so the label says the edit will be revisited rather than started (docs/ui-design.md §11).",
-    "control": "Button with visible text, so it needs no separate accessible name (R-K10).",
-    "maxLength": 16
-  },
-  "preview.toolbar.editAnimatedReason": {
-    "situation": "Shown beside a disabled Edit button when the image on screen is animated. R-C16 removes editing for animated sources in this version and requires the reason to be stated inline rather than leaving a control that silently does nothing.",
-    "control": "Small muted note in the Preview toolbar, beside the disabled Edit button.",
-    "maxLength": 90
-  },
-  "preview.toolbar.stepper": {
-    "situation": "The Preview stepper's position readout, between the previous and next controls, shown only when the batch holds more than one image (docs/ui-design.md §11). {index} is 1-based.",
-    "control": "Small mono text with tabular figures so the digits do not jitter when stepping. Not interactive itself.",
-    "maxLength": 12
-  },
-  "preview.toolbar.previous": {
-    "situation": "Accessible name for the Preview stepper's back control, which wraps to the last image from the first (R-P7). The visible glyph alone does not say what it does.",
-    "control": "Icon-only button, so this string is its aria-label (R-K10).",
-    "maxLength": 24
-  },
-  "preview.toolbar.next": {
-    "situation": "Accessible name for the Preview stepper's forward control, which wraps to the first image from the last (R-P7). The visible glyph alone does not say what it does.",
-    "control": "Icon-only button, so this string is its aria-label (R-K10).",
-    "maxLength": 24
-  },
-  "preview.error.animatedAvif": {
-    "situation": "Inline error in the Preview frame for an animated AVIF, which has no encode path at all (R-F7, R-F8). R-F8 wants this rejected at selection time with the reason named, and that rejection list is T39's work — until it exists, such a file can still reach Preview, and this message is what keeps that from being a silent failure. Names the file and what to do next (R-E1).",
-    "control": "Error text inside the stage frame. No retry is offered with it, because retrying cannot change the outcome.",
-    "maxLength": 140
-  },
-  "preview.size.unreachable": {
-    "situation": "Warning shown as soon as Preview proves that an image cannot fit the selected hard size ceiling. {target} and {achieved} are formatted byte sizes; {width}, {height}, and {format} describe the requested output.",
-    "control": "Status text in a dark warning card that replaces the preview frame. It remains visible while verified recovery alternatives are checked.",
-    "maxLength": 220
-  },
-  "preview.size.batch": {
-    "situation": "Additional warning for an unreachable Preview when more than one image is selected. {count} is the batch count; no per-image recovery is calculated for a batch.",
-    "control": "Inline explanatory text. Not interactive.",
-    "maxLength": 80
-  },
-  "preview.size.checking": {
-    "situation": "Progress text beside an animated indicator while a single still image is being tested for verified JPEG and smaller-dimension alternatives after its size ceiling was unreachable.",
-    "control": "Inline loading status. Actions may appear progressively while it remains visible.",
-    "maxLength": 60
-  },
-  "preview.size.useJpeg": {
-    "situation": "Verified recovery action for an opaque PNG whose tested JPEG fits the target. {size} is the measured JPEG size.",
-    "control": "Button that changes the output format to JPEG and triggers an ordinary fresh Preview encode.",
-    "maxLength": 40
-  },
-  "preview.size.useJpegFlattened": {
-    "situation": "Verified recovery action for a PNG whose tested JPEG fits only by flattening actual transparency. {color} names the measured fill and {size} is the measured JPEG size.",
-    "control": "Button that changes the output format to JPEG and triggers an ordinary fresh Preview encode.",
-    "maxLength": 70
-  },
-  "preview.size.useDimensions": {
-    "situation": "Verified recovery action whose tested smaller dimensions fit the target. {width} and {height} are pixels; {size} is the measured output size.",
-    "control": "Button that applies the suggested size and triggers an ordinary fresh Preview encode.",
-    "maxLength": 60
-  },
-  "preview.size.useSmallerDimensions": {
-    "situation": "Second dimension-recovery action derived without another encode from the next lower entry in the shared standard-edge ladder (240 through 4096) below a verified fitting size. {width} and {height} are pixels. It offers more pixel-level quality at a lower resolution; clicking it runs the ordinary hard-ceiling Preview encode, so this label deliberately states no byte size.",
-    "control": "Button that applies the lower standard dimensions and triggers an ordinary fresh Preview encode.",
-    "maxLength": 60
-  },
-  "preview.size.noAlternative": {
-    "situation": "Shown after every eligible automatic recovery check for a single still image completed without finding a measured result under the hard ceiling.",
-    "control": "Inline explanatory text. No disabled or speculative actions accompany it.",
-    "maxLength": 70
-  },
-  "preview.size.animationNoRecovery": {
-    "situation": "Shown for an animated image that cannot reach its size ceiling. Repeated multi-frame dimension searches are deliberately not run.",
-    "control": "Inline explanatory text. Not interactive.",
-    "maxLength": 120
-  },
-  "preview.size.colorWhite": {
-    "situation": "Colour name interpolated into the verified JPEG recovery action when transparent pixels were flattened onto opaque white.",
-    "control": "A lower-case colour name inside a button label.",
-    "maxLength": 16
-  },
-  "preview.size.colorBlack": {
-    "situation": "Colour name interpolated into the verified JPEG recovery action when transparent pixels were flattened onto opaque black.",
-    "control": "A lower-case colour name inside a button label.",
-    "maxLength": 16
-  },
-  "preview.size.colorRgb": {
-    "situation": "Fallback colour description interpolated into the verified JPEG recovery action for a non-standard fill. {red}, {green}, and {blue} are byte values from 0 to 255.",
-    "control": "A compact technical colour value inside a button label.",
-    "maxLength": 24
-  },
-  "edit.ratio.groupLabel": {
-    "situation": "Accessible group label for the row of aspect-ratio chips above the Edit-mode crop frame (Functional Design R-C1-R-C12, docs/ui-design.md §12).",
-    "control": "ARIA label on a button group, not rendered as visible text.",
-    "maxLength": 40
-  },
-  "edit.ratio.free": {
-    "situation": "First chip in Edit mode's aspect-ratio row: no locked proportion, the crop rectangle can be dragged and resized to any shape.",
-    "control": "Short chip label inside a toggle button.",
-    "maxLength": 10
-  },
-  "edit.ratio.square": {
-    "situation": "Aspect-ratio chip locking the crop rectangle to a 1:1 square.",
-    "control": "Short chip label inside a toggle button. Translators should keep the literal ratio notation (e.g. '1:1') rather than translating it as prose.",
-    "maxLength": 10
-  },
-  "edit.ratio.portrait45": {
-    "situation": "Aspect-ratio chip locking the crop rectangle to a 4:5 portrait proportion.",
-    "control": "Short chip label inside a toggle button. Translators should keep the literal ratio notation.",
-    "maxLength": 10
-  },
-  "edit.ratio.landscape169": {
-    "situation": "Aspect-ratio chip locking the crop rectangle to a 16:9 landscape proportion.",
-    "control": "Short chip label inside a toggle button. Translators should keep the literal ratio notation.",
-    "maxLength": 10
-  },
-  "edit.ratio.portrait916": {
-    "situation": "Aspect-ratio chip locking the crop rectangle to a 9:16 portrait proportion.",
-    "control": "Short chip label inside a toggle button. Translators should keep the literal ratio notation.",
-    "maxLength": 10
-  },
-  "edit.toolbar.rotateGroupLabel": {
-    "situation": "Accessible group label wrapping the Rotate left/Rotate right buttons in Edit mode's toolbar.",
-    "control": "ARIA label on a button group, not rendered as visible text.",
-    "maxLength": 20
-  },
-  "edit.toolbar.rotateLeft": {
-    "situation": "Button in Edit mode's toolbar that rotates the image 90 degrees counter-clockwise (Functional Design R-C1). Rotation is in whole 90-degree steps only; there is no free-angle rotation in this version.",
-    "control": "Icon+label toolbar button (ToolbarButton.vue).",
-    "maxLength": 20
-  },
-  "edit.toolbar.rotateRight": {
-    "situation": "Button in Edit mode's toolbar that rotates the image 90 degrees clockwise (Functional Design R-C1).",
-    "control": "Icon+label toolbar button (ToolbarButton.vue).",
-    "maxLength": 20
-  },
-  "edit.toolbar.widthLabel": {
-    "situation": "Label beside the editable output-width field in Edit mode's toolbar (docs/ui-design.md §12). Also used as the field's own accessible name.",
-    "control": "Short field label and aria-label for a numeric text input showing true output pixels, not on-screen pixels.",
-    "maxLength": 12
-  },
-  "edit.toolbar.heightLabel": {
-    "situation": "Label beside the editable output-height field in Edit mode's toolbar. Also used as the field's own accessible name.",
-    "control": "Short field label and aria-label for a numeric text input showing true output pixels.",
-    "maxLength": 12
-  },
-  "edit.toolbar.apply": {
-    "situation": "Primary action in Edit mode's toolbar: stores the current rotation and crop as this image's edit and returns to Preview (Functional Design R-C4).",
-    "control": "Toolbar button. This is the button's full visible label and accessible name.",
-    "maxLength": 14
-  },
-  "edit.toolbar.cancel": {
-    "situation": "Discards every change made during this Edit session (rotation, crop, ratio, zoom and background) and returns to Preview (Functional Design R-C10).",
-    "control": "Toolbar button. This is the button's full visible label and accessible name.",
-    "maxLength": 14
-  },
-  "edit.toolbar.removeEdit": {
-    "situation": "Clears a previously stored edit (rotation, crop and any pending recovery resize together) and returns to Preview (Functional Design R-C5). Only rendered when this image already has a stored edit.",
-    "control": "Toolbar button. This is the button's full visible label and accessible name.",
-    "maxLength": 20
-  },
-  "edit.zoom.sliderLabel": {
-    "situation": "Label beside and accessible name for Edit mode's zoom slider (Functional Design R-C7-R-C9, docs/ui-design.md §12). Zooming in shrinks the crop's output dimensions for a fixed on-screen rectangle; zooming out grows them, which is also how the user reaches the spill condition that reveals the background row.",
-    "control": "Short label beside a native range slider; also its aria-label.",
-    "maxLength": 10
-  },
-  "edit.zoom.actualSize": {
-    "situation": "Shortcut button beside the zoom readout in Edit mode's toolbar (Functional Design R-C7-R-C9). Resets zoom back to 100% in one click instead of dragging the slider. Disabled when zoom is already exactly 100%.",
-    "control": "Small button right after the zoom percentage readout, next to the zoom slider.",
-    "maxLength": 10
-  },
-  "edit.background.heading": {
-    "situation": "Section heading above the background-fill swatches and colour picker in Edit mode, shown only when the crop rectangle spills past the image's own edges (Functional Design R-C13-R-C15).",
-    "control": "Static section heading. Not a button.",
-    "maxLength": 16
-  },
-  "edit.background.swatchBlack": {
-    "situation": "Accessible name and visible label for the solid black background-fill swatch.",
-    "control": "Square swatch button; this string is both its visible label (in a tooltip-less, icon-first layout the name still needs to exist as text) and its aria-label.",
-    "maxLength": 10
-  },
-  "edit.background.swatchWhite": {
-    "situation": "Accessible name and visible label for the solid white background-fill swatch.",
-    "control": "Square swatch button, same treatment as the black swatch.",
-    "maxLength": 10
-  },
-  "edit.background.swatchTransparent": {
-    "situation": "Accessible name for the transparent background-fill swatch, shown only when the effective output format supports alpha (Functional Design R-C13).",
-    "control": "Square swatch button rendered over a checkerboard pattern.",
-    "maxLength": 14
-  },
-  "edit.background.colorPickerLabel": {
-    "situation": "Accessible name for the native colour-picker input beside the background swatches, for any fill colour the swatches don't cover.",
-    "control": "ARIA label on a native <input type=\"color\">, not rendered as visible text.",
-    "maxLength": 20
-  },
-  "edit.background.jpegHint": {
-    "situation": "Shown beside the background swatches whenever the effective output format has no alpha channel (JPEG), explaining why the Transparent swatch is missing (Functional Design R-C14).",
-    "control": "Inline explanatory text. Not interactive.",
-    "maxLength": 60
-  },
-  "edit.frame.imageAlt": {
-    "situation": "Alt text for the image being edited inside the Edit-mode crop frame. {filename} is the image's own file name.",
-    "control": "Standard <img> alt attribute.",
-    "maxLength": 80
-  },
-  "edit.frame.badge": {
-    "situation": "Live badge inside the crop rectangle showing the true output pixel dimensions the current rotation/crop/zoom will produce (not the on-screen rectangle size). {width} and {height} are pixels, updated continuously as the user drags, resizes or zooms.",
-    "control": "Small text badge overlaid on the image, not interactive.",
-    "maxLength": 24
-  },
-  "edit.frame.rectLabel": {
-    "situation": "Accessible name for the draggable, keyboard-movable crop rectangle itself (Functional Design R-K4: arrow keys move it, Shift for a coarser step).",
-    "control": "ARIA label on a focusable group element, not rendered as visible text.",
-    "maxLength": 20
-  },
-  "edit.frame.handleTopLeft": {
-    "situation": "Accessible name for the crop rectangle's top-left resize handle (Functional Design R-K4: arrow keys resize from this corner, the opposite corner stays fixed).",
-    "control": "ARIA label on a small focusable handle with no visible text of its own.",
-    "maxLength": 40
-  },
-  "edit.frame.handleTopRight": {
-    "situation": "Accessible name for the crop rectangle's top-right resize handle.",
-    "control": "ARIA label on a small focusable handle with no visible text of its own.",
-    "maxLength": 40
-  },
-  "edit.frame.handleBottomLeft": {
-    "situation": "Accessible name for the crop rectangle's bottom-left resize handle.",
-    "control": "ARIA label on a small focusable handle with no visible text of its own.",
-    "maxLength": 40
-  },
-  "edit.frame.handleBottomRight": {
-    "situation": "Accessible name for the crop rectangle's bottom-right resize handle.",
-    "control": "ARIA label on a small focusable handle with no visible text of its own.",
-    "maxLength": 40
-  },
-  "edit.faces.groupLabel": {
-    "situation": "Accessible name for the Edit-mode row about Hide Faces: how many faces will be blurred or covered, and the button to add one the app missed. Shown only when the Hide faces option is on.",
-    "control": "ARIA label on a group of a status text and one or two buttons, not rendered as visible text.",
-    "maxLength": 30
-  },
-  "edit.faces.finding": {
-    "situation": "Shown in Edit mode while the app is still looking for faces in this image, before the faces it will hide can be shown. Can take several seconds.",
-    "control": "Short status text in a row above the image. Not interactive.",
-    "maxLength": 30
-  },
-  "edit.faces.count": {
-    "situation": "How many faces the app will blur or cover in this image: the ones it found, after the user removed or added any. {count} is a whole number, possibly 0.",
-    "control": "Short status text in a row above the image, beside the Add face button. Not interactive.",
-    "maxLength": 30
-  },
-  "edit.faces.add": {
-    "situation": "Starts drawing mode, in which the user drags over a face the app missed so that it is hidden too.",
-    "control": "Button label in a row above the image.",
-    "maxLength": 20
-  },
-  "edit.faces.drawHint": {
-    "situation": "Shown while drawing mode is on: dragging over the image now marks a face to hide instead of moving the crop area. Several faces can be added in a row.",
-    "control": "Short instruction text in a row above the image, beside the Done button. Not interactive.",
-    "maxLength": 40
-  },
-  "edit.faces.done": {
-    "situation": "Ends drawing mode, so dragging over the image moves the crop area again. Nothing is saved until the user applies the edit.",
-    "control": "Button label in a row above the image.",
-    "maxLength": 15
-  },
-  "edit.faces.remove": {
-    "situation": "Accessible name for the small × button on each face the app will hide; pressing it stops that face from being blurred or covered. {number} counts the faces from 1.",
-    "control": "ARIA label on a small icon-only button at the corner of an outlined face.",
-    "maxLength": 30
-  },
-  "rejection.heading": {
-    "situation": "Heading above the selection-time rejection list (T39, R-E2), one dismissible panel shown once per selection action rather than one alert per file.",
-    "control": "Static section heading above a dismissible panel.",
-    "maxLength": 32
-  },
-  "rejection.dismiss": {
-    "situation": "Button that dismisses the whole rejection panel early (it is otherwise replaced wholesale by the next selection action).",
-    "control": "Small icon-adjacent text button.",
-    "maxLength": 16
-  },
-  "rejection.reason.psd": {
-    "situation": "Per-row reason text when a selected Photoshop (PSD) file is rejected at selection time (R-I2). {name} is the file name.",
-    "control": "Plain text in a dismissible list row.",
-    "maxLength": 140
-  },
-  "rejection.reason.ico": {
-    "situation": "Per-row reason text when a selected icon (ICO) file is rejected at selection time (R-I2). {name} is the file name.",
-    "control": "Plain text in a dismissible list row.",
-    "maxLength": 140
-  },
-  "rejection.reason.svg": {
-    "situation": "Per-row reason text when a selected SVG file is rejected at selection time (R-I2). {name} is the file name.",
-    "control": "Plain text in a dismissible list row.",
-    "maxLength": 140
-  },
-  "rejection.reason.cameraRaw": {
-    "situation": "Per-row reason text when a selected camera raw file (CR2/CR3/RW2/etc) is rejected at selection time (R-I2). {name} is the file name.",
-    "control": "Plain text in a dismissible list row.",
-    "maxLength": 140
-  },
-  "rejection.reason.animatedAvif": {
-    "situation": "Per-row reason text when a selected animated AVIF file is rejected at selection time (R-F8, §10 'Animated AVIF input'). {name} is the file name.",
-    "control": "Plain text in a dismissible list row.",
-    "maxLength": 140
-  },
-  "rejection.reason.sourceUnreadable": {
-    "situation": "A selected file could not be read before it could be classified or copied. {name} is the file name. This can be an Android photo-picker reference failure and does not mean the image is damaged.",
-    "control": "Plain text in a dismissible rejection-list row.",
-    "maxLength": 180
-  },
-  "rejection.reason.sourceStorageUnavailable": {
-    "situation": "A selected image could not be copied into temporary on-device browser storage. It is rejected rather than accepted with a source reference that may fail later. {name} is the file name.",
-    "control": "Plain text in a dismissible rejection-list row.",
-    "maxLength": 220
-  },
-  "rejection.reason.heicUnavailable": {
-    "situation": "Per-row reason text when a selected HEIC/HEIF file is rejected because this build's decoder capability is unavailable (§10 'HEIC with no available decoder'). {name} is the file name. Unreachable in the current build — see docs/backlog.md BL-009.",
-    "control": "Plain text in a dismissible list row.",
-    "maxLength": 160
-  },
-  "rejection.reason.fileTooLarge": {
-    "situation": "Per-row reason text when a selected file exceeds the per-file byte-size cap (§10 'File exceeds size or pixel cap', R-I20). {name} is the file name; {actual} and {cap} are formatted byte amounts.",
-    "control": "Plain text in a dismissible list row.",
-    "maxLength": 180
-  },
-  "rejection.reason.imageTooLarge": {
-    "situation": "Per-row reason text when a selected image's own header declares more pixels than this device class can process (R-I19, R-I20, R-I21). {name} is the file name; {width} and {height} are its pixel dimensions; {actual} and {cap} are megapixel figures with at most one decimal.",
-    "control": "Plain text in a dismissible list row.",
-    "maxLength": 220
-  },
-  "rejection.reason.animationTooLarge": {
-    "situation": "Per-row reason text when a selected animation declares more frames, or more pixels across all its frames, than this device class can process (R-I20, R-I21, R-I22). {name} is the file name; {frames}, {width} and {height} describe the animation; {capFrames} is the frame cap and {capTotal} the cap on pixels across all frames in millions.",
-    "control": "Plain text in a dismissible list row.",
-    "maxLength": 260
-  },
-  "rejection.reason.batchCountExceeded": {
-    "situation": "Summary reason text (no single file) when a selection would push the batch over its total-image-count cap (§10 'Batch exceeds file count', R-I20). {actual} is the uncapped total this selection would have produced; {cap} is the limit.",
-    "control": "Plain text in a dismissible list row, with no associated file name.",
-    "maxLength": 180
-  },
-  "rejection.reason.folderEmpty": {
-    "situation": "Summary reason text (no single file) when a selected/dropped folder contains zero supported images after classification (§10 'Selected folder contains no supported images', R-I29).",
-    "control": "Plain text in a dismissible list row, with no associated file name.",
-    "maxLength": 140
-  },
-  "rejection.reason.folderDepthExceeded": {
-    "situation": "Summary reason text (no single file) when a folder's traversal depth exceeds the cap, reported before any file is added (§10 'Folder depth or file count exceeded', R-I30). {actual} and {cap} are nesting-level counts.",
-    "control": "Plain text in a dismissible list row, with no associated file name.",
-    "maxLength": 180
-  },
-  "rejection.reason.folderFileCountExceeded": {
-    "situation": "Summary reason text (no single file) when a folder's total file count exceeds the traversal cap, reported before any file is added (§10 'Folder depth or file count exceeded', R-I30). {actual} and {cap} are file counts.",
-    "control": "Plain text in a dismissible list row, with no associated file name.",
-    "maxLength": 180
-  },
-  "processing.total.allFailedOrSkipped": {
-    "situation": "Replaces the normal size-change total when a run finishes with zero successes but at least one failure or skip (§10 'Every image in a run failed or was skipped'), distinct from a genuinely empty run's 'No size change yet'.",
-    "control": "Plain status text above the completion actions.",
-    "maxLength": 60
-  },
-  "processing.halted.memory": {
-    "situation": "Terminal message shown in place of the normal completion actions when a run halts on out-of-memory (§10 'Out of memory', T38/T39). Unlike processing.failure.memory, this is framed at the batch level, since the whole run stops rather than just one image failing.",
-    "control": "Prominent status text replacing the completion actions.",
-    "maxLength": 160
-  },
-  "processing.halted.storage": {
-    "situation": "Terminal message shown in place of the normal completion actions when a run halts because writing to origin-private storage failed partway through (§10 'Storage write failure mid-run', T40). Sibling to processing.halted.memory: same batch-level halt, different cause. The partial archive/output artifacts are deleted before this is shown.",
-    "control": "Prominent status text replacing the completion actions.",
-    "maxLength": 160
-  },
-  "processing.quota.rejected": {
-    "situation": "Shown instead of the normal counter/progress UI when the pre-run storage quota preflight (R-X40, T40) finds the predicted archive will not fit before any image is processed — no job is ever dispatched in this case. {required} and {available} are formatted byte amounts (domain/sizes.ts's UI formatter).",
-    "control": "Prominent status text replacing the whole counter/donut/progress view.",
-    "maxLength": 160
-  },
-  "site.nav.home": {
-    "situation": "Outer site header's home link (R-S2, T43), icon plus the product wordmark. The header only ever renders on non-app routes (FAQ/Privacy/Terms/Desktop) — SiteShell.vue never mounts it on the tool route — so this is never a duplicate of the tool's own inner wordmark (Header.vue). Links to '/'.",
-    "control": "Visible link text beside the 32x32 site icon, first item in the header; also the header nav landmark's aria-label.",
-    "maxLength": 40
-  },
-  "site.nav.faq": {
-    "situation": "Link to the FAQ page (R-S3), shown in the header's nav (non-app routes only) and in both footer variants.",
-    "control": "Visible link text.",
-    "maxLength": 20
-  },
-  "site.nav.desktop": {
-    "situation": "Link labelled 'For Desktops' (R-S3) shown in two places with two different destinations: the header's nav (non-app routes only) links to the in-app Desktop page at '/desktop'; the footer (both variants) links straight to the external desktop download URL as a quick funnel. Same visible text in both — the user's own correction, replacing the earlier distinct 'Desktop'/'Try desktop version' wording as inconsistent.",
-    "control": "Visible link text.",
-    "maxLength": 20
-  },
-  "site.nav.privacy": {
-    "situation": "Link to the Privacy page (R-S3), shown in both the compact and regular footer variants.",
-    "control": "Visible link text.",
-    "maxLength": 20
-  },
-  "site.nav.terms": {
-    "situation": "Link to the Terms page (R-S3), shown in both the compact and regular footer variants.",
-    "control": "Visible link text.",
-    "maxLength": 20
-  },
-  "site.footer.githubLabel": {
-    "situation": "Visible label next to the source-code GitHub icon in the regular footer variant only (R-V4). The compact footer shows the same icon with no visible text, relying on site.footer.githubAriaLabel instead.",
-    "control": "Visible link text.",
-    "maxLength": 20
-  },
-  "site.footer.githubAriaLabel": {
-    "situation": "Accessible name for the icon-only GitHub source-code link in the compact footer variant (R-V4), where no visible text label is shown.",
-    "control": "aria-label on an icon-only link, not rendered as visible text.",
-    "maxLength": 60
-  },
-  "site.seo.tool.title": {
-    "situation": "The tool route's <title> and Open Graph/Twitter title (R-S6, Technical Design §12.5), set once via useRouteSeo() rather than per component. Never rendered as visible on-page text.",
-    "control": "Document <title> plus og:title/twitter:title meta content. Not an on-screen UI string.",
-    "maxLength": 70
-  },
-  "site.seo.tool.description": {
-    "situation": "The tool route's meta description and Open Graph/Twitter description (R-S6). Must not share wording with any other route's description per R-S6's 'no two routes share a description.'",
-    "control": "<meta name=\"description\"> plus og:description/twitter:description content. Not an on-screen UI string.",
-    "maxLength": 160
-  },
-  "site.seo.faq.title": {
-    "situation": "The FAQ route's <title> and Open Graph/Twitter title (R-S6).",
-    "control": "Document <title> plus og:title/twitter:title meta content. Not an on-screen UI string.",
-    "maxLength": 70
-  },
-  "site.seo.faq.description": {
-    "situation": "The FAQ route's meta description and Open Graph/Twitter description (R-S6).",
-    "control": "<meta name=\"description\"> plus og:description/twitter:description content. Not an on-screen UI string.",
-    "maxLength": 160
-  },
-  "site.seo.privacy.title": {
-    "situation": "The Privacy route's <title> and Open Graph/Twitter title (R-S6).",
-    "control": "Document <title> plus og:title/twitter:title meta content. Not an on-screen UI string.",
-    "maxLength": 70
-  },
-  "site.seo.privacy.description": {
-    "situation": "The Privacy route's meta description and Open Graph/Twitter description (R-S6).",
-    "control": "<meta name=\"description\"> plus og:description/twitter:description content. Not an on-screen UI string.",
-    "maxLength": 160
-  },
-  "site.seo.terms.title": {
-    "situation": "The Terms route's <title> and Open Graph/Twitter title (R-S6).",
-    "control": "Document <title> plus og:title/twitter:title meta content. Not an on-screen UI string.",
-    "maxLength": 70
-  },
-  "site.seo.terms.description": {
-    "situation": "The Terms route's meta description and Open Graph/Twitter description (R-S6).",
-    "control": "<meta name=\"description\"> plus og:description/twitter:description content. Not an on-screen UI string.",
-    "maxLength": 160
-  },
-  "site.seo.desktop.title": {
-    "situation": "The Desktop route's <title> and Open Graph/Twitter title (R-S6).",
-    "control": "Document <title> plus og:title/twitter:title meta content. Not an on-screen UI string.",
-    "maxLength": 70
-  },
-  "site.seo.desktop.description": {
-    "situation": "The Desktop route's meta description and Open Graph/Twitter description (R-S6).",
-    "control": "<meta name=\"description\"> plus og:description/twitter:description content. Not an on-screen UI string.",
-    "maxLength": 160
-  },
-  "gallery.emptyState.privacy": {
-    "situation": "The privacy claim inside the Gallery empty-state drop zone (R-V1), below the two Select buttons. The first of two adjacent sentences; the second (gallery.emptyState.privacyAnalytics) states what the site measures. It must stay literally true of what the app does (R-V2): no image bytes, names, dimensions or sizes are sent anywhere, and the only path off the device is the user pressing Share and picking a system target (R-V5). Do not soften 'never' into a hedge, and do not imply the app knows which target was chosen.",
-    "control": "Small, quiet, centred body text below the buttons. Not interactive, and not a link.",
-    "maxLength": 170
-  },
-  "gallery.emptyState.privacyAnalytics": {
-    "situation": "Second sentence of the empty state's privacy block (R-V3): it names exactly what the site's analytics service collects — anonymous, aggregate, cookie-free visit counts, and nothing about the user or their files. This is the user-facing disclosure rather than a general reassurance, so if the analytics mechanism changes, this string changes with it.",
-    "control": "Small, quiet, centred body text, directly below gallery.emptyState.privacy. Not interactive, and not a link.",
-    "maxLength": 170
-  },
-  "site.nav.credits": {
-    "situation": "Link to the Credits page (R-V4), shown in both the compact and regular footer variants. Not in the site header's nav.",
-    "control": "Visible link text.",
-    "maxLength": 20
-  },
-  "credits.heading": {
-    "situation": "The <h1> of the Credits page (R-V4), which lists every third-party component bundled into the build. The list itself is generated from 3rd_party_licenses/components.json, so no component name, license name or URL on that page passes through this catalogue.",
-    "control": "Page <h1>.",
-    "maxLength": 40
-  },
-  "credits.appLicense": {
-    "situation": "A line above the Credits page's component table stating the license of this application itself, as distinct from the bundled third-party components below it (Technical Design §7.2). It is the visible text of a link to the project's own source repository.",
-    "control": "Visible link text, one short emphasised line under the heading. Links to the source repository.",
-    "maxLength": 80
-  },
-  "credits.intro": {
-    "situation": "One sentence under the Credits page heading explaining what the table below lists.",
-    "control": "Single body paragraph. Not interactive.",
-    "maxLength": 140
-  },
-  "site.seo.credits.title": {
-    "situation": "Document <title> for the Credits page, plus the og:title/twitter:title meta content (R-S6). Not an on-screen UI string.",
-    "control": "Browser tab title and search-result heading.",
-    "maxLength": 70
-  },
-  "site.seo.credits.description": {
-    "situation": "Meta description for the Credits page, plus the og:description/twitter:description meta content (R-S6). Not an on-screen UI string.",
-    "control": "Search-result and link-preview snippet.",
-    "maxLength": 160
-  },
-  "credits.labelLicense": {
-    "situation": "Label beside one component's license on the Credits page. The value next to it is a license name and SPDX identifier taken verbatim from 3rd_party_licenses/components.json and is never translated.",
-    "control": "Short label in a two-column label/value row. Not interactive.",
-    "maxLength": 20
-  },
-  "credits.labelSource": {
-    "situation": "Label beside the link to one component's upstream project on the Credits page. The link's own text is the URL itself rather than a word, so it is not translated.",
-    "control": "Short label in a two-column label/value row. Not interactive.",
-    "maxLength": 20
-  },
-  "credits.labelLicenseText": {
-    "situation": "Label beside the links to one component's actual license files on the Credits page (LICENSE, COPYING, PATENTS and so on). Each link's text is the filename, which is not translated.",
-    "control": "Short label in a two-column label/value row. Not interactive.",
-    "maxLength": 24
-  },
-  "processing.complete.downloadAgain": {
-    "situation": "Label on the Download action after a download has already been started, on the completed Processing screen. The browser never tells the app whether a download actually saved, so this stays available as the user's only recourse when nothing arrived — the run's outputs are deliberately kept on disk for it. Not shown after Share, which does report real acceptance.",
-    "control": "Outlined (non-primary) button below the checked 'Download started' line. Back to images is the primary action at this point.",
-    "maxLength": 24
-  },
-  "notFound.heading": {
-    "situation": "The <h1> of the page shown for any address that is not a page of the site. The server answers such requests with this page and a 404 status.",
-    "control": "Page <h1>.",
-    "maxLength": 40
-  },
-  "notFound.body": {
-    "situation": "One sentence under the not-found heading saying the address leads nowhere. Neutral about whose mistake it was.",
-    "control": "Body paragraph, one line to two on a phone.",
-    "maxLength": 100
-  },
-  "notFound.homeLink": {
-    "situation": "The only action on the not-found page: a link to the site's home page, which is the compressor itself.",
-    "control": "Visible link text, below the body paragraph. Links to '/'.",
-    "maxLength": 40
-  },
-  "site.seo.notFound.title": {
-    "situation": "The <title> of the not-found page, which is also its link text in a browser history list. Search engines are told not to index this page.",
-    "control": "Browser tab title.",
-    "maxLength": 60
-  },
-  "site.seo.notFound.description": {
-    "situation": "The meta description of the not-found page. Search engines are told not to index the page, so this is read mainly by link-preview tools.",
-    "control": "Meta description tag.",
-    "maxLength": 160
-  },
-  "processing.cleanup.description": {
-    "situation": "Completed Processing screen after Download started or Shared. Optional cleanup removes only this batch’s local sources and outputs; saving/sharing must finish first. Cleanup is best effort and may fail, with manual browser-site-data cleanup as a nonurgent fallback. The question-mark opens the existing informational help dialog.",
-    "tone": "Plain, restrained, nontechnical. Do not promise that saving finished or that deletion is complete or secure.",
-    "lengthConstraint": "Keep button and help labels short; description and error may wrap on mobile."
-  },
-  "processing.cleanup.label": {
-    "situation": "Completed Processing screen after Download started or Shared. Optional cleanup removes only this batch’s local sources and outputs; saving/sharing must finish first. Cleanup is best effort and may fail, with manual browser-site-data cleanup as a nonurgent fallback. The question-mark opens the existing informational help dialog.",
-    "tone": "Plain, restrained, nontechnical. Do not promise that saving finished or that deletion is complete or secure.",
-    "lengthConstraint": "Keep button and help labels short; description and error may wrap on mobile."
-  },
-  "processing.cleanup.clearing": {
-    "situation": "Completed Processing screen after Download started or Shared. Optional cleanup removes only this batch’s local sources and outputs; saving/sharing must finish first. Cleanup is best effort and may fail, with manual browser-site-data cleanup as a nonurgent fallback. The question-mark opens the existing informational help dialog.",
-    "tone": "Plain, restrained, nontechnical. Do not promise that saving finished or that deletion is complete or secure.",
-    "lengthConstraint": "Keep button and help labels short; description and error may wrap on mobile."
-  },
-  "processing.cleanup.helpLabel": {
-    "situation": "Completed Processing screen after Download started or Shared. Optional cleanup removes only this batch’s local sources and outputs; saving/sharing must finish first. Cleanup is best effort and may fail, with manual browser-site-data cleanup as a nonurgent fallback. The question-mark opens the existing informational help dialog.",
-    "tone": "Plain, restrained, nontechnical. Do not promise that saving finished or that deletion is complete or secure.",
-    "lengthConstraint": "Keep button and help labels short; description and error may wrap on mobile."
-  },
-  "processing.cleanup.helpTitle": {
-    "situation": "Completed Processing screen after Download started or Shared. Optional cleanup removes only this batch’s local sources and outputs; saving/sharing must finish first. Cleanup is best effort and may fail, with manual browser-site-data cleanup as a nonurgent fallback. The question-mark opens the existing informational help dialog.",
-    "tone": "Plain, restrained, nontechnical. Do not promise that saving finished or that deletion is complete or secure.",
-    "lengthConstraint": "Keep button and help labels short; description and error may wrap on mobile."
-  },
-  "processing.cleanup.helpBody": {
-    "situation": "Completed Processing screen after Download started or Shared. Optional cleanup removes only this batch’s local sources and outputs; saving/sharing must finish first. Cleanup is best effort and may fail, with manual browser-site-data cleanup as a nonurgent fallback. The question-mark opens the existing informational help dialog.",
-    "tone": "Plain, restrained, nontechnical. Do not promise that saving finished or that deletion is complete or secure.",
-    "lengthConstraint": "Keep button and help labels short; description and error may wrap on mobile."
-  },
-  "processing.cleanup.helpNote": {
-    "situation": "Completed Processing screen after Download started or Shared. Optional cleanup removes only this batch’s local sources and outputs; saving/sharing must finish first. Cleanup is best effort and may fail, with manual browser-site-data cleanup as a nonurgent fallback. The question-mark opens the existing informational help dialog.",
-    "tone": "Plain, restrained, nontechnical. Do not promise that saving finished or that deletion is complete or secure.",
-    "lengthConstraint": "Keep button and help labels short; description and error may wrap on mobile."
-  },
-  "processing.cleanup.failed": {
-    "situation": "Completed Processing screen after Download started or Shared. Optional cleanup removes only this batch’s local sources and outputs; saving/sharing must finish first. Cleanup is best effort and may fail, with manual browser-site-data cleanup as a nonurgent fallback. The question-mark opens the existing informational help dialog.",
-    "tone": "Plain, restrained, nontechnical. Do not promise that saving finished or that deletion is complete or secure.",
-    "lengthConstraint": "Keep button and help labels short; description and error may wrap on mobile."
-  }
+  "gallery.title": "Main screen. Small heading above the images the user has added.",
+  "action.compressLabel": "The main button; starts compressing. {count} is the number of images. Keep the number in parentheses. Keep it short.",
+  "panel.section.quality": "Side panel. Heading of the section for image quality or a file size limit.",
+  "panel.section.dimension": "Side panel. Heading of the section for width and height in pixels, not file size.",
+  "panel.section.format": "Side panel. Heading of the section for the output file format, such as JPEG or PNG.",
+  "shell.optionsButton": "Phones only. Button at the top that opens the compression settings, beside the app name. Keep it very short, or the app name is cut off.",
+  "shell.hideButton": "Phones only. Button at the top of the open compression settings; closes them.",
+  "shell.panelLabel": "Read by screen readers, not shown. Name of the side panel that holds all compression settings.",
+  "shell.leaveConfirm.title": "Question in a dialog, shown when the browser's Back button would leave the app. iCompress is the app's short name; do not translate it.",
+  "shell.leaveConfirm.body": "Text under \"Leave iCompress?\". Going back means pressing the browser's Back button again.",
+  "shell.leaveConfirm.stay": "Button in the \"Leave iCompress?\" dialog. Stays in the app.",
+  "shell.leaveConfirm.leave": "Button in the \"Leave iCompress?\" dialog. Leaves the app.",
+  "shell.helpDialog.closeLabel": "Button that closes a small help dialog.",
+  "processing.leaveConfirm.title": "Question in a dialog, shown when the user leaves the results screen before downloading the compressed images.",
+  "processing.leaveConfirm.body": "Text under \"Leave without downloading?\". The compressed images are lost; the user's original files are not affected.",
+  "processing.leaveConfirm.stay": "Button in the \"Leave without downloading?\" dialog. Stays on the results screen.",
+  "processing.leaveConfirm.leaveWithoutDownloading": "Button in the \"Leave without downloading?\" dialog. Discards the compressed images.",
+  "processing.leaveConfirm.downloadAndLeave": "Button in the \"Leave without downloading?\" dialog. Downloads the compressed images, then leaves. The FAQ also names this button.",
+  "processing.counter": "Progress screen, largest text. {processed} is the number of images finished so far, including failed and skipped ones; {total} is the number of all images.",
+  "processing.figure.succeeded": "Progress screen, beside a chart. {count} is the number of images compressed.",
+  "processing.figure.failed": "Progress screen, beside a chart. {count} is the number of images that could not be compressed because of an error.",
+  "processing.figure.skipped": "Progress screen, beside a chart. {count} is the number of images left out because they could not get under the file size limit.",
+  "processing.figure.pending": "Progress screen, beside a chart. {count} is the number of images still waiting to be compressed.",
+  "processing.total.reduction": "Progress and results screens. {saved} is the total file size saved, such as 3.2 MB; {percent} is the same saving as a percentage.",
+  "processing.total.reductionUnderOne": "Same as the text with a percentage, when less than 1% was saved. {saved} is the total file size saved, such as 12 KB.",
+  "processing.total.increase": "Progress and results screens, when the results are larger than the originals. {saved} is the file size added, not saved; {percent} is the same increase as a percentage.",
+  "processing.total.increaseUnderOne": "Same as the text with a percentage, when the results are less than 1% larger. {saved} is the file size added, not saved.",
+  "processing.total.unchanged": "Progress screen, before any image is finished, or when the total file size has not changed. Size means file size.",
+  "processing.cancel.label": "Progress screen. Button that stops compressing.",
+  "processing.cancel.stopping": "Progress screen. Replaces Cancel on the same button after it is pressed, until the image in progress is finished.",
+  "processing.complete.back": "Results screen. Button that returns to the list of images.",
+  "processing.complete.download": "Results screen. Button that downloads the compressed images. Error messages and the FAQ also name this button.",
+  "processing.complete.share": "Results screen. Button that opens the device's own share menu. Use the word phones use for this. Error messages, the privacy text and the FAQ also name this button.",
+  "processing.complete.downloadStarted": "Results screen. Status with a check mark, not a button. Say \"started\", not \"finished\": the app cannot see whether the file was saved.",
+  "processing.complete.downloadAgain": "Results screen. Button shown after the first download, in case the file did not arrive.",
+  "processing.complete.shared": "Results screen. Status with a check mark, not a button. Do not say \"sent\" or \"received\": the app cannot see that.",
+  "processing.download.assemblyFailed": "Results screen. Error when the download file could not be made. Download is the button on the same screen. Do not say ZIP: a single image is downloaded as it is.",
+  "processing.download.blocked": "Results screen. Error when the browser refused the download. Download is the button on the same screen.",
+  "processing.share.failed": "Results screen. Error when sharing failed. Share is the button on the same screen; \"download instead\" means using the Download button.",
+  "processing.failure.heading": "Results screen. Heading of the list of images that could not be compressed.",
+  "processing.failure.decode": "Results screen, list of failed images. Reason beside the file name: the file could not be opened. \"Not the kind of image its name suggests\" means, for example, a .jpg file that is not really a JPEG.",
+  "processing.failure.encode": "Results screen, list of failed images. Reason beside the file name: the image could not be saved with the chosen settings.",
+  "processing.failure.memory": "Results screen, list of failed images. Reason beside the file name: the browser ran out of memory.",
+  "processing.skip.heading": "Results screen. Heading of the list of images left out because they could not get under the file size limit.",
+  "processing.skip.reason": "Results screen, list of skipped images. {target} is the file size limit, {width} and {height} are pixels, {format} is a format name such as JPEG, {achieved} is the smallest file size reached.",
+  "processing.announce.started": "Read by screen readers, not shown. Compressing has started.",
+  "processing.announce.progress": "Read by screen readers, not shown. {processed} is the number of images finished so far, {total} is the number of all images.",
+  "processing.announce.stopping": "Read by screen readers, not shown. The user pressed Cancel and the app is stopping.",
+  "processing.announce.complete": "Read by screen readers, not shown. Compressing has ended. {succeeded}, {failed} and {skipped} are numbers of images.",
+  "gallery.emptyState.headline": "Main screen, large text while no images are added. Invites the user to drag images here. Keep it short: on a phone it wraps onto two or three lines.",
+  "gallery.emptyState.formats": "Main screen, under the headline. The main formats the app can open. Leave as it is.",
+  "gallery.emptyState.selectImages": "Main screen while no images are added. Button that opens the file picker.",
+  "gallery.emptyState.selectFolder": "Main screen while no images are added. Button that picks a whole folder of images.",
+  "gallery.toolbar.addImages": "Main screen, toolbar. Button that adds more images. Keep it short.",
+  "gallery.toolbar.addFolder": "Main screen, toolbar. Button that adds all images in a folder. Keep it short.",
+  "gallery.toolbar.clear": "Main screen, toolbar. Button that removes all images from the list. The user's files are not deleted. Keep it short.",
+  "gallery.toolbar.viewToggleLabel": "Read by screen readers, not shown. Name of the switch between grid and list; on means list.",
+  "gallery.meta": "Main screen, beside \"Selected images\". {count} is the number of images, {size} is their total file size.",
+  "gallery.affordance": "Main screen. Hint above the images. The user may click or tap.",
+  "gallery.badge.edited": "Small label on an image in the list: the user rotated, cropped or resized it. Keep it short.",
+  "gallery.badge.animated": "Small label on an image in the list: it is animated and stays animated. Keep it short.",
+  "gallery.badge.firstFrame": "Small warning label on an animated image in the list: only its first frame will be saved. Keep it short.",
+  "gallery.badge.failed": "Small label on an image in the list: it could not be compressed. Keep it short.",
+  "gallery.badge.skipped": "Small label on an image in the list: it was left out because it could not get under the file size limit. Keep it short.",
+  "gallery.tile.dimensionPending": "Under an image in the list, in place of its width and height while the app is still reading them. Leave as it is.",
+  "gallery.tile.dimensionError": "Under an image in the list, in place of its width and height when the app could not read them. Keep it short.",
+  "gallery.tile.meta": "Under an image in the list. {dimensions} is width and height, such as 1920×1080; {size} is the file size. Leave as it is.",
+  "gallery.tile.remove": "Read by screen readers, not shown. The × button on an image; takes it off the list without deleting the file. {filename} is the file name.",
+  "panel.quality.targetGroupLabel": "Read by screen readers, not shown. Names the choice between the Quality and Size buttons: what the compression aims for.",
+  "panel.quality.targetQuality": "Side panel, Quality section. One of two buttons, beside Size: choose a quality level. Keep it short.",
+  "panel.quality.targetSize": "Side panel, Quality section. One of two buttons, beside Quality: limit the file size instead of choosing a quality. File size, not width and height. Keep it short.",
+  "panel.quality.sliderLabel": "Read by screen readers, not shown. Name of the quality slider.",
+  "panel.quality.chipLow": "Side panel, Quality section. Small button that sets the quality to 40. Keep the number. Keep it short.",
+  "panel.quality.chipMed": "Side panel, Quality section. Small button that sets the quality to 70. MED is short for medium. Keep the number. Keep it short.",
+  "panel.quality.chipHigh": "Side panel, Quality section. Small button that sets the quality to 90. Keep the number. Keep it short.",
+  "panel.quality.sizeFieldLabel": "Read by screen readers, not shown. Name of the box for the largest file size each image may have.",
+  "panel.quality.unitGroupLabel": "Read by screen readers, not shown. Names the choice between KB and MB for the file size limit.",
+  "panel.dimension.groupLabel": "Read by screen readers, not shown. Names the choices in the Dimension section. Use the same word as that heading.",
+  "panel.dimension.rowOriginal": "Side panel, Dimension section, first choice: keep the width and height as they are. Pixels, not file size.",
+  "panel.dimension.rowFitLongEdge": "Side panel, Dimension section, second choice: shrink the image until its longer side is no more than a number of pixels. The FAQ also uses this name.",
+  "panel.dimension.rowFixedWidth": "Side panel, Dimension section, third choice: give every image the same width in pixels. The height follows.",
+  "panel.dimension.rowFixedHeight": "Side panel, Dimension section, fourth choice: give every image the same height in pixels. The width follows.",
+  "panel.dimension.helpFitLongEdgeLabel": "Read by screen readers, not shown. The ? button beside \"Fit within long edge\". Use the same name as that choice.",
+  "panel.dimension.helpFitLongEdgeBody": "Help dialog titled \"Fit within long edge\", main text. A drawing beside it shows which side is the longer one.",
+  "panel.dimension.helpFitLongEdgeNote": "Help dialog titled \"Fit within long edge\", small note under the main text. About the image.",
+  "panel.dimension.helpFixedWidthLabel": "Read by screen readers, not shown. The ? button beside \"Fixed width\". Use the same name as that choice.",
+  "panel.dimension.helpFixedWidthBody": "Help dialog titled \"Fixed width\", main text. \"To match\" means the image keeps its shape.",
+  "panel.dimension.helpFixedWidthNote": "Help dialog titled \"Fixed width\", small note under the main text: images smaller than the chosen width are enlarged.",
+  "panel.dimension.helpFixedHeightLabel": "Read by screen readers, not shown. The ? button beside \"Fixed height\". Use the same name as that choice.",
+  "panel.dimension.helpFixedHeightBody": "Help dialog titled \"Fixed height\", main text. \"To match\" means the image keeps its shape.",
+  "panel.dimension.helpFixedHeightNote": "Help dialog titled \"Fixed height\", small note under the main text: images smaller than the chosen height are enlarged.",
+  "panel.dimension.chipHd": "Side panel, Dimension section. Small button that fills in a common size. {value} is a number of pixels. HD is a screen size name; leave it as it is.",
+  "panel.dimension.chipFhd": "Side panel, Dimension section. Small button that fills in a common size. {value} is a number of pixels. FHD is short for Full HD; leave it as it is.",
+  "panel.dimension.chip2k": "Side panel, Dimension section. Small button that fills in a common size. {value} is a number of pixels. 2K is a screen size name; leave it as it is.",
+  "panel.dimension.chip4k": "Side panel, Dimension section. Small button that fills in a common size. {value} is a number of pixels. 4K is a screen size name; leave it as it is.",
+  "panel.dimension.chipIg": "Side panel, Dimension section. Small button that fills in a common size for Instagram. {value} is a number of pixels. Leave IG as it is.",
+  "panel.dimension.chipWeb": "Side panel, Dimension section. Small button that fills in a common width for web pages. {value} is a number of pixels. Keep it short.",
+  "panel.dimension.chipMail": "Side panel, Dimension section. Small button that fills in a common width for email. {value} is a number of pixels. Keep it short.",
+  "panel.dimension.chipPrint": "Side panel, Dimension section. Small button that fills in a common width for printing. {value} is a number of pixels. Keep it short.",
+  "panel.dimension.noteMultiCropped": "Side panel, Dimension section. Shown above the choices when some images are cropped. {count} is the number of cropped images. A cropped image keeps the size of its crop; the others use the choice below.",
+  "panel.dimension.noteSingleCropped": "Side panel, Dimension section. Shown when the only image is cropped: the choices below cannot be used. Output size means width and height.",
+  "panel.format.selectLabel": "Read by screen readers, not shown. Name of the list of output file formats.",
+  "panel.format.optionDontChange": "Side panel, first item in the list of output formats: save each image in the format it already has. The FAQ also uses this name.",
+  "panel.format.gifWarning": "Side panel, Format section. Note shown when GIF is chosen. GIF and JPEG are format names; do not translate.",
+  "panel.format.animatedWebpLabel": "Side panel, Format section. Checkbox shown when JPEG or AVIF is chosen, which cannot hold animation: save animated images as WebP instead. WebP is a format name; do not translate. The FAQ also uses this name.",
+  "panel.format.animatedWebpHintOn": "Side panel, under the \"WebP for animated images\" checkbox when it is on. {count} is the number of animated images. A batch is all the images added.",
+  "panel.format.animatedWebpHintOff": "Side panel, warning under the \"WebP for animated images\" checkbox when it is off. {count} is the number of animated images; they lose their animation.",
+  "panel.additional.toggle": "Bottom of the side panel. Opens or closes the less common options. The FAQ also uses this name.",
+  "panel.additional.hideFaces": "Side panel, Additional options. Checkbox: find faces in photos and blur or cover them. The FAQ also uses this name.",
+  "panel.additional.hideFacesStyle": "Read by screen readers, not shown. Names the choice between \"Blur face\" and \"Draw smiley\".",
+  "panel.additional.blurFace": "Side panel, under \"Hide faces\". One of two choices: blur each face. Keep it short.",
+  "panel.additional.drawSmiley": "Side panel, under \"Hide faces\". One of two choices: cover each face with a yellow smiley. Keep it short.",
+  "panel.additional.stillOnly": "Side panel, small text after \"Hide faces\" on the same line: faces in animated images are not hidden. Keep the parentheses. Keep it short.",
+  "action.meta.multiOriginal": "Small text under the Compress button: what will be downloaded. {count} is the number of images. \"Original formats\" means each image keeps its own format. ZIP is the download file. Keep it short.",
+  "action.meta.multiFormat": "Small text under the Compress button: what will be downloaded. {count} is the number of images, {format} is a format name such as WEBP. ZIP is the download file. Keep it short.",
+  "action.meta.singleOriginalWithDimensions": "Small text under the Compress button when there is one image and its format is kept. {width} and {height} are the output size in pixels. Keep it short.",
+  "action.meta.singleOriginalPending": "Small text under the Compress button when there is one image and its format is kept, before its width and height are known. Keep it short.",
+  "action.meta.singleFormatWithDimensions": "Small text under the Compress button when there is one image. {format} is a format name such as WEBP, {width} and {height} are the output size in pixels. Leave as it is.",
+  "action.meta.singleFormatPending": "Small text under the Compress button when there is one image, before its width and height are known. {format} is a format name such as WEBP. Leave as it is.",
+  "preview.frame.creating": "Preview screen. Shown while the image is being compressed for the preview.",
+  "preview.frame.findingFaces": "Preview screen. Shown while the app looks for faces to hide in the image.",
+  "preview.frame.ready": "Read by screen readers, not shown. The preview has appeared.",
+  "preview.frame.altOriginal": "Read by screen readers, not shown. Describes the picture before compression. {filename} is the file name.",
+  "preview.frame.altCompressed": "Read by screen readers, not shown. Describes the picture after compression. {filename} is the file name of the original.",
+  "preview.frame.originalUnavailable": "Preview screen, in place of the original image when the browser cannot show its format. {filename} is the file name. Compressed is the name of the other view; use the same word as its button.",
+  "preview.frame.zoomFit": "Preview screen. Small button that shows the whole image. Keep it short.",
+  "preview.frame.zoomActualSize": "Preview screen. Small button that shows the image at its real size. Leave as it is.",
+  "preview.frame.zoomPercent": "Preview screen. The current zoom. {percent} is a number. Leave as it is, unless your language writes percentages differently.",
+  "preview.frame.inspectorLabel": "Read by screen readers, not shown. Names the picture area, where the arrow keys move the image and + and - zoom.",
+  "preview.error.decode": "Preview screen. Error: the file could not be opened. {filename} is the file name. \"Not the kind of image its name suggests\" means, for example, a .jpg file that is not really a JPEG.",
+  "preview.error.encode": "Preview screen. Error: the image could not be saved with the chosen settings. {filename} is the file name.",
+  "preview.error.memory": "Preview screen. Error: the browser ran out of memory. {filename} is the file name.",
+  "preview.error.unsupported": "Preview screen. Error: the app cannot convert this image's colors to that format yet. {filename} is the file name, {format} is a format name such as JPEG. \"This build\" means this version of the app.",
+  "preview.error.sourceMissing": "Preview screen. Error: the app's copy of the image is gone. {filename} is the file name. The user removes the image from the list and adds the file again.",
+  "preview.error.retry": "Preview screen. Button beside an error; compresses the image again.",
+  "preview.comparison.toggleLabel": "Read by screen readers, not shown. Name of the switch between the original and the compressed image; on means compressed.",
+  "preview.comparison.original": "Preview screen. One side of a switch: shows the image before compression. Keep it short.",
+  "preview.comparison.compressed": "Preview screen. One side of a switch: shows the image after compression. Another message also names it. Keep it short.",
+  "preview.comparison.reduction": "Preview screen, beside the two file sizes. The compressed file is {percent} percent smaller. Keep the arrow.",
+  "preview.comparison.reductionUnderOne": "Preview screen, beside the two file sizes. The compressed file is less than 1% smaller. Keep the arrow.",
+  "preview.comparison.increase": "Preview screen, beside the two file sizes. The compressed file is {percent} percent larger. Keep the arrow.",
+  "preview.comparison.increaseUnderOne": "Preview screen, beside the two file sizes. The compressed file is less than 1% larger. Keep the arrow.",
+  "preview.comparison.unchanged": "Preview screen, beside the two file sizes. Both files are the same size.",
+  "preview.transform.line": "Preview screen. What goes in and what comes out. {sourceName} is the original file name and {outputName} the new one; {sourceWidth}, {sourceHeight}, {outputWidth} and {outputHeight} are pixels. Leave as it is.",
+  "preview.transform.lineNoSizes": "Preview screen, before the width and height are known. {sourceName} is the original file name, {outputName} is the new one. Leave as it is.",
+  "preview.transform.lineCompact": "Preview screen on phones. {sourceExt} and {outputExt} are file extensions such as jpg; {sourceWidth}, {sourceHeight}, {outputWidth} and {outputHeight} are pixels. Leave as it is. The app needs the → sign.",
+  "preview.transform.lineCompactNoSizes": "Preview screen on phones, before the width and height are known. {sourceExt} and {outputExt} are file extensions such as jpg. Leave as it is. The app needs the → sign.",
+  "preview.transform.flatten": "Preview screen. Note when the chosen format cannot store transparency. {format} is a format name such as JPEG. Transparent areas get a solid color.",
+  "preview.transform.animationSubstituted": "Preview screen. Note: the image is animated and the chosen format cannot hold animation, so it is saved as WebP. WebP is a format name; do not translate.",
+  "preview.transform.animationFlattened": "Preview screen. Warning: the image is animated and the chosen format cannot hold animation, so the animation is lost.",
+  "preview.transform.originalKeptTarget": "Preview screen. Note: the file is already under the file size limit, so it is saved unchanged. The FAQ also uses \"Original kept\".",
+  "preview.transform.originalKeptNotSmaller": "Preview screen. Note: compressing the file did not make it smaller, so it is saved unchanged. The FAQ also uses \"Original kept\".",
+  "preview.transform.originalOptimized": "Preview screen. Note: the original file was made smaller without any loss of quality. The FAQ also uses this text.",
+  "preview.transform.noFacesFound": "Preview screen. Note when \"Hide faces\" is on but the image has no faces the app could find.",
+  "preview.toolbar.back": "Preview screen, toolbar. Button that returns to the list of images. Keep the ‹ sign. Keep it short.",
+  "preview.toolbar.addMore": "Preview screen, toolbar. Button that adds more images. Same text as on the main screen. Keep it short.",
+  "preview.toolbar.edit": "Preview screen, toolbar. Button that opens the Edit screen to rotate or crop. The FAQ also names this button. Keep it short.",
+  "preview.toolbar.editChanges": "Preview screen, toolbar. Replaces Edit when the image is already edited: opens the earlier edits to change them. Keep it short.",
+  "preview.toolbar.editAnimatedReason": "Preview screen. Why the Edit button is off for an animated image.",
+  "preview.toolbar.stepper": "Preview screen, between the previous and next buttons. {index} is the number of the image on screen, {total} is the number of all images. Leave as it is.",
+  "preview.toolbar.previous": "Read by screen readers, not shown. Arrow button that shows the image before this one.",
+  "preview.toolbar.next": "Read by screen readers, not shown. Arrow button that shows the image after this one.",
+  "preview.error.animatedAvif": "Preview screen. Error: the app cannot compress animated AVIF files. {filename} is the file name. AVIF is a format name; do not translate.",
+  "preview.size.unreachable": "Preview screen. Warning: the image cannot get under the file size limit. {target} is the limit, {width} and {height} are pixels, {format} is a format name such as JPEG, {achieved} is the smallest file size reached.",
+  "preview.size.batch": "Preview screen, under the warning that an image cannot get under the file size limit. {count} is the number of images. Size means file size.",
+  "preview.size.checking": "Preview screen. Shown while the app looks for a way to get under the file size limit: saving as JPEG, or a smaller width and height.",
+  "preview.size.useJpeg": "Preview screen. Button: save as JPEG, which gets under the file size limit. {size} is the file size that gives. Keep it short.",
+  "preview.size.useJpegFlattened": "Preview screen. Button: save as JPEG and fill the transparent areas with a color. {color} is a color name, or a value such as rgb(12, 34, 56); {size} is the file size that gives. Keep it short.",
+  "preview.size.useDimensions": "Preview screen. Button: make the image smaller to get under the file size limit. {width} and {height} are pixels, {size} is the file size that gives. Keep it short.",
+  "preview.size.useSmallerDimensions": "Preview screen. Button: make the image smaller still, which leaves room for better quality under the same file size limit. {width} and {height} are pixels. Keep it short.",
+  "preview.size.noAlternative": "Preview screen. The app tried saving as JPEG and smaller sizes, and none got under the file size limit.",
+  "preview.size.animationNoRecovery": "Preview screen, for an animated image that cannot get under the file size limit. Alternatives means saving as JPEG or a smaller width and height.",
+  "preview.size.colorWhite": "Color name used inside \"Use JPEG with … background\".",
+  "preview.size.colorBlack": "Color name used inside \"Use JPEG with … background\".",
+  "preview.size.colorRgb": "Color value used inside \"Use JPEG with … background\" when the color is not black or white. {red}, {green} and {blue} are numbers from 0 to 255. Leave as it is.",
+  "edit.ratio.groupLabel": "Read by screen readers, not shown. Names the row of shape buttons for the crop, such as 1:1 and 16:9.",
+  "edit.ratio.free": "Edit screen. First button in the row 1:1, 4:5, 16:9: crop to any shape. Not \"free of charge\". Keep it short.",
+  "edit.ratio.square": "Edit screen. Button for a square crop. Leave as it is.",
+  "edit.ratio.portrait45": "Edit screen. Button for a 4:5 crop. Leave as it is.",
+  "edit.ratio.landscape169": "Edit screen. Button for a 16:9 crop. Leave as it is.",
+  "edit.ratio.portrait916": "Edit screen. Button for a 9:16 crop. Leave as it is.",
+  "edit.toolbar.rotateGroupLabel": "Read by screen readers, not shown. Names the two buttons \"Rotate left\" and \"Rotate right\".",
+  "edit.toolbar.rotateLeft": "Edit screen. Button that turns the image a quarter turn counterclockwise. Keep it short.",
+  "edit.toolbar.rotateRight": "Edit screen. Button that turns the image a quarter turn clockwise. Keep it short.",
+  "edit.toolbar.widthLabel": "Edit screen. Label of the box for the width of the cropped image, in pixels. Keep it short.",
+  "edit.toolbar.heightLabel": "Edit screen. Label of the box for the height of the cropped image, in pixels. Keep it short.",
+  "edit.toolbar.apply": "Edit screen. Button that saves the edits and returns to the preview.",
+  "edit.toolbar.cancel": "Edit screen. Button that drops the changes just made and returns to the preview.",
+  "edit.toolbar.removeEdit": "Edit screen. Button that removes every edit from this image, so it is as it was when added.",
+  "edit.zoom.sliderLabel": "Edit screen. Label of the zoom slider. Keep it short.",
+  "edit.zoom.actualSize": "Edit screen. Small button that sets the zoom back to 100%. Leave as it is.",
+  "edit.background.heading": "Edit screen. Label before the color choices for the empty space around the image, when the crop is larger than the image. Keep it short.",
+  "edit.background.swatchBlack": "Read by screen readers, not shown. Button that makes the background black.",
+  "edit.background.swatchWhite": "Read by screen readers, not shown. Button that makes the background white.",
+  "edit.background.swatchTransparent": "Read by screen readers, not shown. Button that leaves the background transparent.",
+  "edit.background.colorPickerLabel": "Read by screen readers, not shown. Button that lets the user pick any background color.",
+  "edit.background.jpegHint": "Edit screen, beside the background colors when the image will be saved as JPEG. JPEG is a format name; do not translate.",
+  "edit.frame.imageAlt": "Read by screen readers, not shown. The image being edited. {filename} is the file name. Leave as it is.",
+  "edit.frame.badge": "Edit screen, on the crop area. {width} and {height} are the size of the cropped image in pixels. Leave as it is.",
+  "edit.frame.rectLabel": "Read by screen readers, not shown. Names the frame that marks the part of the image to keep.",
+  "edit.frame.handleTopLeft": "Read by screen readers, not shown. The handle on the top-left corner of the crop area.",
+  "edit.frame.handleTopRight": "Read by screen readers, not shown. The handle on the top-right corner of the crop area.",
+  "edit.frame.handleBottomLeft": "Read by screen readers, not shown. The handle on the bottom-left corner of the crop area.",
+  "edit.frame.handleBottomRight": "Read by screen readers, not shown. The handle on the bottom-right corner of the crop area.",
+  "edit.faces.groupLabel": "Read by screen readers, not shown. Names the row that shows how many faces will be hidden.",
+  "edit.faces.finding": "Edit screen. Shown while the app looks for faces to hide in the image.",
+  "edit.faces.count": "Edit screen. {count} is the number of faces in this image that will be blurred or covered; it can be 0.",
+  "edit.faces.add": "Edit screen. Button: mark a face the app missed, so that it is hidden too. Keep it short.",
+  "edit.faces.drawHint": "Edit screen, after pressing \"Add face\". The user drags a box around a face on the image.",
+  "edit.faces.done": "Edit screen. Button that ends marking faces. Keep it short.",
+  "edit.faces.remove": "Read by screen readers, not shown. The × button on a marked face: stop hiding this face. {number} counts the faces from 1.",
+  "rejection.heading": "Main screen. Heading of a list of files the app could not add, with the reasons.",
+  "rejection.dismiss": "Main screen. Button that closes the list of files that were not added.",
+  "rejection.reason.sourceUnreadable": "List of files that were not added. {name} is the file name. Mostly on Android: the photo picker gave the browser something it could not read. Files is the name of an app in that picker, where the user can choose the image instead.",
+  "rejection.reason.sourceStorageUnavailable": "List of files that were not added. {name} is the file name. The browser had no room for a temporary copy on this device; nothing is copied to the internet.",
+  "rejection.reason.psd": "List of files that were not added. {name} is the file name. PSD is Photoshop's file format. The user exports the file in Photoshop.",
+  "rejection.reason.ico": "List of files that were not added. {name} is the file name. ICO is a format for app and website icons.",
+  "rejection.reason.svg": "List of files that were not added. {name} is the file name. SVG is a format name; do not translate.",
+  "rejection.reason.cameraRaw": "List of files that were not added. {name} is the file name. Camera raw is unprocessed photo data straight from a camera, such as CR2 files.",
+  "rejection.reason.animatedAvif": "List of files that were not added. {name} is the file name. AVIF, WebP and GIF are format names; do not translate.",
+  "rejection.reason.heicUnavailable": "List of files that were not added. {name} is the file name. HEIC is the photo format of iPhones; do not translate. Decode means open.",
+  "rejection.reason.fileTooLarge": "List of files that were not added. {name} is the file name, {actual} is its file size, {cap} is the largest file size allowed.",
+  "rejection.reason.imageTooLarge": "List of files that were not added. {name} is the file name, {width} and {height} are pixels, {actual} is its size in megapixels, {cap} is the most megapixels allowed.",
+  "rejection.reason.animationTooLarge": "List of files that were not added. {name} is the file name, {frames} is the number of frames, {width} and {height} are pixels, {capFrames} is the most frames allowed, {capTotal} is the most pixels allowed in all frames together, in millions.",
+  "rejection.reason.batchCountExceeded": "Main screen, no file name. {actual} is the number of images there would be, {cap} is the most allowed at once. A batch is all the images added.",
+  "rejection.reason.folderEmpty": "Main screen, no file name. The folder the user chose has no images the app can open.",
+  "rejection.reason.folderDepthExceeded": "Main screen, no file name. {actual} is how many folders lie inside one another, {cap} is the most allowed. Flatten means having fewer folders inside folders.",
+  "rejection.reason.folderFileCountExceeded": "Main screen, no file name. {actual} is the number of files in the folder, {cap} is the most allowed.",
+  "processing.total.allFailedOrSkipped": "Results screen, when no image was compressed. Failed and Skipped are the headings of the lists below it.",
+  "processing.halted.memory": "Results screen. Compressing stopped because the browser ran out of memory. A batch is all the images added.",
+  "processing.halted.storage": "Results screen. Compressing stopped because the browser could not save the results on this device. \"No partial file was kept\" means the unfinished results were deleted.",
+  "processing.quota.rejected": "Shown instead of the progress screen when the device has too little free space to start. {required} and {available} are amounts such as 1.2 GB.",
+  "site.nav.home": "The app's name, at the top of every page. Do not translate it.",
+  "site.nav.faq": "Link to the page of frequently asked questions, at the top and bottom of the pages. Keep it short.",
+  "site.nav.desktop": "Link about the desktop app: at the top it opens a page about it, at the bottom its download page. Keep it short.",
+  "site.nav.privacy": "Link to the privacy policy, at the bottom of the pages. Keep it short.",
+  "site.nav.terms": "Link to the terms of service, at the bottom of the pages. Keep it short.",
+  "site.footer.githubLabel": "Link to the source code, at the bottom of the pages. A company name; do not translate it.",
+  "site.footer.githubAriaLabel": "Read by screen readers, not shown. Icon link to the app's source code. GitHub is a company name; do not translate it.",
+  "site.language.label": "Label of the language menu, last in Additional options and at the bottom of the other pages. Keep it short.",
+  "site.seo.tool.title": "Title of the main page, for the browser tab and search results. Mass Image Compressor is the app's name; do not translate it.",
+  "site.seo.tool.description": "Description of the main page, for search results. Use the words people search for.",
+  "site.seo.faq.title": "Title of the FAQ page, for the browser tab and search results.",
+  "site.seo.faq.description": "Description of the FAQ page, for search results.",
+  "site.seo.privacy.title": "Title of the privacy policy page, for the browser tab and search results.",
+  "site.seo.privacy.description": "Description of the privacy policy page, for search results. \"Leaves it\" means leaves the device.",
+  "site.seo.terms.title": "Title of the terms of service page, for the browser tab and search results.",
+  "site.seo.terms.description": "Description of the terms of service page, for search results.",
+  "site.seo.desktop.title": "Title of the page about the desktop app, for the browser tab and search results.",
+  "site.seo.desktop.description": "Description of the page about the desktop app, for search results.",
+  "gallery.emptyState.privacy": "Main screen while no images are added. A promise about privacy: keep \"never\" exact, and do not add or soften anything. Share is the button on the results screen.",
+  "gallery.emptyState.privacyAnalytics": "Main screen, under the privacy promise. Must stay exact: visits are only counted, without names and without cookies.",
+  "site.nav.credits": "Link to the page listing the software the app is built with, at the bottom of the pages. Keep it short.",
+  "credits.heading": "Heading of the page listing the software the app is built with.",
+  "credits.appLicense": "Credits page. Link to the app's source code. GNU AGPL v3 is the name of a license; do not translate it.",
+  "credits.intro": "Credits page, above the list. Third-party component means software made by others that is part of this app. Source means source code.",
+  "site.seo.credits.title": "Title of the Credits page, for the browser tab and search results.",
+  "site.seo.credits.description": "Description of the Credits page, for search results.",
+  "credits.labelLicense": "Credits page. Label before the name of a component's license.",
+  "credits.labelSource": "Credits page. Label before the link to a component's source code.",
+  "credits.labelLicenseText": "Credits page. Label before the links to the full text of a component's license.",
+  "notFound.heading": "Heading of the page shown when a web address on this site does not exist.",
+  "notFound.body": "Text of the page shown when a web address on this site does not exist. Address means web address.",
+  "notFound.homeLink": "Link on the \"Page not found\" page, to the main page.",
+  "site.seo.notFound.title": "Title of the \"Page not found\" page, for the browser tab.",
+  "site.seo.notFound.description": "Description of the \"Page not found\" page, for link previews.",
+  "processing.cleanup.description": "Results screen, after Download or Share. Suggests deleting the app's temporary copies on this device; the user may skip it.",
+  "processing.cleanup.label": "Results screen. Button that deletes the app's temporary copies and returns to an empty main screen. The FAQ also names this button.",
+  "processing.cleanup.clearing": "Results screen. Replaces \"Clear temporary data and start again\" on the same button while the app deletes its temporary copies.",
+  "processing.cleanup.helpLabel": "Read by screen readers, not shown. The ? button beside \"Clear temporary data and start again\".",
+  "processing.cleanup.helpTitle": "Title of a help dialog about deleting the app's temporary copies.",
+  "processing.cleanup.helpBody": "Help dialog titled \"Clear temporary data\", main text. The user's own photos and the downloaded or shared files are not deleted. A batch is all the images added.",
+  "processing.cleanup.helpNote": "Help dialog titled \"Clear temporary data\", small note. \"Best effort\" means the app tries but cannot promise that everything is deleted, or that it can never be recovered.",
+  "processing.cleanup.failed": "Results screen. Error after pressing \"Clear temporary data and start again\". \"This site's data\" is what browsers call the data a website stores."
 }

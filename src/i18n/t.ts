@@ -1,6 +1,6 @@
 // Minimal translation lookup + interpolation for the i18n scaffold (T08,
-// docs/technical-design.md §11). The real locale list (src/config/site.ts) still ships only
-// English; the 'pseudo' locale resolved here exists for testing only (T48, ./locale.ts).
+// docs/technical-design.md §11). The published languages are in src/config/locales.ts; the 'pseudo'
+// locale resolved here exists for testing only (T48, ./locale.ts).
 //
 // Interpolation syntax: single curly braces, e.g.
 //   t('action.compressLabel', { count: 6 }) // -> "Compress (6)"
@@ -16,6 +16,7 @@
 // separately by the `local/no-translated-string-concat` ESLint rule, see
 // eslint.config.js and eslint-rules/no-translated-string-concat.js.
 import enMessages from './en/messages.json'
+import jaMessages from './ja/messages.json'
 import pseudoMessages from './pseudo/messages'
 import { currentLocale, type LocaleCode } from './locale'
 
@@ -30,6 +31,7 @@ export type InterpolationParams = Record<string, string | number>
 // derived from English) is still what callers of t() are constrained to.
 const LOCALE_MESSAGES: Record<LocaleCode, Record<string, string>> = {
   en: enMessages,
+  ja: jaMessages,
   pseudo: pseudoMessages,
 }
 

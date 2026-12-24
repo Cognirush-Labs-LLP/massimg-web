@@ -1,31 +1,13 @@
 // Site configuration (T31, Technical Design §12.2). Single source of truth for the canonical
-// production base URL, the supported-locale list and the default locale — router base paths,
-// canonical/OG URLs, JSON-LD `url` fields, sitemap.xml, robots.txt's Sitemap line and the
-// hreflang alternates (§11) all read from this module rather than repeating either value per file.
+// production base URL, the supported-locale list and the default locale (from ./locales.ts) —
+// router base paths, canonical/OG URLs, JSON-LD `url` fields, sitemap.xml, robots.txt's Sitemap
+// line and the hreflang alternates (§11) all read from this module rather than repeating either
+// value per file.
 //
 // Distinct from Vite's own `build.base` option, which is a deployment sub-path for built assets
 // and has nothing to do with which URL the site is canonicalized to or which locales exist.
 
-// Read docs/lang/future_notes.md before adding a language: choosing and switching languages is not
-// built yet.
-//
-// Adding an entry here publishes a language: its pages are routed under /<code>/ and listed in
-// the sitemap. The compiler then asks for its messages in src/i18n/t.ts.
-// Pages in content/<code>/ are optional, and any that is missing shows the default locale's text.
-const locales = [{ code: 'en', label: 'English' }] as const
-
-export type SiteLocaleCode = (typeof locales)[number]['code']
-
-export interface SiteLocale {
-  /** BCP 47 language tag. Also the directory name under src/i18n/ and content/. */
-  code: SiteLocaleCode
-  /** The language's name in that language, for the control that switches language (not built yet). */
-  label: string
-}
-
-export const supportedLocales: readonly SiteLocale[] = locales
-
-export const defaultLocale: SiteLocaleCode = 'en'
+export { defaultLocale, supportedLocales, type SiteLocale, type SiteLocaleCode } from './locales'
 
 // Reused in Open Graph `og:site_name` and JSON-LD `name` fields (T45, Technical Design §12.5) so
 // every route's structured data agrees with the one name index.html's static fallback title uses.

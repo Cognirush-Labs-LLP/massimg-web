@@ -29,6 +29,28 @@ const ROUTES: PublicRoute[] = [
   { path: '/terms', file: 'terms.html', title: /^Terms of Service/, heading: 'Terms of Service' },
   { path: '/credits', file: 'credits.html', title: /^Credits/, heading: 'Credits and licenses' },
   { path: '/desktop', file: 'desktop.html', title: /^Desktop/, heading: 'Desktop version' },
+  { path: '/ja/', file: 'ja/index.html', title: /画像圧縮ツール$/, heading: null },
+  { path: '/ja/faq', file: 'ja/faq.html', title: /^よくある質問/, heading: 'よくある質問' },
+  // Privacy and Terms are in English on purpose (docs/lang/README.md).
+  {
+    path: '/ja/privacy',
+    file: 'ja/privacy.html',
+    title: /^プライバシー/,
+    heading: 'Privacy Policy',
+  },
+  { path: '/ja/terms', file: 'ja/terms.html', title: /^利用規約/, heading: 'Terms of Service' },
+  {
+    path: '/ja/credits',
+    file: 'ja/credits.html',
+    title: /^クレジット/,
+    heading: 'クレジットとライセンス',
+  },
+  {
+    path: '/ja/desktop',
+    file: 'ja/desktop.html',
+    title: /^デスクトップ版/,
+    heading: 'デスクトップ版',
+  },
 ]
 
 /** Records page errors and console errors, so a page that renders but throws still fails. */
@@ -43,6 +65,11 @@ function watchForErrors(page: Page): string[] {
 
 function routePathFor(file: string): string {
   return `/${file.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '')}`
+}
+
+/** The address the preview server answers with the built file itself. */
+function fileUrl({ path, file }: PublicRoute): string {
+  return file.endsWith('index.html') ? path : `/${file}`
 }
 
 function canonicalOf(html: string): string {
@@ -72,7 +99,9 @@ for (const route of ROUTES) {
       await expect(page).toHaveTitle(route.title)
 
       if (route.heading === null) {
-        await expect(page.getByRole('button', { name: 'Select images' })).toBeVisible()
+        await expect(
+          page.getByRole('button', { name: /^(Select images|画像を選択)$/ }),
+        ).toBeVisible()
       } else {
         await expect(page.getByRole('heading', { level: 1 })).toHaveText(route.heading)
         await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
@@ -83,7 +112,7 @@ for (const route of ROUTES) {
 
     test('is real HTML before any script runs, with its own canonical URL', async ({ request }) => {
       // The file itself, not what the router would draw: this is what a crawler receives.
-      const response = await request.get(route.file === 'index.html' ? '/' : `/${route.file}`)
+      const response = await request.get(fileUrl(route))
       expect(response.status()).toBe(200)
       const html = await response.text()
 
@@ -91,7 +120,7 @@ for (const route of ROUTES) {
       if (route.heading !== null) {
         expect(html).toContain(route.heading)
       }
-      expect(canonicalOf(html)).toMatch(new RegExp(`${route.path === '/' ? '/' : route.path}$`))
+      expect(canonicalOf(html)).toMatch(new RegExp(`${route.path}$`))
     })
   })
 }
@@ -181,7 +210,7 @@ test.describe('sitemap.xml', () => {
     expect(locations.some((location) => location.includes('404'))).toBe(false)
 
     for (const route of ROUTES) {
-      const page = await request.get(route.file === 'index.html' ? '/' : `/${route.file}`)
+      const page = await request.get(fileUrl(route))
       const canonical = canonicalOf(await page.text())
       expect(canonical, `${route.path} declares a canonical URL`).not.toBe('')
       expect(locations, `the sitemap lists ${route.path} as it declares itself`).toContain(

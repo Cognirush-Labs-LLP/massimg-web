@@ -10,7 +10,7 @@ large files without any browser limits, a separate desktop application is also a
 | ------------------------------------------- | -------- | ----------- |
 | Nothing to install                          | Yes      | No          |
 | Reduce an image to a given output size      | Yes      | No          |
-| Edit an image: rotate, crop                 | Yes      | No          |
+| Edit an image: rotate, crop                 | Yes      | Windows only |
 | Share finished images to other apps         | Yes      | No          |
 | Very large batches                          | No       | Yes         |
 | Very large files                            | No       | Yes         |
