@@ -33,6 +33,7 @@ Use other wording where the same English means something else in this app. The t
 | Crop, crop area | 裁剪, 裁剪框 | Windows |
 | Rotate left, Rotate right | 向左旋转, 向右旋转 | Windows |
 | Edit, Edited, Remove edit | 编辑, 已编辑, 移除编辑 | Windows |
+| Edit changes | 继续编辑 | Ours. The button opens the earlier edits again. |
 | Fit | 适配 | Windows |
 | Failed, Skipped, Processed | 失败, 跳过, 已处理 | Windows |
 | Clear | 清空全部 | Windows "Remove All" |
@@ -46,7 +47,7 @@ Use other wording where the same English means something else in this app. The t
 | Drop images to compress | 拖放图片到此处 | Windows "Drag & Drop Images or Folders", shortened |
 | Hide faces, Draw smiley | 隐藏人脸, 用笑脸遮挡 | Ours |
 | Share | 分享 | Ours. Android and most apps use it; iPhones say 共享. |
-| Leave, Stay | 离开, 留下 | Ours |
+| Leave, Stay | 离开, 留在此页 | Ours |
 | Batch | 一次, 批量, 这些图片 | Ours. Say what is meant rather than use one word. |
 | Desktop application | 桌面版 | Ours |
 | License, Credits | 许可证, 致谢 | Ours |
@@ -58,19 +59,31 @@ MB and GNU AGPL v3.
 ## Style
 
 - 你, not 您. Leave it out where the sentence works without it.
-- Full-width `，` `。` `？` `：` `；` and `（ ）`, also in the interface. Microsoft's guide asks for
-  half-width `?`, `:` and `( )` there, but the Windows app uses full-width. Parentheses around only
-  Latin letters or digits are half-width with a space before: `Photoshop (PSD) 文件`.
+- Full-width `，` `。` `？` `：` `；` and `（ ）`, also in the interface. Parentheses around only Latin
+  letters or digits are half-width with a space before: `Photoshop (PSD) 文件`. Around a placeholder
+  they are full-width, as in the Windows app: `压缩（{count}）`.
 - A space between Chinese and Latin letters, digits or placeholders, but not next to full-width
   punctuation: `已处理 {processed}/{total} 张`.
 - Put the name of a button or option in “ ”, without bold: “下载”. Markdown does not end bold text
   after `”` when a Chinese character follows, so the `**` would show on the page.
 - `...` for an ellipsis, as in the Windows app, and 正在... for work in progress: 正在生成预览...
 - No dash (—). Use a comma, a full stop or a colon.
-- Count images with 张, and files and faces with 个.
-- 点击 for press, click and tap, as in the Windows app.
+- Count images and faces with 张, and files with 个.
+- 点击 for press, click and tap.
+- 到, not 至, for "to": 发送电子邮件到.
+- Leave out 你的 where it is clear whose it is.
 - 上限 for a maximum. Ask the user to do something with 请.
 - Avoid 最好, 最强 and 唯一 when describing the app.
+
+## Where we differ from Microsoft's guide
+
+All the text was checked against the guide in December 2026. These differences are on purpose:
+
+| Microsoft's guide | We use | Reason |
+| --- | --- | --- |
+| Half-width `?` `:` `( )` in the interface | Full-width | The Windows app does, also in text that a person has checked. |
+| 选择 rather than 点击, because it suits every way of input | 点击 | 选择 already means choosing images here. The Windows app uses 点击 too, but no person has checked those texts. |
+| 计算机 for "computer", 电脑 for "PC" | 电脑 | The everyday word. |
 
 ## Pages
 
