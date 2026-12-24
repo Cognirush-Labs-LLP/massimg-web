@@ -16,7 +16,8 @@ export function openingScript(): string {
   const codes = JSON.stringify(supportedLocales.map(({ code }) => code))
   const byDefault = JSON.stringify(defaultLocale)
   // Reading localStorage throws where the browser blocks site data. A browser's list holds tags such
-  // as "ja-JP", which match a language by their first part.
+  // as "ja-JP" and "zh-CN", so languages are compared by language and script: maximize() makes
+  // "zh-CN" zh-Hans and "zh-TW" zh-Hant, which is not the same writing. It throws on a malformed tag.
   return `(function () {
   var codes = ${codes}
   var here = location.pathname.split('/')[1]
@@ -24,9 +25,16 @@ export function openingScript(): string {
   var chosen
   try { chosen = localStorage.getItem('${LANGUAGE_STORAGE_KEY}') } catch (error) {}
   if (codes.indexOf(chosen) < 0) {
+    var written = function (tag) {
+      try {
+        var full = new Intl.Locale(tag).maximize()
+        return full.language + '-' + full.script
+      } catch (error) {}
+    }
+    var ours = codes.map(written)
     chosen = (navigator.languages || []).map(function (tag) {
-      return tag.toLowerCase().split('-')[0]
-    }).filter(function (tag) { return codes.indexOf(tag) >= 0 })[0]
+      return codes[ours.indexOf(written(tag))]
+    }).filter(Boolean)[0]
   }
   if (chosen && chosen !== ${byDefault}) {
     location.replace('/' + chosen + location.pathname + location.search + location.hash)

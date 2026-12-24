@@ -4,11 +4,13 @@
 | --- | --- |
 | `future_notes.md` | You are about to deploy a new language. It lists what is still open. |
 | `ja/translation-decisions.md` | You write or review Japanese text. |
+| `zh-Hans/translation-decisions.md` | You write or review Simplified Chinese text. |
 
 | Language | Interface | FAQ, Desktop page | Privacy, Terms | Reviewed by a native speaker |
 | --- | --- | --- | --- | --- |
 | English | Source | Source | Source | |
 | Japanese | Complete | Complete | English, on purpose | No |
+| Simplified Chinese | Complete | Complete | English, on purpose | No |
 
 ## Where the text is
 
@@ -27,6 +29,11 @@ it public. Do not import the messages of a language that is not listed, and do n
 3. Otherwise, the first language in the browser's list that we have. Websites see this list, not the
    system setting; the two usually match.
 4. Otherwise, English.
+
+A browser's language matches one of ours when both the language and the script are the same. So
+`ja-JP` opens Japanese, and `zh-CN`, `zh-SG` and plain `zh` open Simplified Chinese. `zh-TW`, `zh-HK`
+and `zh-MO` ask for Traditional Chinese, which we do not have, so they do **not** get Simplified: the
+next language in the list is tried.
 
 English addresses have no prefix, so they cannot mean "English on purpose". A Japanese visitor who
 opens a shared `/faq` link gets `/ja/faq` unless they have chosen English.
@@ -79,9 +86,11 @@ source: copy corrections into them, and do not commit the sheet.
 2. Translate `content/en/faq.md` and `content/en/desktop.md`. Leave Privacy and Terms in English
    until someone qualified has reviewed a translation.
 3. Add the language to `src/config/locales.ts` and `src/i18n/t.ts`, and its pages to
-   `tests/e2e-site/routes.spec.ts`. The opening script matches a browser's language by its first
-   part (`ja-JP` as `ja`), so a code such as `pt-BR` or `zh-Hans` needs a change there first.
-4. Correct the FAQ answer that lists the languages, in every language.
+   `tests/e2e-site/routes.spec.ts`. The opening script ignores the country, so `pt-BR` would also
+   match a browser set to Portugal. Two languages that differ only by country (`pt-BR` and `pt-PT`)
+   need a change there first.
+4. Correct the two FAQ answers that list the languages, in every language ("Can I change the
+   language?" and "Can I help translate the app into my language?").
 5. Record the terms and style in `<language>/translation-decisions.md`, and add the language to the
    tables above.
 6. Look at every screen at desktop and phone widths.

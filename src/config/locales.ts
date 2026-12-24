@@ -8,6 +8,7 @@
 const locales = [
   { code: 'en', label: 'English' },
   { code: 'ja', label: '日本語' },
+  { code: 'zh-Hans', label: '简体中文' },
 ] as const
 
 export type SiteLocaleCode = (typeof locales)[number]['code']

@@ -64,7 +64,8 @@ MB and GNU AGPL v3.
 ## Pages
 
 - `content/ja/faq.md` was translated from `content/en/faq.md` at commit `512777c`. To see what has
-  changed since: `git diff 512777c -- content/en/faq.md`.
+  changed since: `git diff 512777c -- content/en/faq.md`. Two later changes are already in it: the
+  question about changing the language, and the languages named in the answer about translating.
 - It has the same questions, in the same order, as English. A question ends in `?` on its own line,
   or the search data drops it.
 - `content/ja/desktop.md` uses ○ and × for Yes and No, as Japanese comparison tables do.

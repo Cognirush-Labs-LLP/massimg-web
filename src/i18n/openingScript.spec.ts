@@ -31,6 +31,21 @@ describe('openingScript', () => {
     expect(openedAt('/', {})).toBeNull()
   })
 
+  it('opens Simplified Chinese for the browsers that ask for it, and not for Traditional', () => {
+    for (const tag of ['zh', 'zh-CN', 'zh-SG', 'zh-Hans', 'zh-Hans-CN', 'ZH-cn']) {
+      expect(openedAt('/faq', { languages: [tag] }), tag).toBe('/zh-Hans/faq')
+    }
+    for (const tag of ['zh-TW', 'zh-HK', 'zh-MO', 'zh-Hant', 'zh-Hant-TW']) {
+      expect(openedAt('/faq', { languages: [tag] }), tag).toBeNull()
+    }
+    expect(openedAt('/', { languages: ['zh-TW', 'ja', 'en'] })).toBe('/ja/')
+    expect(openedAt('/', { languages: ['zh-TW', 'zh', 'en'] })).toBe('/zh-Hans/')
+  })
+
+  it('skips a language tag it cannot read', () => {
+    expect(openedAt('/', { languages: ['', 'not a tag', 'ja'] })).toBe('/ja/')
+  })
+
   it('prefers the language chosen before', () => {
     expect(openedAt('/', { saved: 'ja', languages: ['en'] })).toBe('/ja/')
     expect(openedAt('/', { saved: 'en', languages: ['ja'] })).toBeNull()
@@ -48,6 +63,7 @@ describe('openingScript', () => {
   it('leaves an address that names its language alone', () => {
     expect(openedAt('/ja/faq', { saved: 'en', languages: ['en'] })).toBeNull()
     expect(openedAt('/ja/', { languages: ['ja'] })).toBeNull()
+    expect(openedAt('/zh-Hans/faq', { languages: ['ja'] })).toBeNull()
     expect(openedAt('/japan', { languages: ['ja'] })).toBe('/ja/japan')
   })
 })

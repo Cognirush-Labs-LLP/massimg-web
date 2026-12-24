@@ -54,6 +54,32 @@ test.describe('a browser set to Japanese', () => {
   })
 })
 
+test.describe('a browser set to Simplified Chinese', () => {
+  test.use({ locale: 'zh-CN' })
+
+  test('opens in it, and can change to another translated language', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.getByRole('button', { name: '选择图片' })).toBeVisible()
+    await expect(menu(page)).toHaveValue('zh-Hans')
+    expect(pathOf(page)).toBe('/zh-Hans/')
+    expect(await languageOf(page)).toBe('zh-Hans')
+
+    await menu(page).selectOption('ja')
+    await expectJapaneseTool(page)
+    await page.goto('/')
+    await expectJapaneseTool(page)
+  })
+})
+
+test.describe('a browser set to Traditional Chinese', () => {
+  test.use({ locale: 'zh-TW' })
+
+  test('opens in English, not Simplified Chinese', async ({ page }) => {
+    await page.goto('/')
+    await expectEnglishTool(page)
+  })
+})
+
 test.describe('a browser set to a language the site does not have', () => {
   test.use({ locale: 'fr-FR' })
 

@@ -51,6 +51,32 @@ const ROUTES: PublicRoute[] = [
     title: /^デスクトップ版/,
     heading: 'デスクトップ版',
   },
+  { path: '/zh-Hans/', file: 'zh-Hans/index.html', title: /图片压缩工具$/, heading: null },
+  { path: '/zh-Hans/faq', file: 'zh-Hans/faq.html', title: /^常见问题/, heading: '常见问题' },
+  {
+    path: '/zh-Hans/privacy',
+    file: 'zh-Hans/privacy.html',
+    title: /^隐私/,
+    heading: 'Privacy Policy',
+  },
+  {
+    path: '/zh-Hans/terms',
+    file: 'zh-Hans/terms.html',
+    title: /^服务条款/,
+    heading: 'Terms of Service',
+  },
+  {
+    path: '/zh-Hans/credits',
+    file: 'zh-Hans/credits.html',
+    title: /^致谢/,
+    heading: '致谢与许可证',
+  },
+  {
+    path: '/zh-Hans/desktop',
+    file: 'zh-Hans/desktop.html',
+    title: /^桌面版/,
+    heading: '桌面版',
+  },
 ]
 
 /** Records page errors and console errors, so a page that renders but throws still fails. */
@@ -100,7 +126,7 @@ for (const route of ROUTES) {
 
       if (route.heading === null) {
         await expect(
-          page.getByRole('button', { name: /^(Select images|画像を選択)$/ }),
+          page.getByRole('button', { name: /^(Select images|画像を選択|选择图片)$/ }),
         ).toBeVisible()
       } else {
         await expect(page.getByRole('heading', { level: 1 })).toHaveText(route.heading)

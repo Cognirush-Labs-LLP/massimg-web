@@ -18,6 +18,7 @@
 import enMessages from './en/messages.json'
 import jaMessages from './ja/messages.json'
 import pseudoMessages from './pseudo/messages'
+import zhHansMessages from './zh-Hans/messages.json'
 import { currentLocale, type LocaleCode } from './locale'
 
 type Messages = typeof enMessages
@@ -32,6 +33,7 @@ export type InterpolationParams = Record<string, string | number>
 const LOCALE_MESSAGES: Record<LocaleCode, Record<string, string>> = {
   en: enMessages,
   ja: jaMessages,
+  'zh-Hans': zhHansMessages,
   pseudo: pseudoMessages,
 }
 
