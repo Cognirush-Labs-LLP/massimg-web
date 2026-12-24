@@ -229,6 +229,33 @@ describe('output naming', () => {
     ).toEqual(['a/photo.jpg', 'a/photo-1.jpg', 'b/photo.jpg', 'b/photo-1.jpg'])
   })
 
+  it('treats names that differ only in case as a collision, and keeps their spelling', () => {
+    const inputs = [
+      input({ name: 'Foto.png', sourceFormat: 'png', formatSetting: 'jpeg' }),
+      input({ name: 'foto.webp', sourceFormat: 'webp', formatSetting: 'jpeg' }),
+      input({ name: 'FOTO.JPG' }),
+    ]
+    const expected = ['Foto.jpg', 'foto-1.jpg', 'FOTO-2.JPG']
+
+    expect(resolveOutputNames(inputs)).toEqual(expected)
+    expect(resolveShareNames(inputs)).toEqual(expected)
+  })
+
+  it('treats the two ways of storing an accented letter as one name', () => {
+    expect(
+      resolveOutputNames([input({ name: 'caf\u00e9.jpg' }), input({ name: 'cafe\u0301.jpg' })]),
+    ).toEqual(['caf\u00e9.jpg', 'cafe\u0301-1.jpg'])
+  })
+
+  it('treats folders that differ only in case as one folder', () => {
+    expect(
+      resolveOutputNames([
+        input({ name: 'photo.jpg', relativePath: 'Trip/photo.jpg' }),
+        input({ name: 'photo.jpg', relativePath: 'trip/photo.jpg' }),
+      ]),
+    ).toEqual(['Trip/photo.jpg', 'trip/photo-1.jpg'])
+  })
+
   it('keeps dots in the base name and inserts suffixes before the final extension', () => {
     expect(
       resolveOutputNames([

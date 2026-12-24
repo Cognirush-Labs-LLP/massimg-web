@@ -21,7 +21,7 @@ import {
   standardSmallerRecoveryDimensions,
   type BatchSettings,
 } from '@/domain/job'
-import { formatUiSize } from '@/domain/sizes'
+import { formatSize } from '@/i18n/numbers'
 import type { Rgba } from '@/domain/types'
 import { t } from '@/i18n/t'
 import { useBatchStore } from '@/stores/batch'
@@ -278,11 +278,11 @@ onBeforeUnmount(() => {
       <p>
         {{
           t('preview.size.unreachable', {
-            target: formatUiSize(encode.unreachable.value.targetBytes),
+            target: formatSize(encode.unreachable.value.targetBytes),
             width: encode.unreachable.value.width,
             height: encode.unreachable.value.height,
             format: encode.unreachable.value.format.toUpperCase(),
-            achieved: formatUiSize(encode.unreachable.value.achievedBytes),
+            achieved: formatSize(encode.unreachable.value.achievedBytes),
           })
         }}
       </p>
@@ -307,10 +307,10 @@ onBeforeUnmount(() => {
             encode.jpegSuggestion.value.flattenedFill
               ? t('preview.size.useJpegFlattened', {
                   color: fillName(encode.jpegSuggestion.value.flattenedFill),
-                  size: formatUiSize(encode.jpegSuggestion.value.outputBytes),
+                  size: formatSize(encode.jpegSuggestion.value.outputBytes),
                 })
               : t('preview.size.useJpeg', {
-                  size: formatUiSize(encode.jpegSuggestion.value.outputBytes),
+                  size: formatSize(encode.jpegSuggestion.value.outputBytes),
                 })
           }}
         </button>
@@ -325,7 +325,7 @@ onBeforeUnmount(() => {
             t('preview.size.useDimensions', {
               width: encode.dimensionSuggestion.value.width,
               height: encode.dimensionSuggestion.value.height,
-              size: formatUiSize(encode.dimensionSuggestion.value.outputBytes),
+              size: formatSize(encode.dimensionSuggestion.value.outputBytes),
             })
           }}
         </button>

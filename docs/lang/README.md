@@ -93,4 +93,6 @@ source: copy corrections into them, and do not commit the sheet.
    language?" and "Can I help translate the app into my language?").
 5. Record the terms and style in `<language>/translation-decisions.md`, and add the language to the
    tables above.
-6. Look at every screen at desktop and phone widths.
+6. Read `docs/culture-specific/future_notes.md`. Some of it, such as plural forms, has to be done
+   before the first European language.
+7. Look at every screen at desktop and phone widths.

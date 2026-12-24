@@ -91,6 +91,20 @@ describe('SidePanelDimension', () => {
     expect(useSettingsStore().dimension).toEqual({ kind: 'fixed-height', pixels: 900 })
   })
 
+  it('reads full-width digits, once the input method has finished with them', async () => {
+    const wrapper = mount(SidePanelDimension)
+    await wrapper.find('[data-testid="dimension-row-fixed-height"]').trigger('change')
+    const field = wrapper.find<HTMLInputElement>('[data-testid="dimension-field-fixed-height"]')
+
+    field.element.value = '９００'
+    await field.trigger('input', { isComposing: true })
+    expect(field.element.value).toBe('９００')
+
+    await field.trigger('compositionend')
+    expect(field.element.value).toBe('900')
+    expect(useSettingsStore().dimension).toEqual({ kind: 'fixed-height', pixels: 900 })
+  })
+
   it('an emptied or zero field leaves the last valid value in the store', async () => {
     const wrapper = mount(SidePanelDimension)
     await wrapper.find('[data-testid="dimension-row-fit-long-edge"]').trigger('change')

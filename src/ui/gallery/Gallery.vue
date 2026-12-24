@@ -16,7 +16,7 @@
 import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import { t } from '@/i18n/t'
-import { formatUiSize } from '@/domain/sizes'
+import { formatSize } from '@/i18n/numbers'
 import { useBatchStore } from '@/stores/batch'
 import { useUiStore } from '@/stores/ui'
 import GalleryEmptyState from './GalleryEmptyState.vue'
@@ -30,7 +30,7 @@ const { galleryView } = storeToRefs(useUiStore())
 const metaText = computed(() =>
   t('gallery.meta', {
     count: images.value.length,
-    size: formatUiSize(images.value.reduce((total, image) => total + image.sizeBytes, 0)),
+    size: formatSize(images.value.reduce((total, image) => total + image.sizeBytes, 0)),
   }),
 )
 

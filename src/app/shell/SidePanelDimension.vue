@@ -7,6 +7,7 @@ import { computed, ref, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { t, type MessageKey } from '@/i18n/t'
 import { hasCropOp } from '@/domain/edit'
+import { foldDigits } from '@/domain/numberInput'
 import type { BatchDimension } from '@/domain/types'
 import { useBatchStore } from '@/stores/batch'
 import { useSettingsStore } from '@/stores/settings'
@@ -126,11 +127,12 @@ function selectRow(kind: DimensionKind): void {
 }
 
 function onFieldInput(kind: DimensionKind, event: Event): void {
-  if (kind === 'original') {
+  // Rewriting the field would break off an input method's composition; compositionend follows.
+  if (kind === 'original' || (event as InputEvent).isComposing) {
     return
   }
   const target = event.target as HTMLInputElement
-  const sanitized = target.value.replace(/[^\d]/g, '')
+  const sanitized = foldDigits(target.value).replace(/[^\d]/g, '')
   target.value = sanitized
   const pixels = sanitized === '' ? 0 : Number(sanitized)
   lastValues.value[kind] = pixels
@@ -222,6 +224,7 @@ function openHelp(row: DimensionRowConfig, event: Event): void {
             :aria-label="t(row.labelKey)"
             :data-testid="`dimension-field-${row.kind}`"
             @input="onFieldInput(row.kind, $event)"
+            @compositionend="onFieldInput(row.kind, $event)"
           />
           <div class="chip-row">
             <button

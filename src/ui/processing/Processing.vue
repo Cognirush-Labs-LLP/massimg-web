@@ -11,7 +11,8 @@
 // attempts a two-column layout, so there is no breakpoint split here at all.
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { storeToRefs } from 'pinia'
-import { describeSizeComparison, formatUiSize } from '@/domain/sizes'
+import { describeSizeComparison } from '@/domain/sizes'
+import { formatSize } from '@/i18n/numbers'
 import type { ImageId } from '@/domain/types'
 import { t } from '@/i18n/t'
 import { downloadFinishedRun } from '@/pipeline/run-download'
@@ -89,7 +90,7 @@ const totalText = computed(() => {
   }
 
   const comparison = describeSizeComparison(runStore.inputBytes, runStore.outputBytes)
-  const saved = formatUiSize(Math.abs(runStore.inputBytes - runStore.outputBytes))
+  const saved = formatSize(Math.abs(runStore.inputBytes - runStore.outputBytes))
 
   if (comparison.direction === 'increase') {
     return comparison.belowOnePercent
@@ -207,8 +208,8 @@ onMounted(() => {
       <p class="halted" data-testid="processing-quota-rejected">
         {{
           t('processing.quota.rejected', {
-            required: formatUiSize(quotaRejection.requiredBytes),
-            available: formatUiSize(quotaRejection.availableBytes),
+            required: formatSize(quotaRejection.requiredBytes),
+            available: formatSize(quotaRejection.availableBytes),
           })
         }}
       </p>

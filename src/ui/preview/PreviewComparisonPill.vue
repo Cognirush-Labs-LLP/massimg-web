@@ -14,7 +14,8 @@ import { computed } from 'vue'
 import { t } from '@/i18n/t'
 import ToggleSwitch from '@/app/shell/ToggleSwitch.vue'
 import { useBreakpoint } from '@/app/shell/useBreakpoint'
-import { describeSizeComparison, formatUiSize } from '@/domain/sizes'
+import { describeSizeComparison } from '@/domain/sizes'
+import { formatSize } from '@/i18n/numbers'
 import type { ComparisonTab } from './usePreviewViewport'
 
 const props = defineProps<{
@@ -31,8 +32,6 @@ const emit = defineEmits<{ toggle: [] }>()
 // the narrow toolbar.
 const { isDesktop } = useBreakpoint()
 const sizeFractionDigits = computed(() => (isDesktop.value ? 2 : 1))
-const formatSize = (bytes: number): string =>
-  formatUiSize(bytes, undefined, sizeFractionDigits.value)
 
 const comparison = computed(() =>
   props.compressedBytes === null
@@ -66,7 +65,7 @@ const changeText = computed(() => {
 <template>
   <div v-if="compressedBytes !== null" class="comparison" data-testid="preview-comparison">
     <span class="size original-size" data-testid="preview-original-size">
-      {{ formatSize(originalBytes) }}
+      {{ formatSize(originalBytes, sizeFractionDigits) }}
     </span>
 
     <ToggleSwitch
@@ -81,7 +80,7 @@ const changeText = computed(() => {
     </ToggleSwitch>
 
     <span class="size compressed-size" data-testid="preview-compressed-size">
-      {{ formatSize(compressedBytes) }}
+      {{ formatSize(compressedBytes, sizeFractionDigits) }}
     </span>
 
     <span

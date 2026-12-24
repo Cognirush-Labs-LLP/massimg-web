@@ -804,13 +804,13 @@ Notes:
 
 Rules implemented here: sizes human-readable to two decimals using 1024-byte units (R-X32), exact bytes on summary totals only (R-X33), ordinary successes counted but not listed (R-X35), non-image files never mentioned (R-X36), relative paths throughout (R-X37), and the fixed caveat set (R-X46).
 
-`domain/sizes.ts` exports **two** formatters. One for the report, always dot-decimal and locale-independent. One for the interface, through `Intl.NumberFormat`. They must never be the same function (R-L3), and a unit test asserts the report formatter is unaffected by locale.
+`domain/sizes.ts` exports **two** formatters. One for the report, always dot-decimal and locale-independent. One for the interface, through `Intl.NumberFormat`, which components reach through `i18n/numbers.ts` so that it follows the interface language and not the browser's (`docs/culture-specific/README.md`). They must never be the same function (R-L3), and a unit test asserts the report formatter is unaffected by locale.
 
 ### 9.4 Naming
 
 `domain/naming.ts`, pure. When the resolved format equals the source format — under "Don't change" or an explicit same-format pick — the original extension is reproduced byte for byte including case (R-X43). When the resolved format differs from the source format, the canonical extension is used (R-X44).
 
-It exposes two collision scopes over the same ordered candidate list. ZIP naming keys collisions by relative directory (R-X22), so a folder tree never produces spurious renames. Share naming discards the relative directory and keys every basename in one global namespace (R-X53); grid order deterministically receives `photo.jpg`, `photo-1.jpg`, `photo-2.jpg`. OPFS internal entry names are opaque run-local identifiers and are never exposed as delivered filenames.
+It exposes two collision scopes over the same ordered candidate list. ZIP naming keys collisions by relative directory (R-X22), so a folder tree never produces spurious renames. Share naming discards the relative directory and keys every basename in one global namespace (R-X53); grid order deterministically receives `photo.jpg`, `photo-1.jpg`, `photo-2.jpg`. Both compare names and directories without regard to case or Unicode normalization form, and write them as they were. OPFS internal entry names are opaque run-local identifiers and are never exposed as delivered filenames.
 
 ---
 

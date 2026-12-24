@@ -93,6 +93,8 @@ docs/
   hide-faces.md         one feature's decisions and why they were made
   lang/                 languages: README.md says what is where, how a page's language is chosen, how
                         to change interface text and how to make a review sheet
+  culture-specific/     number formats, number entry and file names across languages: README.md has the
+                        rules and why, future_notes.md what is still open
   tasks.md              history: the plan the first release was built from
   task-notes/           history: T01.md, T02.md, ... — one handover note per task
   sample_design/        imported Claude Design prototype — visual/interaction reference only, see its README

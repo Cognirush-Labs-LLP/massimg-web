@@ -5,8 +5,8 @@
 // Deliberately NOT src/domain/report.ts's `formatSkippedReason`/`formatCaveat`: those produce
 // hardcoded English for the locale-independent downloadable report (R-X32) and are not translatable
 // on-screen UI text.
-import { formatUiSize } from '@/domain/sizes'
 import type { FailureReason, SizeTargetSkipReason } from '@/domain/types'
+import { formatSize } from '@/i18n/numbers'
 import { t } from '@/i18n/t'
 
 /**
@@ -27,8 +27,8 @@ export function describeFailureReason(reason: FailureReason): string {
 
 export function describeSkipReason(reason: SizeTargetSkipReason): string {
   return t('processing.skip.reason', {
-    target: formatUiSize(reason.targetBytes),
-    achieved: formatUiSize(reason.achievedBytes),
+    target: formatSize(reason.targetBytes),
+    achieved: formatSize(reason.achievedBytes),
     width: reason.width,
     height: reason.height,
     format: reason.format.toUpperCase(),

@@ -61,14 +61,15 @@ export function describeSizeComparison(inputBytes: number, outputBytes: number):
 }
 
 /**
- * Formats a size for the interface using the active interface locale.
+ * Formats a size for the interface. Components use `formatSize` from `i18n/numbers.ts`, which passes
+ * the interface language. `locales` is required because leaving it out means the browser's language.
  *
  * `fractionDigits` defaults to 2; the Preview comparison pill passes 1 below the side-panel
  * breakpoint to keep the figures from crowding the narrow toolbar.
  */
 export function formatUiSize(
   bytes: number,
-  locales?: Intl.LocalesArgument,
+  locales: Intl.LocalesArgument,
   fractionDigits = 2,
 ): string {
   const { value, unit } = scaleBytes(bytes)

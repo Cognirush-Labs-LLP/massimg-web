@@ -7,6 +7,7 @@
 import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import { t } from '@/i18n/t'
+import { foldDigits } from '@/domain/numberInput'
 import ToolbarButton from '@/app/shell/ToolbarButton.vue'
 import { useEditDraftStore } from '@/stores/edit-draft'
 
@@ -36,19 +37,15 @@ function onZoomReset(): void {
   draft.setZoom(1)
 }
 
-function onWidthInput(event: Event): void {
-  const sanitized = (event.target as HTMLInputElement).value.replace(/[^\d]/g, '')
-  const pixels = sanitized === '' ? 0 : Number(sanitized)
-  if (pixels > 0) {
-    draft.setTypedDimension({ kind: 'width', pixels })
+function onDimensionInput(kind: 'width' | 'height', event: Event): void {
+  // Rewriting the field would break off an input method's composition; compositionend follows.
+  if ((event as InputEvent).isComposing) {
+    return
   }
-}
-
-function onHeightInput(event: Event): void {
-  const sanitized = (event.target as HTMLInputElement).value.replace(/[^\d]/g, '')
-  const pixels = sanitized === '' ? 0 : Number(sanitized)
+  const typed = foldDigits((event.target as HTMLInputElement).value).replace(/[^\d]/g, '')
+  const pixels = Number(typed)
   if (pixels > 0) {
-    draft.setTypedDimension({ kind: 'height', pixels })
+    draft.setTypedDimension({ kind, pixels })
   }
 }
 </script>
@@ -139,7 +136,8 @@ function onHeightInput(event: Event): void {
           :value="outputSize?.width ?? ''"
           :aria-label="t('edit.toolbar.widthLabel')"
           data-testid="edit-width-field"
-          @input="onWidthInput"
+          @input="onDimensionInput('width', $event)"
+          @compositionend="onDimensionInput('width', $event)"
         />
       </label>
       <label class="field">
@@ -152,7 +150,8 @@ function onHeightInput(event: Event): void {
           :value="outputSize?.height ?? ''"
           :aria-label="t('edit.toolbar.heightLabel')"
           data-testid="edit-height-field"
-          @input="onHeightInput"
+          @input="onDimensionInput('height', $event)"
+          @compositionend="onDimensionInput('height', $event)"
         />
       </label>
     </div>

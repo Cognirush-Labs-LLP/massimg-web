@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { formatUiSize } from '@/domain/sizes'
 import type { RejectionEntry } from '@/domain/rejection'
+import { formatSize } from '@/i18n/numbers'
 import { describeRejection } from './rejectionText'
 
 function entry(
@@ -49,8 +49,8 @@ describe('describeRejection', () => {
     const actualBytes = 200 * 1024 * 1024
     const capBytes = 100 * 1024 * 1024
     const text = describeRejection(entry({ kind: 'file-too-large', actualBytes, capBytes }))
-    expect(text).toContain(formatUiSize(actualBytes))
-    expect(text).toContain(formatUiSize(capBytes))
+    expect(text).toContain(formatSize(actualBytes))
+    expect(text).toContain(formatSize(capBytes))
   })
 
   it('states the dimensions, the megapixels and the cap for an over-size image, and names the desktop app', () => {

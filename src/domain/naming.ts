@@ -76,6 +76,15 @@ function splitCandidate(input: NamingInput): OutputCandidate {
   return { directory, baseName, extension: outputExtension(input, originalExtension) }
 }
 
+/**
+ * What two names are compared by. Windows and macOS treat `Foto.jpg` and `foto.jpg` as one file, and
+ * macOS also the two ways of storing "é", so compared as plain text such a pair would lose one file
+ * when the ZIP is extracted. Written names keep their own spelling.
+ */
+function collisionKey(name: string): string {
+  return name.normalize('NFC').toLowerCase()
+}
+
 /** First available `name`, `name-1`, `name-2`, ... within one collision scope (R-X22, R-X53). */
 function dedupeInScope(taken: Set<string>, candidate: OutputCandidate): string {
   const { baseName, extension } = candidate
@@ -83,12 +92,12 @@ function dedupeInScope(taken: Set<string>, candidate: OutputCandidate): string {
   let outputName = `${baseName}${extension}`
   let suffix = 1
 
-  while (taken.has(outputName)) {
+  while (taken.has(collisionKey(outputName))) {
     outputName = `${baseName}-${suffix}${extension}`
     suffix += 1
   }
 
-  taken.add(outputName)
+  taken.add(collisionKey(outputName))
   return outputName
 }
 
@@ -107,7 +116,7 @@ function resolveNames(
 
   return inputs.map((input) => {
     const candidate = splitCandidate(input)
-    const key = scopeKey(candidate)
+    const key = collisionKey(scopeKey(candidate))
     const taken = namesByScope.get(key) ?? new Set<string>()
 
     namesByScope.set(key, taken)

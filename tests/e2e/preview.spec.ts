@@ -286,7 +286,11 @@ test('encodes on entry and shows the measured size of what it rendered (R-P1, R-
     async ({ url, sizesPath }) => {
       const { formatUiSize } = await import(/* @vite-ignore */ sizesPath)
       const blob = await (await fetch(url)).blob()
-      return { formatted: formatUiSize(blob.size) as string, size: blob.size, type: blob.type }
+      return {
+        formatted: formatUiSize(blob.size, 'en') as string,
+        size: blob.size,
+        type: blob.type,
+      }
     },
     { url: source!, sizesPath: SIZES_MODULE_PATH },
   )

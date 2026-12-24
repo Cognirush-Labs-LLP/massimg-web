@@ -5,8 +5,10 @@
 // locally except the Size field's own display state (see below).
 import { computed, ref } from 'vue'
 import { storeToRefs } from 'pinia'
+import { decimalMark } from '@/i18n/numbers'
 import { t } from '@/i18n/t'
 import { sizeTargetDisabledReason } from '@/domain/format'
+import { cleanDecimal, parseDecimal } from '@/domain/numberInput'
 import { BYTES_PER_UNIT } from '@/domain/sizes'
 import { useSettingsStore } from '@/stores/settings'
 
@@ -32,12 +34,19 @@ const { quality, format } = storeToRefs(settings)
 
 // The store only ever holds `targetBytes` (Technical Design §3.2's ResolvedSettings shape), which
 // can't be split back into a unique value+unit pair (500000 bytes is both "500 KB" and "0.5 MB").
-// These two refs are the field's own display state, independent of the store, so toggling KB/MB
+// These refs are the field's own display state, independent of the store, so toggling KB/MB
 // back and forth never drifts the displayed number through repeated byte<->unit conversions.
 const sizeValue = ref(
   quality.value.kind === 'size' ? quality.value.targetBytes / BYTES_PER_KB : DEFAULT_SIZE_VALUE,
 )
+// The field is bound to its text, not to `sizeValue`: Vue writes the bound value back on every render,
+// and a number has no way to say "1.", so typing "1.5" would lose the point and give 15.
+const sizeText = ref(textFor(sizeValue.value))
 const sizeUnit = ref<SizeUnit>(DEFAULT_SIZE_UNIT)
+
+function textFor(value: number): string {
+  return String(value).replace('.', decimalMark())
+}
 
 function bytesFor(value: number, unit: SizeUnit): number {
   return Math.round(value * (unit === 'KB' ? BYTES_PER_KB : BYTES_PER_MB))
@@ -73,6 +82,7 @@ function selectSizeTarget(): void {
   // The field may have been left empty before switching to Quality and back.
   if (usableTargetBytes(sizeValue.value, sizeUnit.value) === null) {
     sizeValue.value = DEFAULT_SIZE_VALUE
+    sizeText.value = textFor(DEFAULT_SIZE_VALUE)
   }
   settings.quality = { kind: 'size', targetBytes: bytesFor(sizeValue.value, sizeUnit.value) }
 }
@@ -87,13 +97,15 @@ function setQualityChip(value: number): void {
 }
 
 function onSizeFieldInput(event: Event): void {
+  // Rewriting the field would break off an input method's composition; compositionend follows.
+  if ((event as InputEvent).isComposing) {
+    return
+  }
   const target = event.target as HTMLInputElement
-  const [whole = '', ...fraction] = target.value.replace(/[^\d.]/g, '').split('.')
-  // Only the first decimal point counts; Number('1.2.3') would be NaN.
-  const sanitized = fraction.length > 0 ? `${whole}.${fraction.join('')}` : whole
-  target.value = sanitized
-  const parsed = sanitized === '' ? 0 : Number(sanitized)
-  const value = Number.isFinite(parsed) ? parsed : 0
+  const mark = decimalMark()
+  const value = parseDecimal(target.value, mark)
+  sizeText.value = cleanDecimal(target.value, mark)
+  target.value = sizeText.value
   sizeValue.value = value
   const bytes = usableTargetBytes(value, sizeUnit.value)
   if (bytes !== null) {
@@ -172,11 +184,12 @@ function setUnit(unit: SizeUnit): void {
       <input
         type="text"
         inputmode="decimal"
-        :value="sizeValue"
+        :value="sizeText"
         :aria-label="t('panel.quality.sizeFieldLabel')"
         class="size-field"
         data-testid="quality-size-field"
         @input="onSizeFieldInput"
+        @compositionend="onSizeFieldInput"
       />
       <div
         class="unit-toggle"

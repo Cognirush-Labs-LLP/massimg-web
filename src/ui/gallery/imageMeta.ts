@@ -2,7 +2,7 @@
 // two view modes can't silently drift apart on badge order or the pending/error dimension text
 // (docs/ui-design.md §7: "Same badge set and order as grid tiles").
 import { t, type MessageKey } from '@/i18n/t'
-import { formatUiSize } from '@/domain/sizes'
+import { formatSize } from '@/i18n/numbers'
 import type { AnimationOutcome } from '@/domain/job'
 import type { ImageRecord } from '@/domain/types'
 import { dimensionErrors } from './ingest'
@@ -57,6 +57,6 @@ export function dimensionTextFor(image: ImageRecord): string {
 export function metaTextFor(image: ImageRecord): string {
   return t('gallery.tile.meta', {
     dimensions: dimensionTextFor(image),
-    size: formatUiSize(image.sizeBytes),
+    size: formatSize(image.sizeBytes),
   })
 }

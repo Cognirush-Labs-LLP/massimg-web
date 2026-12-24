@@ -5,13 +5,9 @@
 // actual value and the cap where one exists, and states what to do next — never "something went
 // wrong". `file-too-large` and `heic-decoder-unavailable` also name the desktop application,
 // since both are hard browser/memory limits rather than a product choice (R-I21).
-import { formatUiSize } from '@/domain/sizes'
 import type { RejectionEntry } from '@/domain/rejection'
+import { formatMegapixels, formatSize } from '@/i18n/numbers'
 import { t } from '@/i18n/t'
-
-function formatMegapixels(pixels: number): string {
-  return new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 }).format(pixels / 1_000_000)
-}
 
 export function describeRejection(entry: RejectionEntry): string {
   const reason = entry.reason
@@ -40,8 +36,8 @@ export function describeRejection(entry: RejectionEntry): string {
     case 'file-too-large':
       return t('rejection.reason.fileTooLarge', {
         name: entry.name ?? '',
-        actual: formatUiSize(reason.actualBytes),
-        cap: formatUiSize(reason.capBytes),
+        actual: formatSize(reason.actualBytes),
+        cap: formatSize(reason.capBytes),
       })
     case 'image-too-large':
       return t('rejection.reason.imageTooLarge', {

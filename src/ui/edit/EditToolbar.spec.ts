@@ -43,6 +43,16 @@ describe('EditToolbar', () => {
     ).toBe('400')
   })
 
+  it('typing full-width digits sets the output width', async () => {
+    seedAndInit()
+    const wrapper = mount(EditToolbar)
+    const field = wrapper.get<HTMLInputElement>('[data-testid="edit-width-field"]')
+
+    await field.setValue('２００')
+
+    expect(field.element.value).toBe('200')
+  })
+
   it('the zoom slider reads and drives the draft store zoom (R-C7)', async () => {
     seedAndInit()
     const wrapper = mount(EditToolbar)

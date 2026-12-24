@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import SidePanelQuality from './SidePanelQuality.vue'
@@ -6,6 +6,10 @@ import { useSettingsStore } from '@/stores/settings'
 
 beforeEach(() => {
   setActivePinia(createPinia())
+})
+
+afterEach(() => {
+  vi.restoreAllMocks()
 })
 
 describe('SidePanelQuality', () => {
@@ -93,6 +97,44 @@ describe('SidePanelQuality', () => {
 
     expect(field.element.value).toBe('1.23')
     expect(useSettingsStore().quality).toEqual({ kind: 'size', targetBytes: 1230 })
+  })
+
+  it('keeps a decimal mark typed one key at a time', async () => {
+    const wrapper = mount(SidePanelQuality)
+    await wrapper.find('[data-testid="quality-target-size"]').trigger('click')
+    const field = wrapper.find<HTMLInputElement>('[data-testid="quality-size-field"]')
+
+    await field.setValue('1')
+    await field.setValue('1.')
+    expect(field.element.value).toBe('1.')
+    await field.setValue('1.5')
+
+    expect(useSettingsStore().quality).toEqual({ kind: 'size', targetBytes: 1500 })
+  })
+
+  it('accepts a comma as the decimal mark', async () => {
+    const wrapper = mount(SidePanelQuality)
+    await wrapper.find('[data-testid="quality-target-size"]').trigger('click')
+    await wrapper.find('[data-testid="quality-unit-mb"]').trigger('click')
+    const field = wrapper.find<HTMLInputElement>('[data-testid="quality-size-field"]')
+
+    await field.setValue('0,5')
+
+    expect(field.element.value).toBe('0,5')
+    expect(useSettingsStore().quality).toEqual({ kind: 'size', targetBytes: 500_000 })
+  })
+
+  it("shows a stored target with the interface language's decimal mark", () => {
+    // No published language writes a decimal comma yet, so the answer of `Intl` is replaced.
+    vi.spyOn(Intl.NumberFormat.prototype, 'formatToParts').mockReturnValue([
+      { type: 'decimal', value: ',' },
+    ])
+    useSettingsStore().quality = { kind: 'size', targetBytes: 1500 }
+    const wrapper = mount(SidePanelQuality)
+
+    expect(wrapper.find<HTMLInputElement>('[data-testid="quality-size-field"]').element.value).toBe(
+      '1,5',
+    )
   })
 
   it('changing the unit with an empty field keeps the last valid target', async () => {
