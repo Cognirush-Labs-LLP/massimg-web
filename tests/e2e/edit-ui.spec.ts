@@ -265,6 +265,68 @@ test('at 100% zoom, dragging to the image corner snaps flush and never needs a b
   await expect(page.getByTestId('edit-background-row')).toHaveCount(0)
 })
 
+// Typed one key at a time in a real browser: the first digit alone is below the minimum size, and
+// applying it used to turn 300 into 1600.
+test('a typed width or height is applied on Enter, Tab or Apply, not on every key', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await seedOne(page)
+  await expect(page.getByTestId('preview-image')).toBeVisible()
+  await openEdit(page)
+  const width = page.getByTestId('edit-width-field')
+  const height = page.getByTestId('edit-height-field')
+
+  await width.selectText()
+  await width.pressSequentially('300')
+  await expect(width).toHaveValue('300')
+  await width.press('Enter')
+  expect(await stageMode(page)).toBe('edit')
+  expect(await draftGeometry(page)).toMatchObject({ output: { size: { width: 300 } } })
+
+  // Tab selects the next field, so its number is replaced even when a locked ratio just changed it.
+  await page.getByTestId('edit-ratio-1:1').click()
+  await width.selectText()
+  await width.pressSequentially('200')
+  await width.press('Tab')
+  await expect(height).toBeFocused()
+  await expect(height).toHaveValue('200')
+  await page.keyboard.type('150')
+  await expect(height).toHaveValue('150')
+
+  await page.getByTestId('edit-apply').click()
+  await expect(page.getByTestId('preview-root')).toBeVisible()
+  await openEdit(page)
+  expect(await draftGeometry(page)).toMatchObject({ output: { size: { width: 150, height: 150 } } })
+})
+
+test('a typed width survives a window resize, and dragging the crop right after typing', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await seedOne(page)
+  await expect(page.getByTestId('preview-image')).toBeVisible()
+  await openEdit(page)
+  const width = page.getByTestId('edit-width-field')
+
+  await width.selectText()
+  await width.pressSequentially('30')
+  await page.setViewportSize({ width: 1180, height: 700 })
+  await page.waitForTimeout(300) // the frame measures itself again
+  await width.pressSequentially('0')
+  await expect(width).toHaveValue('300')
+
+  const box = (await page.getByTestId('edit-frame-rect').boundingBox())!
+  const center = { x: box.x + box.width / 2, y: box.y + box.height / 2 }
+  await page.mouse.move(center.x, center.y)
+  await page.mouse.down()
+  await page.mouse.move(center.x + 40, center.y, { steps: 5 })
+  await page.mouse.up()
+
+  await expect(width).toHaveValue('300')
+  expect(await draftGeometry(page)).toMatchObject({ output: { size: { width: 300 } } })
+})
+
 test('Apply stores the crop, Preview reflects it, and re-opening Edit restores every value', async ({
   page,
 }) => {

@@ -36,8 +36,10 @@ Things that look removable but are not:
 
 - The size field is bound to its text, not to the number. Vue writes the bound value back on every
   render, and a number cannot say `1.`, so typing `1.5` used to give 15.
-- The fields wait for `compositionend`. Rewriting a field while a Japanese or Chinese input method is
-  still composing breaks off what the person is typing.
+- The size field and the batch pixel fields wait for `compositionend`. Rewriting a field while a
+  Japanese or Chinese input method is still composing breaks off what the person is typing.
+- The Edit width and height fields apply a number only on Enter or on leaving the field. Applied on
+  every key, the `3` of `300` became the minimum of 16, and the result was 1600.
 
 ## File names
 

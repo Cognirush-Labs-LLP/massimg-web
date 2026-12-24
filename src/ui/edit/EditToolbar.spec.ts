@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { nextTick } from 'vue'
 import { createPinia, setActivePinia } from 'pinia'
 import type { PixelSize } from '@/domain/edit'
 import type { ImageRecord } from '@/domain/types'
@@ -51,6 +52,34 @@ describe('EditToolbar', () => {
     await field.setValue('２００')
 
     expect(field.element.value).toBe('200')
+    expect(useEditDraftStore().geometry).toMatchObject({ output: { size: { width: 200 } } })
+  })
+
+  it('leaves the crop alone until the typed number is finished', async () => {
+    seedAndInit()
+    const wrapper = mount(EditToolbar)
+    const field = wrapper.get<HTMLInputElement>('[data-testid="edit-width-field"]')
+
+    // `setValue` would also send `change`, which is what finishes the entry.
+    field.element.value = '3'
+    await field.trigger('input')
+    expect(useEditDraftStore().geometry).toMatchObject({ output: { size: { width: 800 } } })
+
+    // A redraw meanwhile, here from the zoom, must not replace the text.
+    useEditDraftStore().setZoom(2)
+    await nextTick()
+    expect(field.element.value).toBe('3')
+  })
+
+  it.each(['', 'abc', '99999'])('shows the real width again after %j is entered', async (typed) => {
+    seedAndInit()
+    const wrapper = mount(EditToolbar)
+    const field = wrapper.get<HTMLInputElement>('[data-testid="edit-width-field"]')
+
+    await field.setValue(typed)
+
+    expect(field.element.value).toBe('800')
+    expect(useEditDraftStore().geometry).toMatchObject({ output: { size: { width: 800 } } })
   })
 
   it('the zoom slider reads and drives the draft store zoom (R-C7)', async () => {

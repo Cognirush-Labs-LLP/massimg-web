@@ -374,7 +374,7 @@ Zooming in raises `drawScale`, so the same rectangle covers fewer source pixels 
 
 The last row is R-C9: output 8000×6000 containing the 4000×3000 source centred, with background fill around it. Larger than the input, and correct.
 
-**Typed dimensions.** When the user types `outW`, the rectangle is resized to `rw = outW × drawScale`, clamped to the frame and to the minimum size. With a ratio locked, `rh` follows and `outH` is derived.
+**Typed dimensions.** When the user enters `outW` (the field's `change` event: Enter, or leaving the field), the rectangle is resized to `rw = outW × drawScale`, clamped to the frame and to the minimum size. With a ratio locked, `rh` follows and `outH` is derived.
 
 **Spill detection.** The image occupies, in frame coordinates, a rectangle of `Ws × drawScale` by `Hs × drawScale` centred in the frame. Spill exists when the crop rectangle is not fully contained in it. That test drives whether the background row appears at all.
 

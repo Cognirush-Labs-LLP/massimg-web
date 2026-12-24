@@ -231,10 +231,21 @@ interface ResizeDrag {
 const moveDrag = ref<MoveDrag | null>(null)
 const resizeDrag = ref<ResizeDrag | null>(null)
 
+/**
+ * A width or height still being typed is applied when its field loses focus, which the browser does
+ * only after `pointerdown`. Done first, so that the drag starts from the size the user typed.
+ */
+function finishTyping(): void {
+  if (document.activeElement instanceof HTMLInputElement) {
+    document.activeElement.blur()
+  }
+}
+
 function onRectPointerDown(event: PointerEvent): void {
   if (moveDrag.value !== null || resizeDrag.value !== null) {
     return
   }
+  finishTyping()
   ;(event.currentTarget as HTMLElement).setPointerCapture(event.pointerId)
   draft.setDragging(true)
   moveDrag.value = {
@@ -318,6 +329,7 @@ function onHandlePointerDown(corner: Corner, event: PointerEvent): void {
   if (moveDrag.value !== null || resizeDrag.value !== null) {
     return
   }
+  finishTyping()
   ;(event.currentTarget as HTMLElement).setPointerCapture(event.pointerId)
   draft.setDragging(true)
   resizeDrag.value = {

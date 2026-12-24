@@ -249,7 +249,7 @@ Entered from Preview. Edits are per-image, always applied to the image currently
 
 **Controls**
 
-- Toolbar: output `W` and `H` px inputs (editable, typing a value resizes the crop rectangle), **Rotate left**, **Rotate right**, **Remove edit** (only when an edit already exists), **Cancel**, **Apply**.
+- Toolbar: output `W` and `H` px inputs (editable; a typed value resizes the crop rectangle when the user presses Enter or leaves the field, not on every key), **Rotate left**, **Rotate right**, **Remove edit** (only when an edit already exists), **Cancel**, **Apply**.
 - Ratio row above the frame: `Free · 1:1 · 4:5 · 16:9 · 9:16`. Selecting a ratio locks the crop rectangle's proportions for dragging, resizing and typed dimensions.
 - Crop rectangle over the image with four corner handles, draggable to reposition and resizable from any corner. Area outside the rectangle is darkened to show what will be discarded. A live `W×H` badge sits inside the rectangle.
 - Zoom slider below the frame with a numeric readout.

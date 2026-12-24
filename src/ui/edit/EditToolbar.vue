@@ -4,7 +4,7 @@
 // StageContainer's `toolbar` slot via ToolPage.vue's STAGE_TOOLBARS map (the same arrangement
 // GalleryToolbar.vue/PreviewToolbar.vue document) — it shares no instance state with Edit.vue's
 // own component tree, only `useEditDraftStore()`.
-import { computed } from 'vue'
+import { computed, ref, useTemplateRef } from 'vue'
 import { storeToRefs } from 'pinia'
 import { t } from '@/i18n/t'
 import { foldDigits } from '@/domain/numberInput'
@@ -37,15 +37,36 @@ function onZoomReset(): void {
   draft.setZoom(1)
 }
 
-function onDimensionInput(kind: 'width' | 'height', event: Event): void {
-  // Rewriting the field would break off an input method's composition; compositionend follows.
-  if ((event as InputEvent).isComposing) {
-    return
-  }
-  const typed = foldDigits((event.target as HTMLInputElement).value).replace(/[^\d]/g, '')
-  const pixels = Number(typed)
-  if (pixels > 0) {
+type DimensionKind = 'width' | 'height'
+
+const widthField = useTemplateRef<HTMLInputElement>('widthField')
+const heightField = useTemplateRef<HTMLInputElement>('heightField')
+
+// The unfinished text of the field being typed in. Without it, any redraw (the window resized, say)
+// would put the current size back over what the user is typing.
+const typing = ref<{ kind: DimensionKind; text: string } | null>(null)
+
+function fieldText(kind: DimensionKind): string {
+  return typing.value?.kind === kind ? typing.value.text : String(outputSize.value?.[kind] ?? '')
+}
+
+function onDimensionInput(kind: DimensionKind, event: Event): void {
+  typing.value = { kind, text: (event.target as HTMLInputElement).value }
+}
+
+// On `change` (Enter, or leaving the field), not on each key: the first digit of "300" is below the
+// minimum size, so applying it would replace what the user is still typing.
+function onDimensionChange(kind: DimensionKind, event: Event): void {
+  const pixels = Number(foldDigits((event.target as HTMLInputElement).value).replace(/[^\d]/g, ''))
+  if (pixels > 0 && pixels !== outputSize.value?.[kind]) {
     draft.setTypedDimension({ kind, pixels })
+  }
+  typing.value = null
+  // Not left to Vue's redraw: in Firefox that comes after Tab has selected the next field, and
+  // changing its text then drops the selection, so typing would add to the old number.
+  if (widthField.value && heightField.value) {
+    widthField.value.value = fieldText('width')
+    heightField.value.value = fieldText('height')
   }
 }
 </script>
@@ -129,29 +150,33 @@ function onDimensionInput(kind: 'width' | 'height', event: Event): void {
       <label class="field">
         <span class="field-label">{{ t('edit.toolbar.widthLabel') }}</span>
         <input
+          ref="widthField"
           type="text"
           inputmode="numeric"
           class="field-input"
           :disabled="disabled"
-          :value="outputSize?.width ?? ''"
+          :value="fieldText('width')"
           :aria-label="t('edit.toolbar.widthLabel')"
           data-testid="edit-width-field"
           @input="onDimensionInput('width', $event)"
-          @compositionend="onDimensionInput('width', $event)"
+          @change="onDimensionChange('width', $event)"
+          @blur="typing = null"
         />
       </label>
       <label class="field">
         <span class="field-label">{{ t('edit.toolbar.heightLabel') }}</span>
         <input
+          ref="heightField"
           type="text"
           inputmode="numeric"
           class="field-input"
           :disabled="disabled"
-          :value="outputSize?.height ?? ''"
+          :value="fieldText('height')"
           :aria-label="t('edit.toolbar.heightLabel')"
           data-testid="edit-height-field"
           @input="onDimensionInput('height', $event)"
-          @compositionend="onDimensionInput('height', $event)"
+          @change="onDimensionChange('height', $event)"
+          @blur="typing = null"
         />
       </label>
     </div>
