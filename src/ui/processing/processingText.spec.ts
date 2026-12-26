@@ -30,7 +30,7 @@ describe('describeSkipReason', () => {
     }
 
     expect(describeSkipReason(reason)).toBe(
-      "Couldn't reach 1.00 MB as 800×600 PNG. Smallest possible: 1.50 MB.",
+      "Couldn't reach 1.00\u00a0MB as 800×600 PNG. Smallest possible: 1.50\u00a0MB.",
     )
   })
 })

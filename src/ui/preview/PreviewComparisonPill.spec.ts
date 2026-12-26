@@ -27,8 +27,8 @@ describe('PreviewComparisonPill', () => {
       props: { tab: 'compressed', originalBytes: 512_000, compressedBytes: 256_000 },
     })
 
-    expect(wrapper.get('[data-testid="preview-original-size"]').text()).toBe('512.00 KB')
-    expect(wrapper.get('[data-testid="preview-compressed-size"]').text()).toBe('256.00 KB')
+    expect(wrapper.get('[data-testid="preview-original-size"]').text()).toBe('512.00\u00a0KB')
+    expect(wrapper.get('[data-testid="preview-compressed-size"]').text()).toBe('256.00\u00a0KB')
     expect(wrapper.get('[data-testid="preview-size-change"]').text()).toBe('50% ↓')
   })
 
@@ -39,8 +39,8 @@ describe('PreviewComparisonPill', () => {
     })
     await nextTick()
 
-    expect(wrapper.get('[data-testid="preview-original-size"]').text()).toBe('168.6 KB')
-    expect(wrapper.get('[data-testid="preview-compressed-size"]').text()).toBe('74.5 KB')
+    expect(wrapper.get('[data-testid="preview-original-size"]').text()).toBe('168.6\u00a0KB')
+    expect(wrapper.get('[data-testid="preview-compressed-size"]').text()).toBe('74.5\u00a0KB')
   })
 
   it('renders nothing at all while no measured result exists (R-P4)', () => {

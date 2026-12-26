@@ -304,6 +304,7 @@ function setUnit(unit: SizeUnit): void {
 
 .chip-row {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
@@ -333,6 +334,7 @@ function setUnit(unit: SizeUnit): void {
 
 .size-field {
   flex: 1;
+  min-inline-size: 0;
   min-block-size: 36px;
   padding-inline: 10px;
   background: var(--color-surface-control);

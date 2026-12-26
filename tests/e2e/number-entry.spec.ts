@@ -41,6 +41,6 @@ test('sizes follow the interface language, not the browser', async ({ page }) =>
       const { formatSize } = await import(/* @vite-ignore */ modulePath)
       return formatSize(12_334_000) as string
     }, NUMBERS_MODULE_PATH)
-    expect(size).toBe('12.33 MB')
+    expect(size).toBe('12.33\u00a0MB')
   }
 })

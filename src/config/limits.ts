@@ -156,7 +156,7 @@ export const runtimeLimits: RuntimeLimits = {
   mobileWorkers: 1,
   reservedCores: 1,
   jobTimeoutMs: null,
-  maximumFileBytes: 100 * 1024 * 1024,
+  maximumFileBytes: 100_000_000,
   maximumBatchFiles: 500,
   maximumTraversalDepth: 32,
   maximumTraversalFiles: 2000,

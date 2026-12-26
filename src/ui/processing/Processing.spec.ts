@@ -415,8 +415,8 @@ describe('Processing view (T38)', () => {
       const wrapper = await mountProcessing()
 
       const rejected = wrapper.get('[data-testid="processing-quota-rejected"]')
-      expect(rejected.text()).toContain('50.00 MB')
-      expect(rejected.text()).toContain('10.00 MB')
+      expect(rejected.text()).toContain('50.00\u00a0MB')
+      expect(rejected.text()).toContain('10.00\u00a0MB')
       expect(wrapper.find('[data-testid="processing-counter"]').exists()).toBe(false)
       expect(wrapper.find('[data-testid="processing-cancel"]').exists()).toBe(false)
       expect(wrapper.get('[data-testid="processing-back"]').text()).toBe('Back to images')

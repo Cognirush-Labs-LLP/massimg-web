@@ -95,6 +95,14 @@ const html = computed(() =>
   font-weight: var(--font-weight-heading);
 }
 
+/* Long words, such as Russian ones, otherwise make a table wider than a small phone. */
+@media (max-width: 359.98px) {
+  .content-page th,
+  .content-page td {
+    padding-inline: 0.3em;
+  }
+}
+
 /* Each FAQ entry is one <p> (bold question, soft line break, plain answer) rather than two
    paragraphs — extractFaqEntries.ts's token walk requires that shape to pull question/answer
    pairs out for JSON-LD. `display: block` on the leading <strong> gives the question its own

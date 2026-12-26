@@ -31,6 +31,16 @@ describe('openingScript', () => {
     expect(openedAt('/', {})).toBeNull()
   })
 
+  it('opens Russian in any country, and not for other languages in Cyrillic', () => {
+    for (const tag of ['ru', 'ru-RU', 'ru-KZ']) {
+      expect(openedAt('/faq', { languages: [tag] }), tag).toBe('/ru/faq')
+    }
+    for (const tag of ['uk', 'be', 'kk']) {
+      expect(openedAt('/faq', { languages: [tag] }), tag).toBeNull()
+    }
+    expect(openedAt('/', { languages: ['uk', 'ru'] })).toBe('/ru/')
+  })
+
   it('opens Simplified Chinese for the browsers that ask for it, and not for Traditional', () => {
     for (const tag of ['zh', 'zh-CN', 'zh-SG', 'zh-Hans', 'zh-Hans-CN', 'ZH-cn']) {
       expect(openedAt('/faq', { languages: [tag] }), tag).toBe('/zh-Hans/faq')

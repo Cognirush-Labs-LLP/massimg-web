@@ -84,8 +84,8 @@ content/
   en/                  public site pages — FAQ, Privacy, Terms, Desktop — one markdown
                         file per page; English is the fallback for any locale with no
                         file (docs/technical-design.md §12.4)
-  ja/, zh-Hans/         Japanese and Simplified Chinese FAQ and Desktop page; Privacy and Terms are
-                        English on purpose (docs/lang/README.md)
+  ja/, zh-Hans/, ru/    Japanese, Simplified Chinese and Russian FAQ and Desktop page; Privacy and
+                        Terms are English on purpose (docs/lang/README.md)
 docs/
   functional-design.md
   technical-design.md

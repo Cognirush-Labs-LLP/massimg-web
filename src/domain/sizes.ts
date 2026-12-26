@@ -4,25 +4,34 @@ const SIZE_UNITS = ['B', 'KB', 'MB', 'GB', 'TB'] as const
 interface ScaledSize {
   value: number
   unit: (typeof SIZE_UNITS)[number]
+  fractionDigits: number
 }
 
-function scaleBytes(bytes: number): ScaledSize {
+function scaleBytes(bytes: number, fractionDigits: number): ScaledSize {
   let value = bytes
   let unitIndex = 0
 
-  while (value >= BYTES_PER_UNIT && unitIndex < SIZE_UNITS.length - 1) {
+  // Compares the rounded value, so that 999,999 bytes is "1.00 MB" and not "1000.00 KB".
+  while (
+    Number(value.toFixed(fractionDigits)) >= BYTES_PER_UNIT &&
+    unitIndex < SIZE_UNITS.length - 1
+  ) {
     value /= BYTES_PER_UNIT
     unitIndex += 1
   }
 
-  return { value, unit: SIZE_UNITS[unitIndex]! }
+  return {
+    value,
+    unit: SIZE_UNITS[unitIndex]!,
+    fractionDigits: unitIndex === 0 ? 0 : fractionDigits,
+  }
 }
 
 /** Formats a size for the English, machine-readable report. */
 export function formatReportSize(bytes: number): string {
-  const { value, unit } = scaleBytes(bytes)
+  const { value, unit, fractionDigits } = scaleBytes(bytes, 2)
 
-  return `${value.toFixed(2)} ${unit}`
+  return `${value.toFixed(fractionDigits)} ${unit}`
 }
 
 /**
@@ -66,17 +75,19 @@ export function describeSizeComparison(inputBytes: number, outputBytes: number):
  *
  * `fractionDigits` defaults to 2; the Preview comparison pill passes 1 below the side-panel
  * breakpoint to keep the figures from crowding the narrow toolbar.
+ *
+ * The space before the unit is non-breaking, so that a line never ends between the two.
  */
 export function formatUiSize(
   bytes: number,
   locales: Intl.LocalesArgument,
   fractionDigits = 2,
 ): string {
-  const { value, unit } = scaleBytes(bytes)
+  const { value, unit, fractionDigits: digits } = scaleBytes(bytes, fractionDigits)
   const formattedValue = new Intl.NumberFormat(locales, {
-    minimumFractionDigits: fractionDigits,
-    maximumFractionDigits: fractionDigits,
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
   }).format(value)
 
-  return `${formattedValue} ${unit}`
+  return `${formattedValue}\u00a0${unit}`
 }

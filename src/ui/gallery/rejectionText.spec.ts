@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { runtimeLimits } from '@/config/limits'
 import type { RejectionEntry } from '@/domain/rejection'
 import { formatSize } from '@/i18n/numbers'
 import { describeRejection } from './rejectionText'
@@ -47,10 +48,11 @@ describe('describeRejection', () => {
 
   it('states the actual value and the cap for file-too-large (R-I20)', () => {
     const actualBytes = 200 * 1024 * 1024
-    const capBytes = 100 * 1024 * 1024
+    const capBytes = runtimeLimits.maximumFileBytes
     const text = describeRejection(entry({ kind: 'file-too-large', actualBytes, capBytes }))
     expect(text).toContain(formatSize(actualBytes))
-    expect(text).toContain(formatSize(capBytes))
+    // The FAQ states the same limit.
+    expect(text).toContain('100.00\u00a0MB limit')
   })
 
   it('states the dimensions, the megapixels and the cap for an over-size image, and names the desktop app', () => {

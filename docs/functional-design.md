@@ -483,7 +483,7 @@ Each value is tagged. **Measured** is a number taken on real hardware. **Derived
 | Limit | Desktop | Mobile | Basis | Behaviour on breach |
 | --- | --- | --- | --- | --- |
 | Files per batch | 500 | 500 | Estimated: files are lazy handles and output streams to disk, so memory does not bind; no scale run yet | Excess files rejected, count stated |
-| Single file size | 100 MiB | 100 MiB | Estimated: bounds only the source copy; pixels are the real constraint | File rejected with its size and the cap |
+| Single file size | 100 MB | 100 MB | Estimated: bounds only the source copy; pixels are the real constraint | File rejected with its size and the cap |
 | Single image pixels | 67.1 MP | 52.4 MP | Derived from a 1 GiB (desktop) or 800 MiB (mobile) pixel-cache budget at 16 bytes per pixel; the budget is measured on desktop and on one Android phone, and **estimated** for iPhone (needs iPhone) | File rejected with its dimensions and the cap |
 | Animated frame count | 500 | 500 | Estimated: bounds time, not memory | File rejected |
 | Animated total pixels (frames x width x height) | 44.7 M | 35.0 M | Derived at 24 bytes per frame-pixel from the same budget (C7); mobile **estimated** | File rejected |
@@ -574,7 +574,7 @@ A WASM encode cannot be interrupted once it has started. Cancellation therefore 
 
 **Format.** YAML, with a `.txt` extension so that it opens in any text editor without a program association. It must read naturally to a person and parse cleanly to a program.
 
-- R-X32 Sizes are human-readable and rounded to two decimal places, using 1024 bytes to the kilobyte: `12.33 MB`, not `12.332332 MB` and not `12931283`.
+- R-X32 Sizes are human-readable and rounded to two decimal places, using 1000 bytes to the kilobyte: `12.33 MB`, not `12.332332 MB` and not `12332332`. Sizes under 1 KB are whole bytes: `505 B`.
 - R-X33 The run summary additionally carries exact byte counts for total input, total output and total saved, so the arithmetic can be checked. Per-file entries do not repeat them.
 - R-X34 The report lists: the run summary, settings used, files that failed with the reason, files skipped because the format is an image we cannot handle or because R-Q3's size ceiling was unreachable, and every success that carried a caveat. An R-Q3 skipped reason is structured and contains target bytes, best achieved bytes, effective format and requested output dimensions.
 - R-X46 A caveat is anything the user did not explicitly ask for and would not expect. The set is fixed, not open to judgement at implementation time:

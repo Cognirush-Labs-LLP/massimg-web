@@ -228,7 +228,7 @@ describe('Preview', () => {
     runs[0]?.settle(completed(256_000, 'a'))
     await flushPromises()
 
-    expect(wrapper.get('[data-testid="preview-compressed-size"]').text()).toBe('256.00 KB')
+    expect(wrapper.get('[data-testid="preview-compressed-size"]').text()).toBe('256.00\u00a0KB')
     expect(wrapper.get('[data-testid="preview-size-change"]').text()).toBe('50% ↓')
   })
 
@@ -529,7 +529,7 @@ describe('Preview', () => {
     await flushPromises()
 
     expect(wrapper.get('[data-testid="preview-size-unreachable"]').text()).toContain(
-      'Smallest possible at these settings: 1.50 KB',
+      'Smallest possible at these settings: 1.50\u00a0KB',
     )
     expect(wrapper.find('[data-testid="preview-recovery-loading"]').exists()).toBe(true)
     expect(

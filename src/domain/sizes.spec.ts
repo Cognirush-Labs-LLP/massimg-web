@@ -7,9 +7,11 @@ describe('size formatting', () => {
   })
 
   it.each([
-    [0, '0.00 B'],
-    [999, '999.00 B'],
+    [0, '0 B'],
+    [999, '999 B'],
     [1000, '1.00 KB'],
+    [999_994, '999.99 KB'],
+    [999_999, '1.00 MB'],
     [12.334 * 1000 ** 2, '12.33 MB'],
     [12.336 * 1000 ** 2, '12.34 MB'],
     [2.5 * 1000 ** 3, '2.50 GB'],
@@ -36,9 +38,9 @@ describe('size formatting', () => {
     }
 
     expect(uiOutputs).toEqual({
-      'en-US': '12.33 MB',
-      'de-DE': '12,33 MB',
-      'hi-IN': '12.33 MB',
+      'en-US': '12.33\u00a0MB',
+      'de-DE': '12,33\u00a0MB',
+      'hi-IN': '12.33\u00a0MB',
     })
     expect(new Set(Object.values(uiOutputs)).size).toBeGreaterThan(1)
   })
@@ -50,8 +52,15 @@ describe('size formatting', () => {
   it('rounds to a requested fraction-digit count instead of the default 2', () => {
     const bytes = 12.336 * 1000 ** 2
 
-    expect(formatUiSize(bytes, 'en-US', 1)).toBe('12.3 MB')
-    expect(formatUiSize(bytes, 'en-US', 0)).toBe('12 MB')
+    expect(formatUiSize(bytes, 'en-US', 1)).toBe('12.3\u00a0MB')
+    expect(formatUiSize(bytes, 'en-US', 0)).toBe('12\u00a0MB')
+  })
+
+  it('moves to the next unit when rounding reaches it, and shows whole bytes', () => {
+    expect(formatUiSize(999_999, 'en-US')).toBe('1.00\u00a0MB')
+    expect(formatUiSize(999_960, 'en-US')).toBe('999.96\u00a0KB')
+    expect(formatUiSize(999_960, 'en-US', 1)).toBe('1.0\u00a0MB')
+    expect(formatUiSize(505, 'en-US')).toBe('505\u00a0B')
   })
 })
 

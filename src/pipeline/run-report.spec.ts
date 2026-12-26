@@ -119,8 +119,7 @@ describe('buildRunReportEntry', () => {
       { file: 'holiday/logo.psd', reason: 'Photoshop documents are not supported' },
       {
         file: 'holiday/huge.jpg',
-        reason:
-          'Size target not reached; target 100.00 B, smallest achieved 150.00 B, 400×300 JPEG',
+        reason: 'Size target not reached; target 100 B, smallest achieved 150 B, 400×300 JPEG',
       },
     ])
     expect(report.Notes).toEqual([

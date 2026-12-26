@@ -16,7 +16,7 @@ No. It runs in your browser, with no sign-up, no login and no history saved betw
 Yes. The [desktop app](/desktop) is for very large batches or very large files, without the limits a browser has. This web tool works well on its own for everyday use.
 
 **Can I change the language?**
-Yes. The app is available in English, Japanese and Simplified Chinese. It opens in your browser's language if that's one of them, and otherwise in English. To change it, use the **Language** menu under **Additional options**, or at the bottom of pages like this one. Your browser remembers your choice.
+Yes. The app is available in English, Japanese, Simplified Chinese and Russian. It opens in your browser's language if that's one of them, and otherwise in English. To change it, use the **Language** menu under **Additional options**, or at the bottom of pages like this one. Your browser remembers your choice.
 
 ## 2. Privacy
 
@@ -178,7 +178,7 @@ A few well-known open-source image libraries do the actual opening, compressing 
 ## 10. Contributing & contact
 
 **Can I help translate the app into my language?**
-Yes, we'd welcome that. The app is in English, Japanese and Simplified Chinese for now. Open a pull request on [GitHub]({{sourceUrl}}), or email [{{supportEmail}}](mailto:{{supportEmail}}) to tell us which language you'd like to help with.
+Yes, we'd welcome that. The app is in English, Japanese, Simplified Chinese and Russian for now. Open a pull request on [GitHub]({{sourceUrl}}), or email [{{supportEmail}}](mailto:{{supportEmail}}) to tell us which language you'd like to help with.
 
 **Can I contribute to the software itself, for example a bug fix or support for a newer image format?**
 Yes. Open a pull request on [GitHub]({{sourceUrl}}), or email [{{supportEmail}}](mailto:{{supportEmail}}) first if you'd like to talk the idea through.

@@ -95,7 +95,7 @@ describe('SidePanelAdditional', () => {
     expect(last.textContent).toContain('Language')
     expect(
       [...last.querySelectorAll('option')].map((option) => option.textContent?.trim()),
-    ).toEqual(['English', '日本語', '简体中文'])
+    ).toEqual(['English', '日本語', '简体中文', 'Русский'])
     expect(last.querySelector('select')!.value).toBe('en')
   })
 })

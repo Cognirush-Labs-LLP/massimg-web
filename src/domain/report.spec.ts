@@ -138,7 +138,7 @@ describe('report model and YAML serialization', () => {
     })
 
     expect(load(serializeReport(report))).toEqual(report)
-    expect(report.Summary.Saved).toBe('0.00 B (0.0%)')
+    expect(report.Summary.Saved).toBe('0 B (0.0%)')
   })
 
   it('writes the Hide faces setting only when it was on, and round-trips it', () => {
@@ -185,14 +185,13 @@ describe('report model and YAML serialization', () => {
     expect(report.Notes).toEqual([
       {
         file: 'holiday/larger.jpg',
-        note: 'Output larger than input; input 100.00 B, output 120.00 B',
+        note: 'Output larger than input; input 100 B, output 120 B',
       },
     ])
     expect(report.Skipped).toEqual([
       {
         file: 'holiday/target.jpg',
-        reason:
-          'Size target not reached; target 100.00 B, smallest achieved 150.00 B, 400×300 JPEG',
+        reason: 'Size target not reached; target 100 B, smallest achieved 150 B, 400×300 JPEG',
       },
     ])
   })
@@ -206,7 +205,7 @@ describe('the closed R-X46 caveat set', () => {
       'Animation flattened; only the first frame was written because the chosen format cannot animate',
       'Metadata removed, including GPS data',
       'Original kept; re-encoding was not smaller',
-      'Output larger than input; input 100.00 B, output 120.00 B',
+      'Output larger than input; input 100 B, output 120 B',
       'PNG quantized; PNG was not written losslessly',
       'Colour converted to sRGB; output format could not carry the source colour information',
       'Auxiliary images dropped; only the primary image was processed',

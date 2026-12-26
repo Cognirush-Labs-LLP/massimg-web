@@ -7,11 +7,10 @@ describe('interface numbers', () => {
     setLocale('en')
   })
 
-  // 'de' is not published; it stands for any language that writes a decimal comma.
   it.each([
-    ['en', '12.33 MB', '52.4', '.'],
-    ['ja', '12.33 MB', '52.4', '.'],
-    ['de', '12,33 MB', '52,4', ','],
+    ['en', '12.33\u00a0MB', '52.4', '.'],
+    ['ja', '12.33\u00a0MB', '52.4', '.'],
+    ['ru', '12,33\u00a0MB', '52,4', ','],
   ])('follow the interface language (%s)', (locale, size, megapixels, mark) => {
     setLocale(locale as LocaleCode)
 
@@ -21,6 +20,6 @@ describe('interface numbers', () => {
   })
 
   it('round to the requested number of fraction digits', () => {
-    expect(formatSize(12_334_000, 1)).toBe('12.3 MB')
+    expect(formatSize(12_334_000, 1)).toBe('12.3\u00a0MB')
   })
 })

@@ -71,6 +71,18 @@ test.describe('a browser set to Simplified Chinese', () => {
   })
 })
 
+test.describe('a browser set to Russian', () => {
+  test.use({ locale: 'ru-RU' })
+
+  test('opens in Russian', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.getByRole('button', { name: 'Выбрать изображения' })).toBeVisible()
+    await expect(menu(page)).toHaveValue('ru')
+    expect(pathOf(page)).toBe('/ru/')
+    expect(await languageOf(page)).toBe('ru')
+  })
+})
+
 test.describe('a browser set to Traditional Chinese', () => {
   test.use({ locale: 'zh-TW' })
 

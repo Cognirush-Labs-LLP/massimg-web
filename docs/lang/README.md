@@ -5,12 +5,14 @@
 | `future_notes.md` | You are about to deploy a new language. It lists what is still open. |
 | `ja/translation-decisions.md` | You write or review Japanese text. |
 | `zh-Hans/translation-decisions.md` | You write or review Simplified Chinese text. |
+| `ru/translation-decisions.md` | You write or review Russian text. |
 
 | Language | Interface | FAQ, Desktop page | Privacy, Terms | Reviewed by a native speaker |
 | --- | --- | --- | --- | --- |
 | English | Source | Source | Source | |
 | Japanese | Complete | Complete | English, on purpose | No |
 | Simplified Chinese | Complete | Complete | English, on purpose | No |
+| Russian | Complete | Complete | English, on purpose | No |
 
 ## Where the text is
 
@@ -33,7 +35,8 @@ it public. Do not import the messages of a language that is not listed, and do n
 A browser's language matches one of ours when both the language and the script are the same. So
 `ja-JP` opens Japanese, and `zh-CN`, `zh-SG` and plain `zh` open Simplified Chinese. `zh-TW`, `zh-HK`
 and `zh-MO` ask for Traditional Chinese, which we do not have, so they do **not** get Simplified: the
-next language in the list is tried.
+next language in the list is tried. In the same way, Ukrainian, Belarusian and Kazakh browsers do not
+get Russian.
 
 English addresses have no prefix, so they cannot mean "English on purpose". A Japanese visitor who
 opens a shared `/faq` link gets `/ja/faq` unless they have chosen English.
@@ -93,6 +96,7 @@ source: copy corrections into them, and do not commit the sheet.
    language?" and "Can I help translate the app into my language?").
 5. Record the terms and style in `<language>/translation-decisions.md`, and add the language to the
    tables above.
-6. Read `docs/culture-specific/future_notes.md`. Some of it, such as plural forms, has to be done
-   before the first European language.
-7. Look at every screen at desktop and phone widths.
+6. There is one text per message, with no plural forms. Word every count so that it is right for any
+   number, as `ru/translation-decisions.md` shows. Also read `docs/culture-specific/future_notes.md`.
+7. Look at every screen at 1280, 375 and 320 pixels wide. European text is longer than English, and
+   short button texts grow the most.

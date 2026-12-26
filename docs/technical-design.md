@@ -802,7 +802,7 @@ Notes:
     note: Original kept; re-encoding was not smaller
 ```
 
-Rules implemented here: sizes human-readable to two decimals using 1024-byte units (R-X32), exact bytes on summary totals only (R-X33), ordinary successes counted but not listed (R-X35), non-image files never mentioned (R-X36), relative paths throughout (R-X37), and the fixed caveat set (R-X46).
+Rules implemented here: sizes human-readable to two decimals using 1000-byte units (R-X32), exact bytes on summary totals only (R-X33), ordinary successes counted but not listed (R-X35), non-image files never mentioned (R-X36), relative paths throughout (R-X37), and the fixed caveat set (R-X46).
 
 `domain/sizes.ts` exports **two** formatters. One for the report, always dot-decimal and locale-independent. One for the interface, through `Intl.NumberFormat`, which components reach through `i18n/numbers.ts` so that it follows the interface language and not the browser's (`docs/culture-specific/README.md`). They must never be the same function (R-L3), and a unit test asserts the report formatter is unaffected by locale.
 
@@ -904,6 +904,8 @@ i18n/
   ja/
     messages.json    key -> string
   zh-Hans/
+    messages.json    key -> string
+  ru/
     messages.json    key -> string
 ```
 
