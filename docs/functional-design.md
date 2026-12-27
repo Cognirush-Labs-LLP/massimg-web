@@ -496,7 +496,7 @@ Each value is tagged. **Measured** is a number taken on real hardware. **Derived
 A file the selection-time check cannot judge (an unusual format, a damaged header) is not rejected on that account. It is processed, and ImageMagick's own resource limits (Technical Design §8.3) fail it as a single image if it exceeds the budget.
 
 - R-I19 Limits are lower on memory-constrained browsers where this can be detected. The tool prefers rejecting a file up front to having the tab killed mid-batch.
-- R-I20 Every limit message names the actual value and the cap, so the user can see how far over they are.
+- R-I20 Every limit message names the actual value and the cap, so the user can see how far over they are. The limit on images per batch names only the cap: the images up to it were added, so the total does not help.
 - R-I21 Rejection messages caused by a hard browser or memory limit mention that the desktop application has no such limit.
 - R-I22 Animated sources are subject to a frame budget as well as a pixel budget, because frame count multiplies decoded memory.
 - R-I33 Storage quota differs sharply by platform and is checked before a run rather than assumed. See §6.7.
@@ -712,7 +712,7 @@ Every condition below has a defined surface and message. No condition may fail s
 | HEIC with no available decoder | Selection | Rejection list, message per R-I7 |
 | File exceeds size or pixel cap | Selection | Rejection list with actual value and cap |
 | Animated file exceeds frame or pixel budget | Selection | Rejection list, values stated |
-| Batch exceeds file count | Selection | Rejection list, count stated |
+| Batch exceeds file count | Selection | Rejection list, cap stated |
 | Corrupt or undecodable file | Decode | Marked failed, reason in the failure list |
 | Encode failure | Run or preview | Marked failed; in Preview, an inline error in the frame with a retry |
 | Size target unreachable | Run or preview | Preview replaces the image frame with the warning, verified single-still recovery actions and the derived lower standard-size choice; Processing records Skipped and emits no output for that image, per R-Q3 |

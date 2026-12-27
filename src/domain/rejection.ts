@@ -22,7 +22,7 @@ export type RejectionReason =
       capFrames: number
       capFramePixels: number
     }
-  | { kind: 'batch-count-exceeded'; actual: number; cap: number }
+  | { kind: 'batch-count-exceeded'; cap: number }
   | { kind: 'folder-empty' }
   | { kind: 'folder-depth-exceeded'; actual: number; cap: number }
   | { kind: 'folder-file-count-exceeded'; actual: number; cap: number }

@@ -56,7 +56,7 @@ Oui. L'application trouve toutes les images du dossier, y compris dans les sous-
 Ils sont listés avec la raison de leur refus, pour que vous sachiez qu'ils n'ont pas été oubliés. Les fichiers qui ne sont pas des images, comme les documents ou les vidéos, sont simplement laissés de côté. Pour les fichiers RAW, cela dépend : certains (comme ceux de Canon et de Panasonic) sont reconnus et refusés tout de suite, d'autres ressemblent à des images TIFF ordinaires. L'application essaie alors de les ouvrir, et les signale en échec si elle n'y arrive pas.
 
 **Y a-t-il une limite au nombre d'images ou à la taille d'un lot ?**
-Oui. Un lot peut contenir jusqu'à 500 images. Chaque image peut faire jusqu'à 100 MB et environ 67 mégapixels sur un ordinateur, ou environ 52 mégapixels sur un téléphone. Une animation peut compter jusqu'à 500 images, et un dossier ajouté peut contenir jusqu'à 2 000 fichiers. Si quelque chose dépasse une limite, l'application vous dit de combien et le laisse de côté, pour ne pas faire planter l'onglet de votre navigateur. L'[application de bureau](/desktop) n'a aucune de ces limites.
+Oui. Un lot peut contenir jusqu'à 500 images. Chaque image peut faire jusqu'à 100 MB et environ 67 mégapixels sur un ordinateur, ou environ 52 mégapixels sur un téléphone. Une animation peut compter jusqu'à 500 images, et un dossier ajouté peut contenir jusqu'à 2 000 fichiers. Si quelque chose dépasse une limite, l'application vous le dit et le laisse de côté, pour ne pas faire planter l'onglet de votre navigateur. L'[application de bureau](/desktop) n'a aucune de ces limites.
 
 ## 4. Compression et qualité
 

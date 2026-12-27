@@ -232,9 +232,6 @@ export async function ingestSelectedFiles(
   let pending: ImageRecord[] = []
   const rejections: RejectionEntry[] = []
   let addedCount = 0
-  // How many supported images this selection would have produced with no batch-count cap at all —
-  // used only to state the true "actual" figure in the one summary rejection below (R-I20).
-  let uncappedCount = 0
   let batchCapHit = false
 
   for (const item of selected) {
@@ -249,8 +246,6 @@ export async function ingestSelectedFiles(
       rejections.push(outcome.entry)
       continue
     }
-
-    uncappedCount += 1
 
     if (startingCount + addedCount >= runtimeLimits.maximumBatchFiles) {
       // Batch-count cap (§10 "Batch exceeds file count"): accept up to the cap and summarize the
@@ -293,7 +288,6 @@ export async function ingestSelectedFiles(
       relativePath: null,
       reason: {
         kind: 'batch-count-exceeded',
-        actual: startingCount + uncappedCount,
         cap: runtimeLimits.maximumBatchFiles,
       },
     })

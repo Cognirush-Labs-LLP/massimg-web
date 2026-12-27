@@ -292,7 +292,7 @@ describe('real-run formatters (T41)', () => {
     ).toBe(
       'Animation of 900 frames at 1200 × 800 exceeds the limit for this browser (500 frames, 35.0 million pixels across all frames)',
     )
-    expect(formatRejectionReason({ kind: 'batch-count-exceeded', actual: 250, cap: 200 })).toBe(
+    expect(formatRejectionReason({ kind: 'batch-count-exceeded', cap: 200 })).toBe(
       'Selection exceeded the 200-image batch limit',
     )
     expect(formatRejectionReason({ kind: 'folder-empty' })).toBe(

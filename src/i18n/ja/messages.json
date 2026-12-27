@@ -223,7 +223,7 @@
   "rejection.reason.fileTooLarge": "{name} は {actual} で、このブラウザーの上限 {cap} を超えています。小さい画像で試すか、この制限のないデスクトップ版をお使いください。",
   "rejection.reason.imageTooLarge": "{name} は {width} × {height} ({actual} メガピクセル) で、このデバイスの上限 {cap} メガピクセルを超えています。小さい画像で試すか、この制限のないデスクトップ版をお使いください。",
   "rejection.reason.animationTooLarge": "{name} は {width} × {height} のフレームが {frames} 個あり、このデバイスで処理できる上限 ({capFrames} フレーム、全フレームの合計で {capTotal} メガピクセル) を超えています。短いアニメーションや小さいアニメーションで試すか、この制限のないデスクトップ版をお使いください。",
-  "rejection.reason.batchCountExceeded": "選択した画像を追加すると {actual} 枚になり、一度に処理できる上限の {cap} 枚を超えます。枚数を減らすか、何回かに分けて処理してください。",
+  "rejection.reason.batchCountExceeded": "画像が多すぎます。一度に処理できるのは {cap} 枚までです。",
   "rejection.reason.folderEmpty": "このフォルダーには、このアプリで処理できる画像がありません。",
   "rejection.reason.folderDepthExceeded": "このフォルダーは {actual} 階層あり、上限の {cap} 階層を超えています。階層を減らすか、階層の浅いフォルダーを選択してください。",
   "rejection.reason.folderFileCountExceeded": "このフォルダーには {actual} 個のファイルがあり、上限の {cap} 個を超えています。ファイルの少ないフォルダーを選択してください。",

@@ -133,3 +133,24 @@ test('an image whose header declares more pixels than the device can hold is nam
   await expect(entry).toContainText('megapixel')
   await expect(entry).toContainText('desktop application')
 })
+
+// Russian on a small phone is where the message and the wrapped toolbar leave the stage the least
+// room. The stage has to scroll: a list that shrinks to fit it ends up with no height at all.
+test('the image list can still be reached on a small phone while the rejection panel is open', async ({
+  page,
+}) => {
+  const { png, png2, psd } = writeFixtures()
+
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.goto('/ru/')
+  const chooserPromise = page.waitForEvent('filechooser')
+  await page.locator('.select-images').click()
+  await (await chooserPromise).setFiles([png, png2, psd])
+  await page.getByTestId('gallery-view-toggle').click()
+  await expect(page.getByTestId('rejection-list')).toBeVisible()
+
+  for (const row of await page.getByTestId('gallery-list-row-open').all()) {
+    await row.scrollIntoViewIfNeeded()
+    await expect(row).toBeInViewport({ ratio: 0.9 })
+  }
+})

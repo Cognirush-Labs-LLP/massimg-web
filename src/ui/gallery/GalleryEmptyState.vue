@@ -42,7 +42,6 @@ const { folderPicker } = useCapabilities()
   justify-content: center;
   gap: 18px;
   min-block-size: 320px;
-  block-size: 100%;
   padding-block: 40px;
   padding-inline: 24px;
   text-align: center;

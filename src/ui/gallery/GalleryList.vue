@@ -29,11 +29,6 @@ const groups = computed(() => groupImagesByDirectory(batchStore.images))
 </template>
 
 <style scoped>
-.gallery-list {
-  overflow-y: auto;
-  flex: 1;
-}
-
 .group-header {
   margin: 0;
   padding-block: 6px;

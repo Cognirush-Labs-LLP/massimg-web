@@ -393,6 +393,7 @@ Full-stage dashed drop zone (border `1.5px dashed #303030`, radius ~14px):
   that row onto a second line and took 30px off the stage, which showed up as a
   shorter Preview frame. Shortening the wording does not help, because the wrap is
   driven by the number of items on the row.
+- When the screen is too short for all of this, the stage scrolls, starting at the headline.
 
 ---
 
@@ -482,6 +483,9 @@ and decodes nothing at all (R-G9):
 - `W×H · size`, same UI size formatter as grid.
 - Same badge set and order as grid tiles (EDITED → ANIMATED → SKIPPED/FAILED).
 - Remove control, same behaviour as grid (no effect on other rows).
+
+As in the grid view, the heading and the rows scroll together with the stage. The list has no scroll
+area of its own, which would shrink to nothing on a small phone.
 
 ### Grouping
 
@@ -1098,7 +1102,7 @@ here, grouped by the surface that renders them, so no row is discovered late:
 | HEIC with no available decoder | Selection | Rejection list, message per R-I7 |
 | File exceeds size or pixel cap | Selection | Rejection list with actual value and cap |
 | Animated file exceeds frame or pixel budget | Selection | Rejection list, values stated |
-| Batch exceeds file count | Selection | Rejection list, count stated |
+| Batch exceeds file count | Selection | Rejection list, cap stated |
 | Animated AVIF input | Selection | Rejection list, reason named per R-F8 |
 | Selected folder contains no supported images | Selection | Stated plainly, batch not created |
 | Folder depth or file count exceeded | Selection | Rejection with actual figure and cap |
@@ -1139,7 +1143,8 @@ to reach by hand:
 One **dismissible list**, shown once per selection action — never one alert per
 rejected file (R-E2), covering the eight selection-row conditions in the table
 above. Every entry names the actual file, states the actual value and the actual
-cap (not just "too large"), and states what to do next (R-I20).
+cap (not just "too large"), and states what to do next (R-I20). The entry for too many images
+names only the cap.
 
 Two behaviours that are easy to get wrong:
 

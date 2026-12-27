@@ -136,6 +136,20 @@ test('mobile: Tab cycling stays inside the open drawer (R-K3)', async ({ page })
   }
 })
 
+// Centered content that is taller than its box overflows at both ends, and the part above the top
+// cannot be scrolled to. Russian has the longest start screen text.
+test('small phone: the whole start screen can be reached by scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  await page.goto('/ru/')
+  const emptyState = page.getByTestId('gallery-empty-state')
+  await expect(emptyState).toBeVisible()
+
+  for (const part of [emptyState.locator('.headline'), emptyState.locator('.privacy p').last()]) {
+    await part.scrollIntoViewIfNeeded()
+    await expect(part).toBeInViewport({ ratio: 0.99 })
+  }
+})
+
 // The mobile action bar is an ordinary flex item at the end of .tool-page, not an overlay
 // (T43 changed it from `position: fixed`). These two tests pin that, because the difference is
 // invisible until it is wrong in one of two opposite ways: an overlay with no clearance hides

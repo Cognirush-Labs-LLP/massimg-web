@@ -223,7 +223,7 @@
   "rejection.reason.fileTooLarge": "{name} 的大小为 {actual}，超过了此浏览器 {cap} 的上限。请换一张较小的图片，或使用没有此限制的桌面版。",
   "rejection.reason.imageTooLarge": "{name} 的尺寸为 {width} × {height}（{actual} 百万像素），超过了此设备 {cap} 百万像素的上限。请换一张较小的图片，或使用没有此限制的桌面版。",
   "rejection.reason.animationTooLarge": "{name} 有 {frames} 帧，每帧 {width} × {height}，超出了此设备的处理能力（最多 {capFrames} 帧，所有帧合计最多 {capTotal} 百万像素）。请换用更短或更小的动图，或使用没有此限制的桌面版。",
-  "rejection.reason.batchCountExceeded": "添加所选图片后共有 {actual} 张，超过了一次最多 {cap} 张的上限。请减少图片数量，或分几次处理。",
+  "rejection.reason.batchCountExceeded": "图片过多。一次最多可以处理 {cap} 张。",
   "rejection.reason.folderEmpty": "此文件夹中没有此应用可以处理的图片。",
   "rejection.reason.folderDepthExceeded": "此文件夹有 {actual} 层子文件夹，超过了 {cap} 层的上限。请减少层数，或选择层数较少的文件夹。",
   "rejection.reason.folderFileCountExceeded": "此文件夹包含 {actual} 个文件，超过了 {cap} 个的上限。请选择文件较少的文件夹。",

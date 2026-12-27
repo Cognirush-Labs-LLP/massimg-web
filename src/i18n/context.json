@@ -223,7 +223,7 @@
   "rejection.reason.fileTooLarge": "List of files that were not added. {name} is the file name, {actual} is its file size, {cap} is the largest file size allowed.",
   "rejection.reason.imageTooLarge": "List of files that were not added. {name} is the file name, {width} and {height} are pixels, {actual} is its size in megapixels, {cap} is the most megapixels allowed.",
   "rejection.reason.animationTooLarge": "List of files that were not added. {name} is the file name, {frames} is the number of frames, {width} and {height} are pixels, {capFrames} is the most frames allowed, {capTotal} is the most pixels allowed in all frames together, in millions.",
-  "rejection.reason.batchCountExceeded": "Main screen, no file name. {actual} is the number of images there would be, {cap} is the most allowed at once. A batch is all the images added.",
+  "rejection.reason.batchCountExceeded": "Main screen, no file name. {cap} is the most images allowed at once. Images up to that number were added, and the rest were not. A batch is all the images added.",
   "rejection.reason.folderEmpty": "Main screen, no file name. The folder the user chose has no images the app can open.",
   "rejection.reason.folderDepthExceeded": "Main screen, no file name. {actual} is how many folders lie inside one another, {cap} is the most allowed. Flatten means having fewer folders inside folders.",
   "rejection.reason.folderFileCountExceeded": "Main screen, no file name. {actual} is the number of files in the folder, {cap} is the most allowed.",

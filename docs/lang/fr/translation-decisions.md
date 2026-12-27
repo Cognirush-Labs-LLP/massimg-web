@@ -18,7 +18,7 @@ understood.
 
 French uses the singular for 0 and 1: 0 image, 1 image, 2 images. The app has one text per message, so
 put the number **after** the noun: `Images : {count}`, `toutes les images ({count})`. A number that is
-always above 1, such as the 500-image limit, can stand before it: `Cela ferait {actual} images`.
+always above 1, such as an animation's frames, can stand before it: `Cette animation compte {frames} images`.
 
 Do not write `image(s)`. Check a new text with 0, 1 and 2.
 

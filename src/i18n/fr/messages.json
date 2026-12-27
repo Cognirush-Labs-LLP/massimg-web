@@ -223,7 +223,7 @@
   "rejection.reason.fileTooLarge": "{name} : ce fichier fait {actual}, au-delà de la limite de {cap} pour ce navigateur. Essayez avec une image plus légère ou avec l'application de bureau, qui n'a pas cette limite.",
   "rejection.reason.imageTooLarge": "{name} : cette image fait {width} × {height} ({actual} Mpx), au-delà de la limite de {cap} Mpx pour cet appareil. Essayez avec une image plus petite ou avec l'application de bureau, qui n'a pas cette limite.",
   "rejection.reason.animationTooLarge": "{name} : cette animation compte {frames} images de {width} × {height}, plus que cet appareil ne peut en traiter (maximum : {capFrames} images et {capTotal} millions de pixels au total). Essayez avec une animation plus courte ou plus petite, ou avec l'application de bureau, qui n'a pas cette limite.",
-  "rejection.reason.batchCountExceeded": "Cela ferait {actual} images, au-delà de la limite de {cap} par lot. Sélectionnez moins d'images ou traitez-les en plusieurs fois.",
+  "rejection.reason.batchCountExceeded": "Trop d'images. Vous pouvez en ajouter jusqu'à {cap} à la fois.",
   "rejection.reason.folderEmpty": "Ce dossier ne contient aucune image prise en charge.",
   "rejection.reason.folderDepthExceeded": "Ce dossier compte {actual} niveaux de sous-dossiers, au-delà de la limite de {cap}. Réduisez le nombre de niveaux ou choisissez un autre dossier.",
   "rejection.reason.folderFileCountExceeded": "Ce dossier contient {actual} fichiers, au-delà de la limite de {cap}. Choisissez un dossier plus petit.",

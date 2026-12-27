@@ -57,7 +57,7 @@ export function describeRejection(entry: RejectionEntry): string {
         capTotal: formatMegapixels(reason.capFramePixels),
       })
     case 'batch-count-exceeded':
-      return t('rejection.reason.batchCountExceeded', { actual: reason.actual, cap: reason.cap })
+      return t('rejection.reason.batchCountExceeded', { cap: reason.cap })
     case 'folder-empty':
       return t('rejection.reason.folderEmpty')
     case 'folder-depth-exceeded':

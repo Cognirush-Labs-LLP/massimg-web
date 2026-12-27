@@ -511,7 +511,7 @@ describe('selection-time rejections (T39)', () => {
     expect(batch.rejections).toEqual([
       expect.objectContaining({
         name: null,
-        reason: { kind: 'batch-count-exceeded', actual: 3, cap: 2 },
+        reason: { kind: 'batch-count-exceeded', cap: 2 },
       }),
     ])
   })

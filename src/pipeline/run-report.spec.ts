@@ -140,7 +140,7 @@ describe('buildRunReportEntry', () => {
         id: 'r2',
         name: null,
         relativePath: null,
-        reason: { kind: 'batch-count-exceeded', actual: 250, cap: 200 },
+        reason: { kind: 'batch-count-exceeded', cap: 200 },
       },
     ])
     runStore.startRun(0)

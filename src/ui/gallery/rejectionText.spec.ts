@@ -86,12 +86,10 @@ describe('describeRejection', () => {
     expect(text).toMatch(/desktop/i)
   })
 
-  it('states the actual and cap figures for batch-count-exceeded with no file name', () => {
-    const text = describeRejection(
-      entry({ kind: 'batch-count-exceeded', actual: 650, cap: 500 }, null),
+  it('states the cap for batch-count-exceeded with no file name', () => {
+    expect(describeRejection(entry({ kind: 'batch-count-exceeded', cap: 500 }, null))).toContain(
+      '500',
     )
-    expect(text).toContain('650')
-    expect(text).toContain('500')
   })
 
   it('describes a folder with no supported images plainly, with no file name needed', () => {

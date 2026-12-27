@@ -67,13 +67,16 @@ function onDragOver(event: DragEvent): void {
 </template>
 
 <style scoped>
+/* At least as tall as the stage and free to grow past it, so that .stage-body scrolls when the
+   content does not fit. A fixed height would hide part of it on a small phone. */
 .gallery {
-  block-size: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-block-size: 100%;
 }
 
 .gallery-populated {
   display: flex;
-  block-size: 100%;
   flex-direction: column;
   gap: 14px;
 }

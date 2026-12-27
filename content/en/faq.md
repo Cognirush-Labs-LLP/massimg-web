@@ -56,7 +56,7 @@ Yes. The app finds every image inside, including in subfolders, and keeps the sa
 They're listed as skipped, with the reason, so you know they weren't silently ignored. Files that aren't images at all, such as documents or videos, are simply left out. Camera RAW files vary: some (such as Canon and Panasonic) are recognized and skipped straight away, while others look like ordinary TIFF images, so the app tries to open them and reports them as failed if it can't.
 
 **Is there a limit on how many images or how large a batch I can process?**
-Yes. A batch can hold up to 500 images. Each image can be up to 100 MB and about 67 megapixels on a computer, or about 52 megapixels on a phone. An animation can have up to 500 frames, and a folder you add can hold up to 2,000 files. If something is over a limit, the app tells you by how much and leaves it out, rather than letting your browser tab crash. The [desktop app](/desktop) has none of these limits.
+Yes. A batch can hold up to 500 images. Each image can be up to 100 MB and about 67 megapixels on a computer, or about 52 megapixels on a phone. An animation can have up to 500 frames, and a folder you add can hold up to 2,000 files. If something is over a limit, the app tells you and leaves it out, rather than letting your browser tab crash. The [desktop app](/desktop) has none of these limits.
 
 ## 4. Compression & quality
 
