@@ -21,7 +21,7 @@ Oui. L'application est disponible en anglais, en japonais, en chinois simplifié
 ## 2. Confidentialité
 
 **Mes images quittent-elles mon appareil ?**
-Non. Vos images sont traitées entièrement dans votre navigateur et ne sont jamais envoyées ailleurs. Pendant que vous travaillez, votre navigateur garde des copies temporaires sur votre appareil. Elles sont supprimées quand vous retirez les images, quand vous appuyez sur **Effacer les données temporaires et recommencer**, ou la prochaine fois que vous ouvrez l'outil. Vos images ne quittent votre appareil que si vous appuyez sur **Partager** et choisissez une application à qui les envoyer. Pour en savoir plus, consultez notre [politique de confidentialité](/privacy).
+Non. Vos images sont traitées entièrement dans votre navigateur et ne sont jamais envoyées ailleurs. Pendant que vous travaillez, votre navigateur garde des copies temporaires sur votre appareil. Elles sont supprimées quand vous retirez les images, quand vous appuyez sur **Effacer les données temporaires et recommencer**, ou la prochaine fois que vous ouvrez l'outil. Vos images ne quittent votre appareil que si vous appuyez sur **Partager** et choisissez une application à laquelle les envoyer. Pour en savoir plus, consultez notre [politique de confidentialité](/privacy).
 
 **Que fait le bouton Partager, et où vont mes images ?**
 Il ouvre le menu de partage de votre appareil, pour envoyer vos images compressées à une autre application, comme une messagerie, l'e-mail ou un stockage en ligne. L'application remet les images à votre appareil et n'envoie rien elle-même. Nous ne voyons pas quelle application vous choisissez.
@@ -33,7 +33,7 @@ Non. Il n'y a ni compte, ni cookie de suivi, ni prise d'empreinte du navigateur.
 Oui. En navigation privée, certains navigateurs (Firefox et Safari) ne laissent pas les sites stocker de fichiers temporaires. L'application garde alors vos résultats en mémoire, et peut donc traiter moins d'images à la fois, ou des images plus petites. Si le navigateur n'a pas la place pour une image que vous ajoutez, elle n'est pas ajoutée et l'application vous explique pourquoi.
 
 **L'outil peut-il masquer les visages sur mes photos ?**
-Oui. Sous **Options supplémentaires**, activez **Masquer les visages**, puis choisissez de flouter les visages ou de les couvrir d'un smiley. Tout se passe sur votre appareil. L'application peut manquer un visage ou couvrir autre chose, vérifiez donc l'aperçu avant d'enregistrer. Dans **Modifier**, vous pouvez enlever un masque, ou tracer un cadre autour d'un visage oublié pour le masquer. Les visages des images animées ne sont pas masqués.
+Oui. Sous **Options supplémentaires**, activez **Masquer les visages**, puis choisissez de flouter les visages ou de les couvrir d'un smiley. Tout se passe sur votre appareil. L'application peut manquer un visage ou couvrir autre chose. Vérifiez donc l'aperçu avant d'enregistrer. Dans **Modifier**, vous pouvez enlever un masque, ou tracer un cadre autour d'un visage oublié pour le masquer. Les visages des images animées ne sont pas masqués.
 
 ## 3. Fichiers, formats et dossiers
 
@@ -56,7 +56,7 @@ Oui. L'application trouve toutes les images du dossier, y compris dans les sous-
 Ils sont listés avec la raison de leur refus, pour que vous sachiez qu'ils n'ont pas été oubliés. Les fichiers qui ne sont pas des images, comme les documents ou les vidéos, sont simplement laissés de côté. Pour les fichiers RAW, cela dépend : certains (comme ceux de Canon et de Panasonic) sont reconnus et refusés tout de suite, d'autres ressemblent à des images TIFF ordinaires. L'application essaie alors de les ouvrir, et les signale en échec si elle n'y arrive pas.
 
 **Y a-t-il une limite au nombre d'images ou à la taille d'un lot ?**
-Oui. Un lot peut contenir jusqu'à 500 images. Chaque image peut faire jusqu'à 100 MB et environ 67 mégapixels sur un ordinateur, ou environ 52 mégapixels sur un téléphone. Une animation peut compter jusqu'à 500 images, et un dossier ajouté peut contenir jusqu'à 2 000 fichiers. Si quelque chose dépasse une limite, l'application vous dit de combien et le laisse de côté, pour ne pas faire planter l'onglet de votre navigateur. L'[application de bureau](/desktop) n'a aucune de ces limites.
+Oui. Un lot peut contenir jusqu'à 500 images. Chaque image peut faire jusqu'à 100 MB et environ 67 mégapixels sur un ordinateur, ou environ 52 mégapixels sur un téléphone. Une animation peut compter jusqu'à 500 images, et un dossier ajouté peut contenir jusqu'à 2 000 fichiers. Si quelque chose dépasse une limite, l'application vous dit de combien et le laisse de côté, pour ne pas faire planter l'onglet de votre navigateur. L'[application de bureau](/desktop) n'a aucune de ces limites.
 
 ## 4. Compression et qualité
 
@@ -86,8 +86,8 @@ Vous pouvez garder les dimensions d'origine, limiter le grand côté, ou fixer u
 **Le redimensionnement peut-il agrandir mon image ?**
 Seulement si vous fixez une largeur ou une hauteur supérieure à celle de l'image. « Grand côté max. » ne fait que réduire. Un rognage peut aussi donner une image plus grande si vous faites un zoom arrière au-delà des bords de l'image. L'espace vide est alors rempli d'une couleur d'arrière-plan.
 
-**Quelle est la plus petite zone que je peux rogner ?**
-16 pixels de chaque côté.
+**Quelles sont les dimensions minimales d'un rognage ?**
+16 pixels en largeur et en hauteur.
 
 **Si je fais pivoter une image, mon rognage est-il conservé ?**
 Non. La rotation rétablit l'image entière et le zoom de départ. Si vous avez choisi des proportions, elles restent sélectionnées et s'appliquent à l'image pivotée.
@@ -148,13 +148,13 @@ GNOME Web sur Linux ouvre le site et vous pouvez y naviguer, mais la compression
 Sur Windows, quand vous appuyez sur Partager, choisissez une application dans la liste, comme WhatsApp ou Outlook. Le bouton **Copier** de cette fenêtre ne copie pas réellement vos images. Pour enregistrer les fichiers sur votre ordinateur, utilisez **Télécharger**.
 
 **L'outil fonctionne-t-il sur iPhone ou iPad ?**
-Oui. Il fonctionne dans nos tests sur iPhone et iPad, y compris le partage, mais nous l'y avons moins testé que sur ordinateur et sur Android.
+Oui. Il fonctionne dans nos tests sur iPhone et iPad, y compris le partage, mais nous avons fait moins d'essais sur ces appareils que sur ordinateur et sur Android.
 
 **L'outil fonctionne-t-il sur un téléphone Android ?**
-Oui. Nous l'avons testé sur un téléphone Samsung de milieu de gamme (5,5 GB de mémoire, Android 16, Chrome). Il a compressé des photos allant jusqu'à environ 50 mégapixels dans tous les formats, et le partage vers d'autres applications a fonctionné. Un téléphone plus ancien, ou avec moins de mémoire, peut avoir des limites plus basses.
+Oui. Nous l'avons testé sur un téléphone Samsung de milieu de gamme (5,5 GB de mémoire, Android 16, Chrome). Il a compressé des photos allant jusqu'à environ 50 mégapixels dans tous les formats, et le partage vers d'autres applications a fonctionné. Un téléphone plus ancien, ou avec moins de mémoire, peut avoir des limites plus basses.
 
 **Le traitement d'un grand lot peut-il faire planter l'onglet de mon navigateur ?**
-Cela ne devrait pas arriver. L'application enregistre les résultats sur votre appareil au fur et à mesure, au lieu de tout garder en mémoire. Sur ordinateur, l'utilisation de la mémoire est restée stable même avec plusieurs gigaoctets de résultats. Les téléphones ont moins de mémoire, c'est pourquoi leur limite par image est plus basse. Si un lot est quand même trop lourd pour votre navigateur, l'application est conçue pour s'arrêter et vous prévenir plutôt que de planter.
+Cela ne devrait pas arriver. L'application enregistre les résultats sur votre appareil au fur et à mesure, au lieu de tout garder en mémoire. Sur ordinateur, l'utilisation de la mémoire est restée stable même avec plusieurs GB de résultats. Les téléphones ont moins de mémoire, c'est pourquoi leur limite par image est plus basse. Si un lot est quand même trop lourd pour votre navigateur, l'application est conçue pour s'arrêter et vous prévenir plutôt que de planter.
 
 **Y a-t-il un point à surveiller lors du téléchargement dans Firefox ?**
 Oui, un seul. Si vous appuyez sur le bouton Précédent du navigateur après la compression, puis choisissez **Télécharger et quitter**, il arrive que Firefox n'enregistre pas le fichier, et les résultats sont alors perdus. Ce problème n'est pas encore corrigé. Par précaution, appuyez d'abord sur **Télécharger** sur l'écran des résultats, vérifiez que le fichier est bien arrivé, et quittez seulement ensuite. Si rien n'est arrivé, vous pouvez appuyer à nouveau sur **Télécharger**. Nous n'avons pas constaté ce problème dans Chrome ni dans Safari.

@@ -40,7 +40,8 @@ right: `фон: {color}`, `Оригинал: {filename}`, `в формате {fo
 | LOW, MED, HIGH | Низко, Средне, Высоко | Windows. Низкое, Среднее, Высокое do not fit on phones. |
 | Original, Compressed | Оригинал, Сжатое | Windows, on the two sides of the switch. In sentences: исходный файл. |
 | Original kept | Использован исходный файл | Windows |
-| Edit, Edited, Remove edit | Изменить, Изменено, Отменить изменения | Windows |
+| Edit, Edited | Изменить, Изменено | Windows |
+| Remove edit | Вернуть оригинал | Ours. Windows has Отменить изменения, but here the button is next to Отмена, which only drops the latest changes. |
 | Edit changes | Изменить ещё раз | Ours |
 | Rotate left, Rotate right | Повернуть влево, Повернуть вправо | Windows |
 | Crop, crop area | обрезать, обрезка, рамка обрезки | Windows |
@@ -55,6 +56,7 @@ right: `фон: {color}`, `Оригинал: {filename}`, `в формате {fo
 | Additional options | Дополнительные параметры | Ours |
 | Hide faces, Draw smiley | Скрыть лица, Закрыть смайликом | Ours |
 | Download, Share | Скачать, Поделиться | Microsoft, and the word phones use |
+| Shared | Вы поделились | Ours. Not Отправлено: the app cannot see whether anything was sent. |
 | Upload | отправлять | Ours. Загружать can mean both upload and download. |
 | Clear temporary data and start again | Очистить и начать заново | Ours. The full text takes three lines on phones. |
 | Desktop app | приложение для компьютера | Ours |
@@ -76,7 +78,9 @@ These stay as they are: Mass Image Compressor, iCompress, format names, KB, MB, 
   blame the user (вы не...), and no exclamation marks.
 - No verb or adjective that shows whether the user is a man or a woman.
 - Verbs rather than nouns made from them: чтобы сжать, not для выполнения сжатия.
-- A dash (—) only where Russian grammar needs it, with a space on each side.
+- A dash (—) only where Russian grammar needs it, with a space on each side. In a sentence, the space
+  before it is non-breaking (U+00A0). So is the space between a number and its unit: `100 MB`,
+  `{cap} Мп`.
 - After a colon, a small letter.
 - Percent without a space, as in the Windows app: 94%.
 
@@ -90,7 +94,7 @@ The guide was read in full in December 2026. These differences are on purpose:
 | `…` as one character | `...` | The Windows app does. |
 | Выберите rather than нажмите, because it suits every way of input | нажмите | Выбрать already means choosing images here. The guide itself mostly writes нажмите. |
 | No ё in its examples | ё | The Windows app does, and it helps reading. |
-| КБ, МБ, ГБ | KB, MB, GB | The same in every language (`docs/culture-specific/README.md`). |
+| КБ, МБ, ГБ | KB, MB, GB | The Windows app does, in every language (`docs/culture-specific/README.md`). |
 
 ## Pages
 

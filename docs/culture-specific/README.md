@@ -12,8 +12,9 @@ Numbers follow the **interface language**, not the browser's. A German visitor u
 interface sees `12.33 MB`; a German interface would show `12,33 MB`.
 
 - Components use `formatSize` and `formatMegapixels` from `src/i18n/numbers.ts`.
-- The units are `KB`, `MB` and `GB` in every language, decided on 2026-12-27. People who work with
-  images know them, even where the language has its own, such as `МБ` in Russian or `Mo` in French.
+- The units are `KB`, `MB` and `GB` in every language, decided on 2026-12-27, to match the Windows
+  app. People who work with images know them, even where the language has its own, such as `МБ` in
+  Russian or `Mo` in French.
 - The space before the unit is non-breaking, so that a line never ends between the two.
 - A percentage is always a translated text, never a number and `%` in the code: French writes `50 %`.
 - Do not call `Intl.NumberFormat` without a locale. It then uses the browser's language, which put

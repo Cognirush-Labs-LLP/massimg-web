@@ -18,7 +18,7 @@ understood.
 
 French uses the singular for 0 and 1: 0 image, 1 image, 2 images. The app has one text per message, so
 put the number **after** the noun: `Images : {count}`, `toutes les images ({count})`. A number that is
-always above 1, such as the 500-image limit, can stand before it: `Cette sélection compte {actual} images`.
+always above 1, such as the 500-image limit, can stand before it: `Cela ferait {actual} images`.
 
 Do not write `image(s)`. Check a new text with 0, 1 and 2.
 
@@ -28,6 +28,8 @@ Do not write `image(s)`. Check a new text with 0, 1 and 2.
 it. With an ordinary space the mark can end up alone on the next line. The two look the same in most
 editors, so `src/i18n/i18n-consistency.spec.ts` checks the messages and the pages. There is no space
 inside `16:9`.
+
+The space between a number and its unit is non-breaking too: `100 MB`, `{cap} Mpx`.
 
 ## Taille
 
@@ -101,7 +103,7 @@ The guide was read in full in December 2026. These differences are on purpose:
 | Sélectionnez, because it suits every way of input | Appuyez sur | Sélectionner and choisir already mean choosing images here. |
 | Nous n'avons pas pu... | Impossible de... | The Windows app does, it is shorter, and the guide's own error messages use it. |
 | No quotes around button names | `« »` | The Windows app does. Without them, `dans En échec et Ignorées` is hard to read. |
-| Mo, Go | MB, GB | The same in every language (`docs/culture-specific/README.md`). |
+| Mo, Go | MB, GB | The Windows app does, in every language (`docs/culture-specific/README.md`). |
 
 ## Pages
 
