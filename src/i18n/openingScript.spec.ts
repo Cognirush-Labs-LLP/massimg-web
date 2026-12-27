@@ -25,9 +25,9 @@ function openedAt(
 describe('openingScript', () => {
   it('opens in the first of the browser’s languages that the site has', () => {
     expect(openedAt('/', { languages: ['ja-JP', 'en'] })).toBe('/ja/')
-    expect(openedAt('/', { languages: ['fr', 'JA'] })).toBe('/ja/')
+    expect(openedAt('/', { languages: ['de', 'JA'] })).toBe('/ja/')
     expect(openedAt('/', { languages: ['en-GB', 'ja'] })).toBeNull()
-    expect(openedAt('/', { languages: ['fr', 'de'] })).toBeNull()
+    expect(openedAt('/', { languages: ['de', 'es'] })).toBeNull()
     expect(openedAt('/', {})).toBeNull()
   })
 
@@ -39,6 +39,12 @@ describe('openingScript', () => {
       expect(openedAt('/faq', { languages: [tag] }), tag).toBeNull()
     }
     expect(openedAt('/', { languages: ['uk', 'ru'] })).toBe('/ru/')
+  })
+
+  it('opens French in any country', () => {
+    for (const tag of ['fr', 'fr-FR', 'fr-CA', 'fr-BE', 'fr-CH']) {
+      expect(openedAt('/faq', { languages: [tag] }), tag).toBe('/fr/faq')
+    }
   })
 
   it('opens Simplified Chinese for the browsers that ask for it, and not for Traditional', () => {

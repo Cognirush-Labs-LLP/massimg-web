@@ -642,6 +642,14 @@ function onFrameKeydown(event: KeyboardEvent): void {
     return
   }
 
+  // By position, not character: Shift+0 types ")" on a US keyboard, "=" on a German one and "0" on a
+  // French one. Checked before "=", which zooms in.
+  if (event.shiftKey && event.code === 'Digit0') {
+    event.preventDefault()
+    onFitClick()
+    return
+  }
+
   if (event.key === '+' || event.key === '=' || event.key === '-') {
     event.preventDefault()
     const factor = event.key === '-' ? 1 / KEYBOARD_ZOOM_FACTOR : KEYBOARD_ZOOM_FACTOR
@@ -658,11 +666,6 @@ function onFrameKeydown(event: KeyboardEvent): void {
       ),
     )
     return
-  }
-
-  if (event.key === ')') {
-    event.preventDefault()
-    onFitClick()
   }
 }
 

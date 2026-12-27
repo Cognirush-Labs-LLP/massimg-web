@@ -108,6 +108,37 @@ const ROUTES: PublicRoute[] = [
     title: /^Приложение для компьютера/,
     heading: 'Приложение для компьютера',
   },
+  {
+    path: '/fr/',
+    file: 'fr/index.html',
+    title: /gratuite et open source$/,
+    heading: null,
+  },
+  { path: '/fr/faq', file: 'fr/faq.html', title: /^FAQ/, heading: 'Questions fréquentes' },
+  {
+    path: '/fr/privacy',
+    file: 'fr/privacy.html',
+    title: /^Confidentialité/,
+    heading: 'Privacy Policy',
+  },
+  {
+    path: '/fr/terms',
+    file: 'fr/terms.html',
+    title: /^Conditions d'utilisation/,
+    heading: 'Terms of Service',
+  },
+  {
+    path: '/fr/credits',
+    file: 'fr/credits.html',
+    title: /^Crédits/,
+    heading: 'Crédits et licences',
+  },
+  {
+    path: '/fr/desktop',
+    file: 'fr/desktop.html',
+    title: /^Application de bureau/,
+    heading: 'Application de bureau',
+  },
 ]
 
 /** Records page errors and console errors, so a page that renders but throws still fails. */
@@ -158,7 +189,7 @@ for (const route of ROUTES) {
       if (route.heading === null) {
         await expect(
           page.getByRole('button', {
-            name: /^(Select images|画像を選択|选择图片|Выбрать изображения)$/,
+            name: /^(Select images|画像を選択|选择图片|Выбрать изображения|Choisir des images)$/,
           }),
         ).toBeVisible()
       } else {

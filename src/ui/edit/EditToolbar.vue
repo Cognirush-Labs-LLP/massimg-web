@@ -134,7 +134,9 @@ function onDimensionChange(kind: DimensionKind, event: Event): void {
         data-testid="edit-zoom-slider"
         @input="onZoomInput"
       />
-      <span class="zoom-readout" data-testid="edit-zoom-readout">{{ zoomPercent }}%</span>
+      <span class="zoom-readout" data-testid="edit-zoom-readout">{{
+        t('preview.frame.zoomPercent', { percent: zoomPercent })
+      }}</span>
       <button
         type="button"
         class="zoom-reset"

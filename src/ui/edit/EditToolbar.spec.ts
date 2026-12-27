@@ -1,10 +1,11 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, onTestFinished } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import { createPinia, setActivePinia } from 'pinia'
 import type { PixelSize } from '@/domain/edit'
 import type { ImageRecord } from '@/domain/types'
 import { imageRecordFixture } from '@/domain/types.fixtures'
+import { setLocale } from '@/i18n/locale'
 import { useBatchStore } from '@/stores/batch'
 import { useEditDraftStore } from '@/stores/edit-draft'
 import { useUiStore } from '@/stores/ui'
@@ -94,6 +95,16 @@ describe('EditToolbar', () => {
 
     expect(useEditDraftStore().zoom).toBe(2)
     expect(wrapper.get('[data-testid="edit-zoom-readout"]').text()).toBe('200%')
+  })
+
+  it('writes the zoom as the interface language does', () => {
+    seedAndInit()
+    setLocale('fr')
+    onTestFinished(() => setLocale('en'))
+
+    expect(mount(EditToolbar).get('[data-testid="edit-zoom-readout"]').element.textContent).toBe(
+      '100\u00a0%',
+    )
   })
 
   it('the 100% shortcut button resets zoom and disables itself at 100% (R-C7)', async () => {

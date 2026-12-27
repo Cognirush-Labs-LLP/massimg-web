@@ -16,6 +16,7 @@
 // separately by the `local/no-translated-string-concat` ESLint rule, see
 // eslint.config.js and eslint-rules/no-translated-string-concat.js.
 import enMessages from './en/messages.json'
+import frMessages from './fr/messages.json'
 import jaMessages from './ja/messages.json'
 import pseudoMessages from './pseudo/messages'
 import ruMessages from './ru/messages.json'
@@ -36,6 +37,7 @@ const LOCALE_MESSAGES: Record<LocaleCode, Record<string, string>> = {
   ja: jaMessages,
   'zh-Hans': zhHansMessages,
   ru: ruMessages,
+  fr: frMessages,
   pseudo: pseudoMessages,
 }
 

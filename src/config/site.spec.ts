@@ -26,6 +26,12 @@ describe('supportedLocales / defaultLocale', () => {
   })
 
   it('publishes exactly these languages', () => {
-    expect(supportedLocales.map((locale) => locale.code)).toEqual(['en', 'ja', 'zh-Hans', 'ru'])
+    expect(supportedLocales.map((locale) => locale.code)).toEqual([
+      'en',
+      'ja',
+      'zh-Hans',
+      'ru',
+      'fr',
+    ])
   })
 })

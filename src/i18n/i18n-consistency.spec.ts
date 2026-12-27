@@ -57,3 +57,29 @@ describe.each(Object.entries(translations))('%s', (_file, messages) => {
     expect(broken).toEqual([])
   })
 })
+
+// French puts a space before : ; ! ? % and inside « », and the line may break at an ordinary one,
+// which leaves the mark alone on the next line. The two spaces look the same in an editor.
+describe('French', () => {
+  const pages = import.meta.glob<string>('/content/fr/*.md', {
+    eager: true,
+    query: '?raw',
+    import: 'default',
+  })
+
+  it('has a non-breaking space wherever a mark must stay with its word', () => {
+    const texts = {
+      ...translations['./fr/messages.json'],
+      ...Object.fromEntries(
+        Object.entries(pages).flatMap(([file, text]) =>
+          text.split('\n').map((line, index) => [`${file}:${index + 1}`, line]),
+        ),
+      ),
+    }
+    const broken = Object.entries(texts)
+      .filter(([, text]) => / [:;!?%»]|« |[^\s\u00a0][;!?%»]|«[^\u00a0]/.test(text))
+      .map(([place]) => place)
+
+    expect(broken).toEqual([])
+  })
+})

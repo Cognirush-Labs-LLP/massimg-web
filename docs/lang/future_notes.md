@@ -1,20 +1,20 @@
 # Languages: still open
 
-The app has English, Japanese, Simplified Chinese and Russian, and a menu to change between them (`README.md`
-in this folder). Deploying the site makes all of them public.
+The app has English, Japanese, Simplified Chinese, Russian and French, and a menu to change between
+them (`README.md` in this folder). Deploying the site makes all of them public.
 
-## Before deploying Japanese, Chinese and Russian
+## Before deploying the translations
 
 - Have a native speaker of each check all the text, using the review sheet. This matters most for
-  Russian: the Windows app's Russian, which ours builds on, has not been checked either.
+  Russian and French: the Windows app's text, which ours builds on, has not been checked either.
 - Bring each FAQ up to date with the English one (each `translation-decisions.md` says how).
-- Look at all three on Windows. Counts, sizes and progress use the monospace font, and Japanese or Chinese
+- Look at all of them on Windows. Counts, sizes and progress use the monospace font, and Japanese or Chinese
   in it may look poor there. They were only checked on macOS, in Chromium, Firefox and WebKit.
-- See the error messages on screen. Most were only read.
+- See the error messages on screen. In Japanese, Chinese and Russian most were only read.
 
 ## Known, not fixed
 
-- At 375px the tool page's footer takes two rows in Japanese and Russian. English takes one.
+- At 375px the tool page's footer takes two rows in Japanese, Russian and French. English takes one.
 
 ## Later
 

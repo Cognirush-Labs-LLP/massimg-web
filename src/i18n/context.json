@@ -126,7 +126,7 @@
   "preview.frame.originalUnavailable": "Preview screen, in place of the original image when the browser cannot show its format. {filename} is the file name. Compressed is the name of the other view; use the same word as its button.",
   "preview.frame.zoomFit": "Preview screen. Small button that shows the whole image. Keep it short.",
   "preview.frame.zoomActualSize": "Preview screen. Small button that shows the image at its real size. Leave as it is.",
-  "preview.frame.zoomPercent": "Preview screen. The current zoom. {percent} is a number. Leave as it is, unless your language writes percentages differently.",
+  "preview.frame.zoomPercent": "Preview and Edit screens. The current zoom. {percent} is a number. Leave as it is, unless your language writes percentages differently.",
   "preview.frame.inspectorLabel": "Read by screen readers, not shown. Names the picture area, where the arrow keys move the image and + and - zoom.",
   "preview.error.decode": "Preview screen. Error: the file could not be opened. {filename} is the file name. \"Not the kind of image its name suggests\" means, for example, a .jpg file that is not really a JPEG.",
   "preview.error.encode": "Preview screen. Error: the image could not be saved with the chosen settings. {filename} is the file name.",

@@ -741,7 +741,7 @@ describe('PreviewFrame', () => {
       expect(readyFrame.attributes('aria-label')).toBe('Zoom and pan')
     })
 
-    it('+ zooms in, - zooms out, and Shift+0 resets to fit', async () => {
+    it('+ zooms in, and - zooms out', async () => {
       const wrapper = await mountFrame()
       const frame = wrapper.get('[data-testid="preview-frame"]')
 
@@ -751,8 +751,20 @@ describe('PreviewFrame', () => {
       const zoomedScale = previewViewport(wrapper).local.value.scale
       await frame.trigger('keydown', { key: '-' })
       expect(previewViewport(wrapper).local.value.scale).toBeLessThan(zoomedScale)
+    })
 
-      await frame.trigger('keydown', { key: ')' })
+    it.each([
+      ['US', ')'],
+      ['German', '='],
+      ['French', '0'],
+    ])('Shift+0 resets to fit on a %s keyboard, where it types %s', async (_layout, key) => {
+      const wrapper = await mountFrame()
+      previewViewport(wrapper).setLocal({ center: { x: 0.5, y: 0.5 }, scale: 4 })
+
+      await wrapper
+        .get('[data-testid="preview-frame"]')
+        .trigger('keydown', { key, code: 'Digit0', shiftKey: true })
+
       expect(previewViewport(wrapper).local.value).toEqual({ center: { x: 0.5, y: 0.5 }, scale: 1 })
     })
 

@@ -6,8 +6,8 @@ on every operating system.**
 
 ## Where help is welcome
 
-- **Translations.** The app is in English, Japanese, Simplified Chinese and Russian. All but English
-  need a native speaker's review. `docs/lang/README.md` explains how to review a language or add one.
+- **Translations.** The app is in English, Japanese, Simplified Chinese, Russian and French. All but
+  English need a native speaker's review. `docs/lang/README.md` explains how to review a language or add one.
 - **More image formats**, input or output.
 - **Bug fixes.**
 - **Features from the desktop versions** of Mass Image Compressor.
