@@ -7,6 +7,7 @@
 | `zh-Hans/translation-decisions.md` | You write or review Simplified Chinese text. |
 | `ru/translation-decisions.md` | You write or review Russian text. |
 | `fr/translation-decisions.md` | You write or review French text. |
+| `de/translation-decisions.md` | You write or review German text. |
 
 | Language | Interface | FAQ, Desktop page | Privacy, Terms | Reviewed by a native speaker |
 | --- | --- | --- | --- | --- |
@@ -15,6 +16,7 @@
 | Simplified Chinese | Complete | Complete | English, on purpose | No |
 | Russian | Complete | Complete | English, on purpose | No |
 | French | Complete | Complete | English, on purpose | No |
+| German | Complete | Complete | English, on purpose | No |
 
 ## Where the text is
 
@@ -38,7 +40,8 @@ A browser's language matches one of ours when both the language and the script a
 `ja-JP` opens Japanese, and `zh-CN`, `zh-SG` and plain `zh` open Simplified Chinese. `zh-TW`, `zh-HK`
 and `zh-MO` ask for Traditional Chinese, which we do not have, so they do **not** get Simplified: the
 next language in the list is tried. In the same way, Ukrainian, Belarusian and Kazakh browsers do not
-get Russian. Every French browser, such as `fr-CA`, opens French.
+get Russian. Every French browser, such as `fr-CA`, opens French, and every German one, such as
+`de-AT`, opens German.
 
 English addresses have no prefix, so they cannot mean "English on purpose". A Japanese visitor who
 opens a shared `/faq` link gets `/ja/faq` unless they have chosen English.

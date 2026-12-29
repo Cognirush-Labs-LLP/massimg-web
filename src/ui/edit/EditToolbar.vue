@@ -245,6 +245,8 @@ function onDimensionChange(kind: DimensionKind, event: Event): void {
 }
 
 .trailing {
+  flex-wrap: wrap;
+  justify-content: flex-end;
   margin-inline-start: auto;
 }
 

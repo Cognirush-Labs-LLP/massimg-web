@@ -95,6 +95,18 @@ test.describe('a browser set to French', () => {
   })
 })
 
+test.describe('a browser set to German', () => {
+  test.use({ locale: 'de-DE' })
+
+  test('opens in German', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.getByRole('button', { name: 'Bilder auswählen' })).toBeVisible()
+    await expect(menu(page)).toHaveValue('de')
+    expect(pathOf(page)).toBe('/de/')
+    expect(await languageOf(page)).toBe('de')
+  })
+})
+
 test.describe('a browser set to Traditional Chinese', () => {
   test.use({ locale: 'zh-TW' })
 
@@ -105,7 +117,7 @@ test.describe('a browser set to Traditional Chinese', () => {
 })
 
 test.describe('a browser set to a language the site does not have', () => {
-  test.use({ locale: 'de-DE' })
+  test.use({ locale: 'da-DK' })
 
   test('opens in English', async ({ page }) => {
     await page.goto('/')

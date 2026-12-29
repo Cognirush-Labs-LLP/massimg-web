@@ -78,10 +78,12 @@ function textsOf(code: string): Record<string, string> {
   }
 }
 
-describe.each(['ru', 'fr'])('%s', (code) => {
+describe.each(['ru', 'fr', 'de'])('%s', (code) => {
   it('has a non-breaking space between a number and its unit', () => {
     const broken = Object.entries(textsOf(code))
-      .filter(([, text]) => /[\d}] (KB|MB|GB|Мп|млн|Mpx|millions|мегапиксел|mégapixels)/.test(text))
+      .filter(([, text]) =>
+        /[\d}] (KB|MB|GB|Мп|млн|Mpx|millions|мегапиксел|mégapixels|Megapixel|Millionen)/.test(text),
+      )
       .map(([place]) => place)
 
     expect(broken).toEqual([])
@@ -94,6 +96,25 @@ describe('French', () => {
   it('has a non-breaking space wherever a mark must stay with its word', () => {
     const broken = Object.entries(textsOf('fr'))
       .filter(([, text]) => / [:;!?%»]|« |[^\s\u00a0][;!?%»]|«[^\u00a0]/.test(text))
+      .map(([place]) => place)
+
+    expect(broken).toEqual([])
+  })
+})
+
+describe('German', () => {
+  it('has a non-breaking space before % and inside z. B.', () => {
+    const broken = Object.entries(textsOf('de'))
+      .filter(([, text]) => /[^\u00a0]%|z\.[^\u00a0]?B\./.test(text))
+      .map(([place]) => place)
+
+    expect(broken).toEqual([])
+  })
+
+  // The closing mark looks like an English opening one, so ” or " is easy to type instead.
+  it('closes every „ with “', () => {
+    const broken = Object.entries(textsOf('de'))
+      .filter(([, text]) => /["”]/.test(text) || !/^[^„“]*(„[^„“]*“[^„“]*)*$/.test(text))
       .map(([place]) => place)
 
     expect(broken).toEqual([])

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 // App header (docs/ui-design.md §2): wordmark, and (mobile only) the Options button that opens
-// the settings drawer. The wordmark stays first and the button sticks to the inline-end edge via
-// `.header-spacer` so neither crowds the other on narrow screens.
+// the settings drawer. The wordmark stays first and the button sticks to the inline-end edge.
 import { t } from '@/i18n/t'
 import type { StageMode } from '@/stores/ui'
 
@@ -25,7 +24,6 @@ function handleOptionsClick(event: MouseEvent): void {
       <img class="wordmark-icon" src="/icons/mic192.png" alt="" width="32" height="32" />
       <span class="wordmark-text">{{ t('site.nav.home') }}</span>
     </div>
-    <div class="header-spacer" />
     <button
       v-if="!isDesktop && stageMode !== 'processing'"
       type="button"
@@ -44,7 +42,7 @@ function handleOptionsClick(event: MouseEvent): void {
   display: flex;
   flex: none;
   align-items: center;
-  gap: 1rem;
+  gap: 12px;
   block-size: 58px;
   padding-inline: 18px;
   border-block-end: 1px solid var(--color-border-group);
@@ -84,15 +82,12 @@ function handleOptionsClick(event: MouseEvent): void {
   }
 }
 
-.header-spacer {
-  flex: 1;
-}
-
 .options-button {
   display: flex;
   flex: none;
   align-items: center;
   gap: 7px;
+  margin-inline-start: auto;
   min-block-size: 44px;
   padding-block: 9px;
   padding-inline: 15px;

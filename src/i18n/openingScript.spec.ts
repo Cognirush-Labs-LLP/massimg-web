@@ -25,9 +25,9 @@ function openedAt(
 describe('openingScript', () => {
   it('opens in the first of the browser’s languages that the site has', () => {
     expect(openedAt('/', { languages: ['ja-JP', 'en'] })).toBe('/ja/')
-    expect(openedAt('/', { languages: ['de', 'JA'] })).toBe('/ja/')
+    expect(openedAt('/', { languages: ['da', 'JA'] })).toBe('/ja/')
     expect(openedAt('/', { languages: ['en-GB', 'ja'] })).toBeNull()
-    expect(openedAt('/', { languages: ['de', 'es'] })).toBeNull()
+    expect(openedAt('/', { languages: ['da', 'sv'] })).toBeNull()
     expect(openedAt('/', {})).toBeNull()
   })
 
@@ -44,6 +44,12 @@ describe('openingScript', () => {
   it('opens French in any country', () => {
     for (const tag of ['fr', 'fr-FR', 'fr-CA', 'fr-BE', 'fr-CH']) {
       expect(openedAt('/faq', { languages: [tag] }), tag).toBe('/fr/faq')
+    }
+  })
+
+  it('opens German in any country', () => {
+    for (const tag of ['de', 'de-DE', 'de-AT', 'de-CH']) {
+      expect(openedAt('/faq', { languages: [tag] }), tag).toBe('/de/faq')
     }
   })
 

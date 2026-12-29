@@ -32,6 +32,7 @@ describe('supportedLocales / defaultLocale', () => {
       'zh-Hans',
       'ru',
       'fr',
+      'de',
     ])
   })
 })

@@ -184,6 +184,19 @@ test('mobile (<900px): the action bar takes its own space rather than covering t
   expect(geometry!.bodyPaddingBottom).toBe(geometry!.bodyPaddingTop)
 })
 
+// 360px is the width of many Android phones, and German has the longest Options button.
+test('mobile (<900px): the app name beside the Options button is not cut off', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 })
+  for (const path of ['/', '/de/']) {
+    await page.goto(path)
+    await expect(page.getByTestId('options-button')).toBeVisible()
+    const cutOff = await page
+      .locator('.wordmark-text')
+      .evaluate((name) => name.scrollWidth - name.clientWidth)
+    expect(cutOff, path).toBe(0)
+  }
+})
+
 test('mobile (<900px): the open drawer reaches its last control without reserving a bar height', async ({
   page,
 }) => {

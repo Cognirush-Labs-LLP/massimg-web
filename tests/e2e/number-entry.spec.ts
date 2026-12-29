@@ -1,13 +1,14 @@
 import { expect, test } from '@playwright/test'
 
 // Typed one key at a time in a real browser: the field is redrawn between keys, which is what once
-// turned "1.5" into 15. The German browser shows that numbers follow the interface language instead.
+// turned "1.5" into 15. The Danish browser writes decimal commas and is a language the app does
+// not have, which shows that numbers follow the interface language instead.
 // Rules: docs/culture-specific/README.md.
 
 const SETTINGS_MODULE_PATH = '/src/stores/settings.ts'
 const NUMBERS_MODULE_PATH = '/src/i18n/numbers.ts'
 
-test.use({ locale: 'de-DE' })
+test.use({ locale: 'da-DK' })
 
 test('the size field reads a period, a comma and full-width digits', async ({ page }) => {
   await page.goto('/')
@@ -34,13 +35,17 @@ test('the size field reads a period, a comma and full-width digits', async ({ pa
 })
 
 test('sizes follow the interface language, not the browser', async ({ page }) => {
-  for (const path of ['/', '/ja/']) {
+  for (const [path, shown] of [
+    ['/', '12.33\u00a0MB'],
+    ['/ja/', '12.33\u00a0MB'],
+    ['/de/', '12,33\u00a0MB'],
+  ] as const) {
     await page.goto(path)
     await expect(page.getByTestId('quality-target-size')).toBeVisible()
     const size = await page.evaluate(async (modulePath) => {
       const { formatSize } = await import(/* @vite-ignore */ modulePath)
       return formatSize(12_334_000) as string
     }, NUMBERS_MODULE_PATH)
-    expect(size).toBe('12.33\u00a0MB')
+    expect(size).toBe(shown)
   }
 })

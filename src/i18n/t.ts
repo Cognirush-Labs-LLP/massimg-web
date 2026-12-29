@@ -15,6 +15,7 @@
 // output of two t() calls (or a t() call with other text) — that is enforced
 // separately by the `local/no-translated-string-concat` ESLint rule, see
 // eslint.config.js and eslint-rules/no-translated-string-concat.js.
+import deMessages from './de/messages.json'
 import enMessages from './en/messages.json'
 import frMessages from './fr/messages.json'
 import jaMessages from './ja/messages.json'
@@ -38,6 +39,7 @@ const LOCALE_MESSAGES: Record<LocaleCode, Record<string, string>> = {
   'zh-Hans': zhHansMessages,
   ru: ruMessages,
   fr: frMessages,
+  de: deMessages,
   pseudo: pseudoMessages,
 }
 

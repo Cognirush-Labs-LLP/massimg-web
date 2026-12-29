@@ -508,3 +508,22 @@ test('Edit has no automated accessibility violations', async ({ page }) => {
 
   await expectNoViolations(page, 'edit-root')
 })
+
+test('the buttons for an existing edit stay inside a 320px screen', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 })
+  // German has the widest set of these three buttons.
+  await page.goto('/de/')
+  await seedOne(page)
+  await expect(page.getByTestId('preview-image')).toBeVisible()
+  await openEdit(page)
+  await page.getByTestId('edit-rotate-right').click()
+  await page.getByTestId('edit-apply').click()
+  await expectPreviewFinishes(page)
+  await openEdit(page)
+
+  for (const button of ['edit-remove', 'edit-cancel', 'edit-apply']) {
+    const box = await page.getByTestId(button).boundingBox()
+    expect(box!.x).toBeGreaterThanOrEqual(0)
+    expect(box!.x + box!.width).toBeLessThanOrEqual(320)
+  }
+})
