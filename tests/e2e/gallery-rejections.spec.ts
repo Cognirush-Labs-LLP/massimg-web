@@ -154,3 +154,40 @@ test('the image list can still be reached on a small phone while the rejection p
     await expect(row).toBeInViewport({ ratio: 0.9 })
   }
 })
+
+for (const [path, width, height] of [
+  ['/', 1280, 800],
+  ['/ru/', 320, 640],
+] as const) {
+  test(`a long rejection list scrolls inside its panel and leaves room for the images (${path}, ${width}×${height})`, async ({
+    page,
+  }) => {
+    const { png, png2 } = writeFixtures()
+    const dir = mkdtempSync(join(tmpdir(), 'gallery-rejections-many-'))
+    const refused = Array.from({ length: 60 }, (_, index) => {
+      const file = join(dir, `bad${index}.psd`)
+      writeFileSync(file, Buffer.concat([Buffer.from('8BPS'), Buffer.alloc(20)]))
+      return file
+    })
+
+    await page.setViewportSize({ width, height })
+    await page.goto(path)
+    const chooserPromise = page.waitForEvent('filechooser')
+    await page.locator('.select-images').click()
+    await (await chooserPromise).setFiles([png, png2, ...refused])
+    await page.getByTestId('gallery-view-toggle').click()
+
+    const entries = page.getByTestId('rejection-entry')
+    await expect(entries).toHaveCount(60)
+
+    // By keyboard, which needs the scrolling part itself to take focus.
+    await page.getByTestId('rejection-entries').focus()
+    await page.keyboard.press('End')
+    await expect(entries.last()).toBeInViewport({ ratio: 0.9 })
+    await expect(page.getByTestId('rejection-dismiss')).toBeInViewport({ ratio: 0.99 })
+
+    const row = page.getByTestId('gallery-list-row-open').last()
+    await row.scrollIntoViewIfNeeded()
+    await expect(row).toBeInViewport({ ratio: 0.9 })
+  })
+}

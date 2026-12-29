@@ -5,6 +5,7 @@
 // not inside Gallery.vue itself — a selection that adds exactly one image auto-opens Preview
 // (R-M1), unmounting Gallery immediately, so a rejection from that same selection would otherwise
 // vanish the instant it appeared had this lived inside Gallery's own component tree.
+import { useId } from 'vue'
 import { storeToRefs } from 'pinia'
 import { t } from '@/i18n/t'
 import { useBatchStore } from '@/stores/batch'
@@ -12,12 +13,13 @@ import { describeRejection } from './rejectionText'
 
 const batchStore = useBatchStore()
 const { rejections } = storeToRefs(batchStore)
+const headingId = useId()
 </script>
 
 <template>
   <section v-if="rejections.length > 0" class="rejection-list" data-testid="rejection-list">
     <div class="rejection-header">
-      <h2>{{ t('rejection.heading') }}</h2>
+      <h2 :id="headingId">{{ t('rejection.heading') }}</h2>
       <button
         type="button"
         class="dismiss"
@@ -27,7 +29,8 @@ const { rejections } = storeToRefs(batchStore)
         {{ t('rejection.dismiss') }}
       </button>
     </div>
-    <ul>
+    <!-- Focusable so that it can be scrolled by keyboard, which Safari does not offer by itself. -->
+    <ul :aria-labelledby="headingId" tabindex="0" data-testid="rejection-entries">
       <li v-for="entry in rejections" :key="entry.id" data-testid="rejection-entry">
         {{ describeRejection(entry) }}
       </li>
@@ -36,7 +39,12 @@ const { rejections } = storeToRefs(batchStore)
 </template>
 
 <style scoped>
+/* The page around this panel does not scroll, so a long list has to scroll in here. */
 .rejection-list {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  max-block-size: 25%;
   margin-block: 10px 0;
   margin-inline: 18px;
   padding-block: 12px;
@@ -49,6 +57,7 @@ const { rejections } = storeToRefs(batchStore)
 
 .rejection-header {
   display: flex;
+  flex: none;
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
@@ -77,8 +86,10 @@ ul {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-block-size: 0;
   margin: 0;
   padding: 0;
+  overflow-y: auto;
   list-style: none;
 }
 

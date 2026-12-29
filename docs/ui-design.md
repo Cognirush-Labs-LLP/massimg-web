@@ -1146,6 +1146,9 @@ above. Every entry names the actual file, states the actual value and the actual
 cap (not just "too large"), and states what to do next (R-I20). The entry for too many images
 names only the cap.
 
+The panel takes up to a quarter of the tool's height. A longer list scrolls inside it, also by
+keyboard, with the heading and **Dismiss** always in view.
+
 Two behaviours that are easy to get wrong:
 
 - **Rejecting some files never blocks the rest** — the acceptable files in the
