@@ -17,7 +17,7 @@ interface sees `12.33 MB`; the German interface shows `12,33 MB`.
   Russian or `Mo` in French.
 - The space before the unit is non-breaking, so that a line never ends between the two.
 - A percentage is always a translated text, never a number and `%` in the code: French and
-  German write `50 %`.
+  German write `50 %`, Portuguese `50%`.
 - Do not call `Intl.NumberFormat` without a locale. It then uses the browser's language, which put
   German commas, and even Arabic digits, into English and Japanese text.
 - The report is different on purpose: always English, with a decimal point (R-L3).

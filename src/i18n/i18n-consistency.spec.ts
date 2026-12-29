@@ -78,11 +78,13 @@ function textsOf(code: string): Record<string, string> {
   }
 }
 
-describe.each(['ru', 'fr', 'de'])('%s', (code) => {
+describe.each(['ru', 'fr', 'de', 'pt-BR'])('%s', (code) => {
   it('has a non-breaking space between a number and its unit', () => {
     const broken = Object.entries(textsOf(code))
       .filter(([, text]) =>
-        /[\d}] (KB|MB|GB|Мп|млн|Mpx|millions|мегапиксел|mégapixels|Megapixel|Millionen)/.test(text),
+        /[\d}] (KB|MB|GB|Мп|млн|Mpx|millions|мегапиксел|mégapixels|Megapixel|Millionen|megapixels|milhões)/.test(
+          text,
+        ),
       )
       .map(([place]) => place)
 

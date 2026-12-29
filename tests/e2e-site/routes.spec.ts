@@ -165,6 +165,37 @@ const ROUTES: PublicRoute[] = [
     heading: 'Credits und Lizenzen',
   },
   { path: '/de/desktop', file: 'de/desktop.html', title: /^Desktop-App/, heading: 'Desktop-App' },
+  {
+    path: '/pt-BR/',
+    file: 'pt-BR/index.html',
+    title: /gratuita e de código aberto$/,
+    heading: null,
+  },
+  { path: '/pt-BR/faq', file: 'pt-BR/faq.html', title: /^FAQ/, heading: 'Perguntas frequentes' },
+  {
+    path: '/pt-BR/privacy',
+    file: 'pt-BR/privacy.html',
+    title: /^Privacidade/,
+    heading: 'Privacy Policy',
+  },
+  {
+    path: '/pt-BR/terms',
+    file: 'pt-BR/terms.html',
+    title: /^Termos de uso/,
+    heading: 'Terms of Service',
+  },
+  {
+    path: '/pt-BR/credits',
+    file: 'pt-BR/credits.html',
+    title: /^Créditos e licenças/,
+    heading: 'Créditos e licenças',
+  },
+  {
+    path: '/pt-BR/desktop',
+    file: 'pt-BR/desktop.html',
+    title: /^Aplicativo para computador/,
+    heading: 'Aplicativo para computador',
+  },
 ]
 
 /** Records page errors and console errors, so a page that renders but throws still fails. */
@@ -215,7 +246,7 @@ for (const route of ROUTES) {
       if (route.heading === null) {
         await expect(
           page.getByRole('button', {
-            name: /^(Select images|画像を選択|选择图片|Выбрать изображения|Choisir des images|Bilder auswählen)$/,
+            name: /^(Select images|画像を選択|选择图片|Выбрать изображения|Choisir des images|Bilder auswählen|Selecionar imagens)$/,
           }),
         ).toBeVisible()
       } else {

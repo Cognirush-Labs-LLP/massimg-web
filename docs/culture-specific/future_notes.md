@@ -4,11 +4,13 @@ Found in the review of 2026-12-24 and not fixed. `README.md` in this folder has 
 
 ## For more European languages
 
-- **Plural forms.** `t()` has one text per key, so English shows "1 images". Russian, French
-  and German avoid the problem by putting the number after the noun (`docs/lang/ru/translation-decisions.md`),
-  and other languages can do the same. If one cannot, `Intl.PluralRules` tells which form a number needs.
+- **Plural forms.** `t()` has one text per key, so English shows "1 images". Russian, French,
+  German and Portuguese avoid the problem by putting the number after the noun
+  (`docs/lang/ru/translation-decisions.md`), and other languages can do the same. If one
+  cannot, `Intl.PluralRules` tells which form a number needs.
 - **Longer text.** Nothing tests text longer than the English automatically. Russian,
-  French and German were checked by eye. Russian short texts are about 30% longer than English.
+  French, German and Portuguese were checked by eye. Russian short texts are about 30%
+  longer than English.
 
 ## Smaller
 

@@ -8,6 +8,7 @@
 | `ru/translation-decisions.md` | You write or review Russian text. |
 | `fr/translation-decisions.md` | You write or review French text. |
 | `de/translation-decisions.md` | You write or review German text. |
+| `pt-BR/translation-decisions.md` | You write or review Brazilian Portuguese text. |
 
 | Language | Interface | FAQ, Desktop page | Privacy, Terms | Reviewed by a native speaker |
 | --- | --- | --- | --- | --- |
@@ -17,6 +18,7 @@
 | Russian | Complete | Complete | English, on purpose | No |
 | French | Complete | Complete | English, on purpose | No |
 | German | Complete | Complete | English, on purpose | No |
+| Brazilian Portuguese | Complete | Complete | English, on purpose | No |
 
 ## Where the text is
 
@@ -41,7 +43,7 @@ A browser's language matches one of ours when both the language and the script a
 and `zh-MO` ask for Traditional Chinese, which we do not have, so they do **not** get Simplified: the
 next language in the list is tried. In the same way, Ukrainian, Belarusian and Kazakh browsers do not
 get Russian. Every French browser, such as `fr-CA`, opens French, and every German one, such as
-`de-AT`, opens German.
+`de-AT`, opens German. `pt-PT` opens Brazilian Portuguese, which its readers understand.
 
 English addresses have no prefix, so they cannot mean "English on purpose". A Japanese visitor who
 opens a shared `/faq` link gets `/ja/faq` unless they have chosen English.
@@ -94,9 +96,8 @@ source: copy corrections into them, and do not commit the sheet.
 2. Translate `content/en/faq.md` and `content/en/desktop.md`. Leave Privacy and Terms in English
    until someone qualified has reviewed a translation.
 3. Add the language to `src/config/locales.ts` and `src/i18n/t.ts`, and its pages to
-   `tests/e2e-site/routes.spec.ts`. The opening script ignores the country, so `pt-BR` would also
-   match a browser set to Portugal. Two languages that differ only by country (`pt-BR` and `pt-PT`)
-   need a change there first.
+   `tests/e2e-site/routes.spec.ts`. The opening script ignores the country, so two languages that
+   differ only by country (`pt-BR` and `pt-PT`) need a change there first.
 4. Correct the two FAQ answers that list the languages, in every language ("Can I change the
    language?" and "Can I help translate the app into my language?").
 5. Record the terms and style in `<language>/translation-decisions.md`, and add the language to the

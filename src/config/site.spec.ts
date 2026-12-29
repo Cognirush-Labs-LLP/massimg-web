@@ -33,6 +33,7 @@ describe('supportedLocales / defaultLocale', () => {
       'ru',
       'fr',
       'de',
+      'pt-BR',
     ])
   })
 })

@@ -911,6 +911,8 @@ i18n/
     messages.json    key -> string
   de/
     messages.json    key -> string
+  pt-BR/
+    messages.json    key -> string
 ```
 
 `context.json` exists once for the whole project, keyed the same way as every locale's messages. It carries one short note per key: which screen and control the string is on, what it means where that is unclear, what each placeholder stands for, what stays in English and whether space is tight. A translator needs that whichever locale they are translating into, so the file is never translated and never duplicated per locale. Every locale's `messages.json` is read alongside this same one file. A CI check fails when a key exists in any locale's `messages.json` without an entry in `context.json`, or when a key exists in `context.json` with no entry in the default locale's `messages.json`. The same test fails when a note is empty or does not name every placeholder of its English string.

@@ -53,6 +53,12 @@ describe('openingScript', () => {
     }
   })
 
+  it('opens Brazilian Portuguese in any country, Portugal included', () => {
+    for (const tag of ['pt', 'pt-BR', 'pt-PT', 'pt-AO']) {
+      expect(openedAt('/faq', { languages: [tag] }), tag).toBe('/pt-BR/faq')
+    }
+  })
+
   it('opens Simplified Chinese for the browsers that ask for it, and not for Traditional', () => {
     for (const tag of ['zh', 'zh-CN', 'zh-SG', 'zh-Hans', 'zh-Hans-CN', 'ZH-cn']) {
       expect(openedAt('/faq', { languages: [tag] }), tag).toBe('/zh-Hans/faq')

@@ -20,6 +20,7 @@ import enMessages from './en/messages.json'
 import frMessages from './fr/messages.json'
 import jaMessages from './ja/messages.json'
 import pseudoMessages from './pseudo/messages'
+import ptBRMessages from './pt-BR/messages.json'
 import ruMessages from './ru/messages.json'
 import zhHansMessages from './zh-Hans/messages.json'
 import { currentLocale, type LocaleCode } from './locale'
@@ -40,6 +41,7 @@ const LOCALE_MESSAGES: Record<LocaleCode, Record<string, string>> = {
   ru: ruMessages,
   fr: frMessages,
   de: deMessages,
+  'pt-BR': ptBRMessages,
   pseudo: pseudoMessages,
 }
 

@@ -16,7 +16,7 @@ Non. L'outil fonctionne dans votre navigateur, sans inscription, sans connexion 
 Oui. L'[application de bureau](/desktop) est destinée aux très grands lots et aux très gros fichiers, sans les limites d'un navigateur. Pour un usage courant, cet outil web suffit.
 
 **Puis-je changer de langue ?**
-Oui. L'application est disponible en anglais, en japonais, en chinois simplifié, en russe, en français et en allemand. Elle s'ouvre dans la langue de votre navigateur si celle-ci en fait partie, et sinon en anglais. Pour en changer, utilisez le menu **Langue**, sous **Options supplémentaires** ou en bas des pages comme celle-ci. Votre navigateur retient votre choix.
+Oui. L'application est disponible en anglais, en japonais, en chinois simplifié, en russe, en français, en allemand et en portugais du Brésil. Elle s'ouvre dans la langue de votre navigateur si celle-ci en fait partie, et sinon en anglais. Pour en changer, utilisez le menu **Langue**, sous **Options supplémentaires** ou en bas des pages comme celle-ci. Votre navigateur retient votre choix.
 
 ## 2. Confidentialité
 
@@ -178,7 +178,7 @@ Quelques bibliothèques d'images open source bien connues se chargent d'ouvrir, 
 ## 10. Contribuer et nous contacter
 
 **Puis-je aider à traduire l'application dans ma langue ?**
-Oui, avec plaisir. Pour l'instant, l'application est en anglais, en japonais, en chinois simplifié, en russe, en français et en allemand. Ouvrez une pull request sur [GitHub]({{sourceUrl}}), ou écrivez à [{{supportEmail}}](mailto:{{supportEmail}}) pour nous dire dans quelle langue vous aimeriez aider.
+Oui, avec plaisir. Pour l'instant, l'application est en anglais, en japonais, en chinois simplifié, en russe, en français, en allemand et en portugais du Brésil. Ouvrez une pull request sur [GitHub]({{sourceUrl}}), ou écrivez à [{{supportEmail}}](mailto:{{supportEmail}}) pour nous dire dans quelle langue vous aimeriez aider.
 
 **Puis-je contribuer au logiciel lui-même, par exemple corriger un bug ou ajouter un format d'image plus récent ?**
 Oui. Ouvrez une pull request sur [GitHub]({{sourceUrl}}), ou écrivez d'abord à [{{supportEmail}}](mailto:{{supportEmail}}) si vous voulez discuter de votre idée.

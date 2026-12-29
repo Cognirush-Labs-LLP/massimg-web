@@ -107,6 +107,18 @@ test.describe('a browser set to German', () => {
   })
 })
 
+test.describe('a browser set to Brazilian Portuguese', () => {
+  test.use({ locale: 'pt-BR' })
+
+  test('opens in Brazilian Portuguese', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.getByRole('button', { name: 'Selecionar imagens' })).toBeVisible()
+    await expect(menu(page)).toHaveValue('pt-BR')
+    expect(pathOf(page)).toBe('/pt-BR/')
+    expect(await languageOf(page)).toBe('pt-BR')
+  })
+})
+
 test.describe('a browser set to Traditional Chinese', () => {
   test.use({ locale: 'zh-TW' })
 
