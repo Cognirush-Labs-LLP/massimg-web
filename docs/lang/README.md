@@ -48,9 +48,14 @@ get Russian. Every French browser, such as `fr-CA`, opens French, and every Germ
 English addresses have no prefix, so they cannot mean "English on purpose". A Japanese visitor who
 opens a shared `/faq` link gets `/ja/faq` unless they have chosen English.
 
-The language menu is the last item in **Additional options**. The FAQ, Privacy and other pages have it
-in their footer. The tool's own footer does not: on a phone it would add a row and shrink the stage.
-Only the menu saves a choice, in `localStorage`; opening a `/ja/` address does not.
+The language menu is the last item in **Additional options**. The FAQ, Privacy and other pages have a
+row of links in their footer instead, because search engines follow links and cannot use a menu. The
+tool's own footer has neither: it would add a row and shrink the stage. Only the menu and those links
+save a choice, in `localStorage`; opening a `/ja/` address does not.
+
+A page with no translation, such as `/ja/privacy`, shows the English text. It names the English page as
+its canonical address and is left out of the sitemap and the `hreflang` links, or search engines would
+see copies. Adding its file to `content/<language>/` undoes all of that at the next build.
 
 Things that look removable but are not:
 

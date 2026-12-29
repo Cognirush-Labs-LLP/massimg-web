@@ -1,4 +1,4 @@
-import { readdirSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { join, sep } from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
 
@@ -217,6 +217,13 @@ function fileUrl({ path, file }: PublicRoute): string {
   return file.endsWith('index.html') ? path : `/${file}`
 }
 
+/** Privacy and Terms are in English in every language, so the English page is the one to index. */
+function canonicalPathOf({ path }: PublicRoute): string {
+  return path.replace(/^\/[^/]+(?=\/(privacy|terms)$)/, '')
+}
+
+const INDEXED = ROUTES.filter((route) => canonicalPathOf(route) === route.path)
+
 function canonicalOf(html: string): string {
   const match = /<link[^>]*\brel=["']canonical["'][^>]*\bhref=["']([^"']+)["']/i.exec(html)
   return match?.[1] ?? ''
@@ -257,7 +264,9 @@ for (const route of ROUTES) {
       expect(errors).toEqual([])
     })
 
-    test('is real HTML before any script runs, with its own canonical URL', async ({ request }) => {
+    test('is real HTML before any script runs, with the right canonical URL', async ({
+      request,
+    }) => {
       // The file itself, not what the router would draw: this is what a crawler receives.
       const response = await request.get(fileUrl(route))
       expect(response.status()).toBe(200)
@@ -267,7 +276,17 @@ for (const route of ROUTES) {
       if (route.heading !== null) {
         expect(html).toContain(route.heading)
       }
-      expect(canonicalOf(html)).toMatch(new RegExp(`${route.path}$`))
+      expect(new URL(canonicalOf(html)).pathname).toBe(canonicalPathOf(route))
+
+      // The translations a crawler is told about, and can follow links to.
+      const hreflangs = [...html.matchAll(/<link[^>]*rel="alternate"[^>]*hreflang="([^"]+)"/g)]
+      expect(hreflangs).toHaveLength(/\/(privacy|terms)$/.test(route.path) ? 0 : 8)
+      if (route.heading !== null) {
+        const page = route.path.split('/').pop()!
+        for (const prefix of ['', '/ja', '/zh-Hans', '/ru', '/fr', '/de', '/pt-BR']) {
+          expect(html).toMatch(new RegExp(`<a [^>]*href="${prefix}/${page}"[^>]*hreflang=`))
+        }
+      }
     })
   })
 }
@@ -341,7 +360,7 @@ test('the footer and header reach every public page without a reload', async ({ 
 })
 
 test.describe('sitemap.xml', () => {
-  test('lists every built page exactly once, under the same URL each page declares as canonical', async ({
+  test('lists every page that is not a copy exactly once, under its canonical URL', async ({
     request,
   }) => {
     const response = await request.get('/sitemap.xml')
@@ -353,10 +372,10 @@ test.describe('sitemap.xml', () => {
     const locations = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]!)
 
     expect(new Set(locations).size, 'no page is listed twice').toBe(locations.length)
-    expect(locations).toHaveLength(ROUTES.length)
+    expect(locations).toHaveLength(INDEXED.length)
     expect(locations.some((location) => location.includes('404'))).toBe(false)
 
-    for (const route of ROUTES) {
+    for (const route of INDEXED) {
       const page = await request.get(fileUrl(route))
       const canonical = canonicalOf(await page.text())
       expect(canonical, `${route.path} declares a canonical URL`).not.toBe('')
@@ -365,6 +384,25 @@ test.describe('sitemap.xml', () => {
       )
     }
   })
+})
+
+test('llms.txt lists the same pages, each with its whole title and description', async ({
+  request,
+}) => {
+  const response = await request.get('/llms.txt')
+  expect(response.status()).toBe(200)
+  const lines = (await response.text()).split('\n').filter((line) => line.startsWith('- ['))
+
+  expect(lines).toHaveLength(INDEXED.length)
+  for (const { path } of INDEXED) {
+    const [, language = 'en', page = 'tool'] = /^(?:\/(.+)(?=\/))?\/(.+)?$/.exec(path)!
+    const messages = JSON.parse(
+      readFileSync(join(process.cwd(), 'src/i18n', language, 'messages.json'), 'utf8'),
+    ) as Record<string, string>
+    const line = lines.find((line) => new URL(/\]\(([^)]+)\)/.exec(line)![1]!).pathname === path)
+    expect(line).toContain(`[${messages[`site.seo.${page}.title`]}](`)
+    expect(line?.endsWith(`: ${messages[`site.seo.${page}.description`]}`), line).toBe(true)
+  }
 })
 
 test.describe('robots.txt', () => {

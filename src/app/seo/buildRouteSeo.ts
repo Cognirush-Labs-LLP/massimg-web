@@ -7,9 +7,12 @@ export interface RouteSeoInput {
   /** Language and writing direction of the page, set on <html>. */
   lang: LocaleCode
   dir: 'ltr' | 'rtl'
-  /** This page's path in every published language, itself included; empty if there is only one. */
+  /** This page's path in every language it is written in, itself included; empty if only one. */
   alternates: { hreflang: string; path: string }[]
-  /** Router path, e.g. '/', '/faq'. Combined with siteBaseUrl for the canonical URL and JSON-LD `url`. */
+  /**
+   * The path search engines should list this page under, e.g. '/', '/faq'. Combined with siteBaseUrl
+   * for the canonical URL, `og:url` and JSON-LD `url`.
+   */
   path: string
   title: string
   description: string
@@ -73,6 +76,7 @@ export function buildRouteSeo(input: RouteSeoInput): RouteSeoHead {
         '@type': 'WebApplication',
         name: siteName,
         url: canonical,
+        inLanguage: input.lang,
         description: input.description,
         applicationCategory: 'MultimediaApplication',
         operatingSystem: 'Any',
@@ -90,6 +94,7 @@ export function buildRouteSeo(input: RouteSeoInput): RouteSeoHead {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
         url: canonical,
+        inLanguage: input.lang,
         mainEntity: input.faqEntries.map((entry) => ({
           '@type': 'Question',
           name: entry.question,

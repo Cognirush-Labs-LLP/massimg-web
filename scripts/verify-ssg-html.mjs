@@ -93,8 +93,9 @@ console.log(
 )
 
 // T45 (R-S6, Technical Design §12.5): every route's <title> and canonical <link> must be
-// non-empty and distinct from every other route's — proven here the same way F1 was, by reading
-// the built files off disk rather than executing anything.
+// non-empty, and the canonical must be the route's own address, unless the page has no translation
+// and shows the English text: that one must name the English page. Proven here the same way F1 was,
+// by reading the built files off disk rather than executing anything.
 
 function extractTitle(html) {
   return /<title>([^<]*)<\/title>/i.exec(html)?.[1]?.trim() ?? ''
@@ -131,6 +132,9 @@ const seoEntries = pageFiles.map((file) => {
   const html = readFileSync(join(dist, file), 'utf8')
   return {
     file,
+    path: `/${file.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '')}`,
+    // Set on the pages that come from content/: the language their text is written in.
+    contentLang: /<article[^>]*\blang="([^"]*)"/i.exec(html)?.[1],
     title: extractTitle(html),
     canonical: extractCanonical(html),
     lang: /<html[^>]*\blang="([^"]*)"/i.exec(html)?.[1] ?? '',
@@ -142,11 +146,24 @@ const seoEntries = pageFiles.map((file) => {
 
 const rootLang = seoEntries.find((entry) => entry.file === 'index.html')?.lang
 const canonicals = new Set(seoEntries.map((entry) => entry.canonical))
+const isUntranslated = ({ contentLang, lang }) => contentLang !== undefined && contentLang !== lang
+const ownCanonicals = seoEntries
+  .filter((entry) => !isUntranslated(entry))
+  .map((entry) => entry.canonical)
 
-for (const { file, title, canonical, lang, alternates } of seoEntries) {
+for (const entry of seoEntries) {
+  const { file, path, title, canonical, lang, alternates } = entry
   const problems = []
   if (!title) problems.push('has no <title>')
-  if (!canonical) problems.push('has no canonical <link>')
+  const expectedPath = isUntranslated(entry) ? path.slice(`/${lang}`.length) : path
+  if (!canonical) {
+    problems.push('has no canonical <link>')
+  } else if (new URL(canonical).pathname !== expectedPath) {
+    problems.push(`names ${canonical} as canonical, expected ${expectedPath}`)
+  }
+  if (isUntranslated(entry) && alternates.length > 0) {
+    problems.push('has no translation but declares hreflang alternates')
+  }
 
   // Files in dist/ja/ are Japanese; files directly in dist/ are in the default language.
   const expectedLang = file.includes('/') ? file.split('/')[0] : rootLang
@@ -174,13 +191,13 @@ if (duplicateTitle) {
   seoFailed = true
 }
 
-const duplicateCanonical = firstDuplicate(seoEntries.map((entry) => entry.canonical))
+const duplicateCanonical = firstDuplicate(ownCanonicals)
 if (duplicateCanonical) {
   console.error(`T45 check: canonical "${duplicateCanonical}" is shared by more than one route.`)
   seoFailed = true
 }
 
-// R-S8/R-S9: sitemap.xml lists exactly the real routes, and robots.txt's Sitemap: line matches it.
+// R-S8/R-S9: sitemap.xml lists exactly the routes that are their own canonical page, and robots.txt's Sitemap: line matches it.
 
 const sitemapFile = join(dist, 'sitemap.xml')
 const robotsFile = join(dist, 'robots.txt')
@@ -195,9 +212,9 @@ if (!existsSync(sitemapFile)) {
   const sitemapXml = readFileSync(sitemapFile, 'utf8')
   const sitemapLocs = [...sitemapXml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((match) => match[1])
 
-  if (sitemapLocs.length !== pageFiles.length) {
+  if ([...sitemapLocs].sort().join('\n') !== [...ownCanonicals].sort().join('\n')) {
     console.error(
-      `T45 check: sitemap.xml lists ${sitemapLocs.length} URLs, expected exactly ${pageFiles.length} real routes.`,
+      `T45 check: sitemap.xml lists ${sitemapLocs.length} URLs, expected exactly the ${ownCanonicals.length} canonical ones.`,
     )
     seoFailed = true
   }
@@ -218,7 +235,7 @@ if (seoFailed) {
 }
 
 console.log(
-  `T45 check: all ${seoEntries.length} routes have distinct, non-empty titles and canonical tags, and sitemap.xml/robots.txt agree — pass.`,
+  `T45 check: all ${seoEntries.length} routes have a title and the right canonical tag, and sitemap.xml (${ownCanonicals.length} URLs) and robots.txt agree — pass.`,
 )
 
 // T49 (R-V4): the licence texts the credits page links must actually be in dist/, and must stay

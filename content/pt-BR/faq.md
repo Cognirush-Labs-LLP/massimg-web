@@ -16,7 +16,7 @@ Não. A ferramenta funciona no navegador, sem cadastro, sem login e sem históri
 Sim. O [aplicativo para computador](/desktop) serve para lotes ou arquivos muito grandes, sem os limites de um navegador. Para o dia a dia, esta ferramenta web dá conta sozinha.
 
 **Posso mudar o idioma?**
-Sim. O aplicativo está disponível em inglês, japonês, chinês simplificado, russo, francês, alemão e português do Brasil. Ele abre no idioma do navegador, se for um desses, ou então em inglês. Para mudar, use o menu **Idioma** em **Mais opções** ou no fim de páginas como esta. O navegador lembra a sua escolha.
+Sim. O aplicativo está disponível em inglês, japonês, chinês simplificado, russo, francês, alemão e português do Brasil. Ele abre no idioma do navegador, se for um desses, ou então em inglês. Para mudar, use o menu **Idioma** em **Mais opções** ou os links de idioma no fim de páginas como esta. O navegador lembra a sua escolha.
 
 ## 2. Privacidade
 

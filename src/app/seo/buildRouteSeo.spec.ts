@@ -135,6 +135,23 @@ describe('buildRouteSeo', () => {
     ])
   })
 
+  it('names the language of the page in both kinds of JSON-LD', () => {
+    const head = buildRouteSeo({
+      lang: 'de',
+      dir: 'ltr',
+      alternates: [],
+      path: '/de/',
+      title: 'Titel',
+      description: 'Beschreibung.',
+      isApp: true,
+      faqEntries: [{ question: 'Was?', answer: 'Das.' }],
+    })
+
+    expect(
+      head.script.map((script) => scriptJson<{ inLanguage: string }>(script).inLanguage),
+    ).toEqual(['de', 'de'])
+  })
+
   it('escapes "<" in JSON-LD so a crafted answer cannot close the script tag early', () => {
     const head = buildRouteSeo({
       ...english,

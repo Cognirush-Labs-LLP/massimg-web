@@ -16,7 +16,7 @@ Nein. Das Tool läuft in Ihrem Browser, ohne Registrierung, ohne Anmeldung und o
 Ja. Die [Desktop-App](/desktop) ist für sehr viele Bilder oder sehr große Dateien gedacht, ohne die Limits eines Browsers. Für den Alltag reicht dieses Web-Tool aus.
 
 **Kann ich die Sprache ändern?**
-Ja. Die App ist auf Englisch, Japanisch, Chinesisch (vereinfacht), Russisch, Französisch, Deutsch und Portugiesisch (Brasilien) verfügbar. Sie wird in der Sprache Ihres Browsers geöffnet, wenn diese dabei ist, und sonst auf Englisch. Ändern können Sie die Sprache im Menü **Sprache** unter **Weitere Optionen** oder unten auf Seiten wie dieser. Ihr Browser merkt sich Ihre Auswahl.
+Ja. Die App ist auf Englisch, Japanisch, Chinesisch (vereinfacht), Russisch, Französisch, Deutsch und Portugiesisch (Brasilien) verfügbar. Sie wird in der Sprache Ihres Browsers geöffnet, wenn diese dabei ist, und sonst auf Englisch. Ändern können Sie die Sprache im Menü **Sprache** unter **Weitere Optionen** oder über die Sprachlinks unten auf Seiten wie dieser. Ihr Browser merkt sich Ihre Auswahl.
 
 ## 2. Datenschutz
 

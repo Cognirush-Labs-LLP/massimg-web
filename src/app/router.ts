@@ -2,6 +2,7 @@ import type { RouteRecordRaw, RouteRecordSingleView } from 'vue-router'
 import { supportedLocales } from '@/config/site'
 import { localePrefix, localizedRouteName } from '@/i18n/localePaths'
 import type { MessageKey } from '@/i18n/t'
+import type { ContentPageId } from './content/content'
 import ToolPage from './ToolPage.vue'
 import FaqPage from './FaqPage.vue'
 import PrivacyPage from './PrivacyPage.vue'
@@ -29,6 +30,11 @@ interface PageRoute {
    */
   isFaq?: boolean
   /**
+   * The markdown page shown, for pages that have one. Read by useRouteSeo() to tell a translated page
+   * from one that falls back to English (R-S5).
+   */
+  contentPage?: ContentPageId
+  /**
    * Per-route title and meta description (R-S6, Technical Design §12.5). Message keys, not
    * text: this module is evaluated once, before any locale is known, so useRouteSeo() translates
    * them when the page renders.
@@ -51,6 +57,7 @@ const pages: PageRoute[] = [
     name: 'faq',
     component: FaqPage,
     isFaq: true,
+    contentPage: 'faq',
     titleKey: 'site.seo.faq.title',
     descriptionKey: 'site.seo.faq.description',
   },
@@ -58,6 +65,7 @@ const pages: PageRoute[] = [
     path: 'privacy',
     name: 'privacy',
     component: PrivacyPage,
+    contentPage: 'privacy',
     titleKey: 'site.seo.privacy.title',
     descriptionKey: 'site.seo.privacy.description',
   },
@@ -65,6 +73,7 @@ const pages: PageRoute[] = [
     path: 'terms',
     name: 'terms',
     component: TermsPage,
+    contentPage: 'terms',
     titleKey: 'site.seo.terms.title',
     descriptionKey: 'site.seo.terms.description',
   },
@@ -81,6 +90,7 @@ const pages: PageRoute[] = [
     path: 'desktop',
     name: 'desktop',
     component: DesktopPage,
+    contentPage: 'desktop',
     titleKey: 'site.seo.desktop.title',
     descriptionKey: 'site.seo.desktop.description',
   },
@@ -93,12 +103,20 @@ const pages: PageRoute[] = [
  */
 function expandLocales(list: PageRoute[]): RouteRecordRaw[] {
   return supportedLocales.flatMap(({ code }) => {
-    return list.map(({ path, name, component, isApp, isFaq, titleKey, descriptionKey }) => ({
-      path: `${localePrefix(code)}/${path}`,
-      name: localizedRouteName(name, code),
-      component,
-      meta: { isApp: isApp === true, isFaq: isFaq === true, titleKey, descriptionKey },
-    }))
+    return list.map(
+      ({ path, name, component, isApp, isFaq, contentPage, titleKey, descriptionKey }) => ({
+        path: `${localePrefix(code)}/${path}`,
+        name: localizedRouteName(name, code),
+        component,
+        meta: {
+          isApp: isApp === true,
+          isFaq: isFaq === true,
+          contentPage,
+          titleKey,
+          descriptionKey,
+        },
+      }),
+    )
   })
 }
 

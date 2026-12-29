@@ -49,30 +49,42 @@ function routePathFor(file) {
   return `/${file.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '')}`
 }
 
+// The only characters an HTML serializer escapes, so the only references the built files can hold here.
+const ESCAPED = { amp: '&', nbsp: '\u00a0', quot: '"', lt: '<', gt: '>' }
+
+function unescapeHtml(text) {
+  return text.replace(/&(amp|nbsp|quot|lt|gt);/g, (_reference, name) => ESCAPED[name])
+}
+
 function extractTitle(html) {
-  return /<title>([^<]*)<\/title>/i.exec(html)?.[1]?.trim() ?? ''
+  return unescapeHtml(/<title>([^<]*)<\/title>/i.exec(html)?.[1]?.trim() ?? '')
 }
 
+// The build always writes attribute values in double quotes, so an apostrophe is part of the text.
 function extractMetaDescription(html) {
-  const nameFirst =
-    /<meta[^>]*\bname=["']description["'][^>]*\bcontent=["']([^"']*)["'][^>]*>/i.exec(html)
-  if (nameFirst) {
-    return nameFirst[1].trim()
-  }
-  const contentFirst =
-    /<meta[^>]*\bcontent=["']([^"']*)["'][^>]*\bname=["']description["'][^>]*>/i.exec(html)
-  return contentFirst?.[1]?.trim() ?? ''
+  const content = /<meta(?=[^>]*\bname="description")[^>]*\bcontent="([^"]*)"/i.exec(html)?.[1]
+  return unescapeHtml(content?.trim() ?? '')
 }
 
+function extractCanonical(html) {
+  return /<link(?=[^>]*\brel="canonical")[^>]*\bhref="([^"]*)"/i.exec(html)?.[1] ?? ''
+}
+
+// A page whose canonical URL is another page, which is an untranslated one showing the English text,
+// is left out: that other page is already listed. Compared by path, because the base URL here can
+// differ from the one in the pages (docs/backlog.md, BL-015).
 function readRouteEntries() {
-  return routeHtmlFiles().map((file) => {
-    const html = readFileSync(join(dist, file), 'utf8')
-    return {
-      path: routePathFor(file),
-      title: extractTitle(html),
-      description: extractMetaDescription(html),
-    }
-  })
+  return routeHtmlFiles()
+    .map((file) => {
+      const html = readFileSync(join(dist, file), 'utf8')
+      return {
+        path: routePathFor(file),
+        title: extractTitle(html),
+        description: extractMetaDescription(html),
+        canonical: extractCanonical(html),
+      }
+    })
+    .filter((entry) => entry.canonical.endsWith(entry.path))
 }
 
 function buildSitemapXml(routeEntries) {

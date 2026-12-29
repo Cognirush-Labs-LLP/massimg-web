@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The language menu, last in the tool's Additional options and in the footer of every other page.
+// The language menu, last in the tool's Additional options. The other pages have LanguageLinks.vue.
 // Each language is listed by its own name, and the globe marks the menu, so that someone who cannot
 // read the current language can still find theirs.
 import { useRouter } from 'vue-router'

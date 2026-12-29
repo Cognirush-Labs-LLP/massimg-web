@@ -238,7 +238,7 @@
   "site.nav.terms": "Link to the terms of service, at the bottom of the pages. Keep it short.",
   "site.footer.githubLabel": "Link to the source code, at the bottom of the pages. A company name; do not translate it.",
   "site.footer.githubAriaLabel": "Read by screen readers, not shown. Icon link to the app's source code. GitHub is a company name; do not translate it.",
-  "site.language.label": "Label of the language menu, last in Additional options and at the bottom of the other pages. Keep it short.",
+  "site.language.label": "Label of the language menu, last in Additional options. Screen readers also read it as the name of the row of language links at the bottom of the other pages. Keep it short.",
   "site.seo.tool.title": "Title of the main page, for the browser tab and search results. Mass Image Compressor is the app's name; do not translate it.",
   "site.seo.tool.description": "Description of the main page, for search results. Use the words people search for.",
   "site.seo.faq.title": "Title of the FAQ page, for the browser tab and search results.",

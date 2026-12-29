@@ -171,13 +171,21 @@ test('changing the language keeps the images, and Back does not undo it', async 
   await expect(page.getByRole('button', { name: '圧縮 (2)' })).toBeVisible()
 })
 
-test('the other pages have the menu in their footer, and it changes the page in place', async ({
+test('the other pages link their translations in the footer, which change the page in place', async ({
   page,
 }) => {
   await page.goto('/desktop')
-  await page.getByRole('contentinfo').getByTestId('language-select').selectOption('ja')
+  await page.evaluate(() => {
+    ;(globalThis as unknown as { __stayed: boolean }).__stayed = true
+  })
+  await page.getByRole('contentinfo').getByRole('link', { name: '日本語' }).click()
   await expect(page).toHaveURL(/\/ja\/desktop$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('デスクトップ版')
+
+  // The marker survives only if the page was not loaded again.
+  expect(
+    await page.evaluate(() => (globalThis as unknown as { __stayed?: boolean }).__stayed),
+  ).toBe(true)
 
   // Remembered: the plain address now opens in Japanese.
   await page.goto('/')

@@ -16,7 +16,7 @@ No. It runs in your browser, with no sign-up, no login and no history saved betw
 Yes. The [desktop app](/desktop) is for very large batches or very large files, without the limits a browser has. This web tool works well on its own for everyday use.
 
 **Can I change the language?**
-Yes. The app is available in English, Japanese, Simplified Chinese, Russian, French, German and Brazilian Portuguese. It opens in your browser's language if that's one of them, and otherwise in English. To change it, use the **Language** menu under **Additional options**, or at the bottom of pages like this one. Your browser remembers your choice.
+Yes. The app is available in English, Japanese, Simplified Chinese, Russian, French, German and Brazilian Portuguese. It opens in your browser's language if that's one of them, and otherwise in English. To change it, use the **Language** menu under **Additional options**, or the language links at the bottom of pages like this one. Your browser remembers your choice.
 
 ## 2. Privacy
 

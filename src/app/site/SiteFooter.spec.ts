@@ -3,7 +3,9 @@ import { mount } from '@vue/test-utils'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import SiteFooter from './SiteFooter.vue'
 import { routes } from '@/app/router'
-import { operator } from '@/config/site'
+import { operator, supportedLocales } from '@/config/site'
+import { pathInLocale } from '@/i18n/localePaths'
+import { LANGUAGE_STORAGE_KEY } from '@/i18n/openingScript'
 
 // Same rationale as SiteShell.spec.ts: importing router.ts pulls in ToolPage.vue's real
 // pipeline/codecs/loader.ts, which Vitest can't transform (T31 Surprises).
@@ -48,11 +50,33 @@ describe('SiteFooter', () => {
     }
   })
 
-  it('has the language menu only where there is no Additional options', async () => {
-    const select = '[data-testid="language-select"]'
+  it('links the page in every language, but not in the tool, which has a menu', async () => {
+    const links = (await mountFooter(false)).findAll('a[hreflang]')
 
-    expect((await mountFooter(false)).find(select).exists()).toBe(true)
-    expect((await mountFooter(true)).find(select).exists()).toBe(false)
+    expect(links.map((link) => link.attributes('hreflang'))).toEqual(
+      supportedLocales.map(({ code }) => code),
+    )
+    expect(links.map((link) => link.attributes('href'))).toEqual(
+      supportedLocales.map(({ code }) => pathInLocale('/', code)),
+    )
+    expect((await mountFooter(true)).find('a[hreflang]').exists()).toBe(false)
+  })
+
+  it('leaves a click meant for a new tab to the browser, but saves the language', async () => {
+    const wrapper = await mountFooter(false)
+    const click = new MouseEvent('click', { ctrlKey: true, bubbles: true, cancelable: true })
+    // jsdom would otherwise try to follow the link.
+    const prevented = new Promise<boolean>((resolve) => {
+      wrapper.element.addEventListener('click', (event: Event) => {
+        resolve(event.defaultPrevented)
+        event.preventDefault()
+      })
+    })
+    wrapper.get('a[hreflang="ja"]').element.dispatchEvent(click)
+
+    expect(await prevented).toBe(false)
+    expect(localStorage.getItem(LANGUAGE_STORAGE_KEY)).toBe('ja')
+    localStorage.clear()
   })
 
   it.each([true, false])(

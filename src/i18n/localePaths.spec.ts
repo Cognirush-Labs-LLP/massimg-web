@@ -108,7 +108,9 @@ describe('a published language', () => {
 
   it('shows a page in its own language, with links that stay in it', async () => {
     const { wrapper } = await mountAt('/pseudo/faq')
-    const site = wrapper.findAll('header a, footer a, article a').map((a) => a.attributes('href')!)
+    const site = wrapper
+      .findAll('header a, footer a:not([hreflang]), article a')
+      .map((a) => a.attributes('href')!)
     const internal = site.filter((href) => href.startsWith('/'))
 
     expect(wrapper.get('.site-nav a').text()).not.toBe(enMessages['site.nav.faq'])
@@ -125,18 +127,33 @@ describe('a published language', () => {
   })
 
   it('declares its language, title, canonical URL and alternates', async () => {
-    await mountAt('/pseudo/faq')
+    await mountAt('/pseudo/credits')
 
     expect(document.documentElement.lang).toBe('pseudo')
     expect(document.documentElement.dir).toBe('rtl')
-    expect(document.title).toContain(enMessages['site.seo.faq.title'])
-    expect(document.title).not.toBe(enMessages['site.seo.faq.title'])
-    expect(hrefs('link[rel="canonical"]')).toEqual([`${siteBaseUrl}/pseudo/faq`])
+    expect(document.title).toContain(enMessages['site.seo.credits.title'])
+    expect(document.title).not.toBe(enMessages['site.seo.credits.title'])
+    expect(hrefs('link[rel="canonical"]')).toEqual([`${siteBaseUrl}/pseudo/credits`])
     expect(hrefs('link[rel="alternate"]')).toEqual([
-      ...supportedLocales.map(({ code }) => `${siteBaseUrl}${pathInLocale('/faq', code)}`),
-      `${siteBaseUrl}/faq`,
+      ...supportedLocales.map(({ code }) => `${siteBaseUrl}${pathInLocale('/credits', code)}`),
+      `${siteBaseUrl}/credits`,
     ])
-    expect(hrefs('link[rel="alternate"]')).toContain(`${siteBaseUrl}/pseudo/faq`)
+    expect(hrefs('link[rel="alternate"]')).toContain(`${siteBaseUrl}/pseudo/credits`)
+  })
+
+  it('names the English page as the original where it has no translation', async () => {
+    await mountAt('/pseudo/faq')
+
+    expect(hrefs('link[rel="canonical"]')).toEqual([`${siteBaseUrl}/faq`])
+    expect(hrefs('link[rel="alternate"]')).toEqual([])
+  })
+
+  it('is left out of the translations of a page it has no text for', async () => {
+    await mountAt('/faq')
+
+    expect(hrefs('link[rel="canonical"]')).toEqual([`${siteBaseUrl}/faq`])
+    expect(hrefs('link[rel="alternate"]')).toContain(`${siteBaseUrl}/ja/faq`)
+    expect(hrefs('link[rel="alternate"]')).not.toContain(`${siteBaseUrl}/pseudo/faq`)
   })
 
   it('shows the not-found page in the language of the address', async () => {

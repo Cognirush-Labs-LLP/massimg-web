@@ -866,11 +866,12 @@ around the tool; the tool's own interface is specified in §§2-7.
 
 - R-S6 Every public route, the tool's own included, carries its own title, description,
   canonical URL, and Open Graph and Twitter card metadata. No two routes share a
-  description.
+  description. A page served in English for want of a translation (R-S5) names the
+  English page as its canonical URL.
 - R-S7 The tool route carries WebApplication/SoftwareApplication structured data; the
   FAQ route carries FAQPage structured data. Both are offered to any engine that reads
   them; neither is required to produce a visible result for the site to be complete.
-- R-S8 A sitemap.xml lists the real routes only. The stage modes excluded by R-S1 are
+- R-S8 A sitemap.xml lists the real routes only, without the untranslated pages of R-S5. The stage modes excluded by R-S1 are
   not routes and are not listed.
 - R-S9 A robots.txt names the sitemap's location and explicitly allows named,
   identifiable crawlers, in addition to its default allow. Hidden or crawler-only

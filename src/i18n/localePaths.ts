@@ -62,13 +62,18 @@ export function keepLocaleOnBack(router: Router): void {
   })
 }
 
-/** Shows this page in another language, without a reload, and remembers the choice. */
-export async function switchLocale(router: Router, code: SiteLocaleCode): Promise<void> {
+/** Remembers the language the visitor chose, for the script in openingScript.ts. */
+export function saveLocaleChoice(code: SiteLocaleCode): void {
   try {
     localStorage.setItem(LANGUAGE_STORAGE_KEY, code)
   } catch {
     // The browser blocks site data: the choice lasts for this visit only.
   }
+}
+
+/** Shows this page in another language, without a reload, and remembers the choice. */
+export async function switchLocale(router: Router, code: SiteLocaleCode): Promise<void> {
+  saveLocaleChoice(code)
   const { path, query, hash } = router.currentRoute.value
   // Before navigating: keepLocaleOnBack sends every address that is not in this language to it.
   setLocale(code)

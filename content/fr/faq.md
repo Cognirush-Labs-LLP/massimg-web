@@ -16,7 +16,7 @@ Non. L'outil fonctionne dans votre navigateur, sans inscription, sans connexion 
 Oui. L'[application de bureau](/desktop) est destinée aux très grands lots et aux très gros fichiers, sans les limites d'un navigateur. Pour un usage courant, cet outil web suffit.
 
 **Puis-je changer de langue ?**
-Oui. L'application est disponible en anglais, en japonais, en chinois simplifié, en russe, en français, en allemand et en portugais du Brésil. Elle s'ouvre dans la langue de votre navigateur si celle-ci en fait partie, et sinon en anglais. Pour en changer, utilisez le menu **Langue**, sous **Options supplémentaires** ou en bas des pages comme celle-ci. Votre navigateur retient votre choix.
+Oui. L'application est disponible en anglais, en japonais, en chinois simplifié, en russe, en français, en allemand et en portugais du Brésil. Elle s'ouvre dans la langue de votre navigateur si celle-ci en fait partie, et sinon en anglais. Pour en changer, utilisez le menu **Langue**, sous **Options supplémentaires**, ou les liens de langue en bas des pages comme celle-ci. Votre navigateur retient votre choix.
 
 ## 2. Confidentialité
 
