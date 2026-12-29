@@ -16,7 +16,7 @@ Nein. Das Tool läuft in Ihrem Browser, ohne Registrierung, ohne Anmeldung und o
 Ja. Die [Desktop-App](/desktop) ist für sehr viele Bilder oder sehr große Dateien gedacht, ohne die Limits eines Browsers. Für den Alltag reicht dieses Web-Tool aus.
 
 **Kann ich die Sprache ändern?**
-Ja. Die App ist auf Englisch, Japanisch, Chinesisch (vereinfacht), Russisch, Französisch, Deutsch und Portugiesisch (Brasilien) verfügbar. Sie wird in der Sprache Ihres Browsers geöffnet, wenn diese dabei ist, und sonst auf Englisch. Ändern können Sie die Sprache im Menü **Sprache** unter **Weitere Optionen** oder über die Sprachlinks unten auf Seiten wie dieser. Ihr Browser merkt sich Ihre Auswahl.
+Ja. Die App ist auf Englisch, Japanisch, Chinesisch (vereinfacht), Russisch, Französisch, Deutsch, Portugiesisch (Brasilien) und Spanisch verfügbar. Sie wird in der Sprache Ihres Browsers geöffnet, wenn diese dabei ist, und sonst auf Englisch. Ändern können Sie die Sprache im Menü **Sprache** unter **Weitere Optionen** oder über die Sprachlinks unten auf Seiten wie dieser. Ihr Browser merkt sich Ihre Auswahl.
 
 ## 2. Datenschutz
 
@@ -178,7 +178,7 @@ Einige bekannte Open-Source-Bildbibliotheken übernehmen das eigentliche Öffnen
 ## 10. Mitmachen und Kontakt
 
 **Kann ich helfen, die App in meine Sprache zu übersetzen?**
-Ja, sehr gern. Zurzeit ist die App auf Englisch, Japanisch, Chinesisch (vereinfacht), Russisch, Französisch, Deutsch und Portugiesisch (Brasilien) verfügbar. Öffnen Sie einen Pull Request auf [GitHub]({{sourceUrl}}), oder teilen Sie uns per E-Mail an [{{supportEmail}}](mailto:{{supportEmail}}) mit, bei welcher Sprache Sie helfen möchten.
+Ja, sehr gern. Zurzeit ist die App auf Englisch, Japanisch, Chinesisch (vereinfacht), Russisch, Französisch, Deutsch, Portugiesisch (Brasilien) und Spanisch verfügbar. Öffnen Sie einen Pull Request auf [GitHub]({{sourceUrl}}), oder teilen Sie uns per E-Mail an [{{supportEmail}}](mailto:{{supportEmail}}) mit, bei welcher Sprache Sie helfen möchten.
 
 **Kann ich zur Software selbst beitragen, zum Beispiel mit einer Fehlerbehebung oder der Unterstützung für ein neueres Bildformat?**
 Ja. Öffnen Sie einen Pull Request auf [GitHub]({{sourceUrl}}), oder schreiben Sie vorher an [{{supportEmail}}](mailto:{{supportEmail}}), wenn Sie die Idee erst besprechen möchten.

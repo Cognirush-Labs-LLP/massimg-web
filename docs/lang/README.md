@@ -9,6 +9,7 @@
 | `fr/translation-decisions.md` | You write or review French text. |
 | `de/translation-decisions.md` | You write or review German text. |
 | `pt-BR/translation-decisions.md` | You write or review Brazilian Portuguese text. |
+| `es/translation-decisions.md` | You write or review Spanish text. |
 
 | Language | Interface | FAQ, Desktop page | Privacy, Terms | Reviewed by a native speaker |
 | --- | --- | --- | --- | --- |
@@ -19,6 +20,7 @@
 | French | Complete | Complete | English, on purpose | No |
 | German | Complete | Complete | English, on purpose | No |
 | Brazilian Portuguese | Complete | Complete | English, on purpose | No |
+| Spanish | Complete | Complete | English, on purpose | No |
 
 ## Where the text is
 
@@ -43,7 +45,8 @@ A browser's language matches one of ours when both the language and the script a
 and `zh-MO` ask for Traditional Chinese, which we do not have, so they do **not** get Simplified: the
 next language in the list is tried. In the same way, Ukrainian, Belarusian and Kazakh browsers do not
 get Russian. Every French browser, such as `fr-CA`, opens French, and every German one, such as
-`de-AT`, opens German. `pt-PT` opens Brazilian Portuguese, which its readers understand.
+`de-AT`, opens German. `pt-PT` opens Brazilian Portuguese, which its readers understand. Every Spanish
+browser, such as `es-MX` or `es-419`, opens the one Spanish text, which is written for all countries.
 
 English addresses have no prefix, so they cannot mean "English on purpose". A Japanese visitor who
 opens a shared `/faq` link gets `/ja/faq` unless they have chosen English.

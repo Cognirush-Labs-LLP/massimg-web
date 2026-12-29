@@ -16,7 +16,7 @@ Não. A ferramenta funciona no navegador, sem cadastro, sem login e sem históri
 Sim. O [aplicativo para computador](/desktop) serve para lotes ou arquivos muito grandes, sem os limites de um navegador. Para o dia a dia, esta ferramenta web dá conta sozinha.
 
 **Posso mudar o idioma?**
-Sim. O aplicativo está disponível em inglês, japonês, chinês simplificado, russo, francês, alemão e português do Brasil. Ele abre no idioma do navegador, se for um desses, ou então em inglês. Para mudar, use o menu **Idioma** em **Mais opções** ou os links de idioma no fim de páginas como esta. O navegador lembra a sua escolha.
+Sim. O aplicativo está disponível em inglês, japonês, chinês simplificado, russo, francês, alemão, português do Brasil e espanhol. Ele abre no idioma do navegador, se for um desses, ou então em inglês. Para mudar, use o menu **Idioma** em **Mais opções** ou os links de idioma no fim de páginas como esta. O navegador lembra a sua escolha.
 
 ## 2. Privacidade
 
@@ -178,7 +178,7 @@ Algumas bibliotecas de imagem de código aberto bem conhecidas cuidam de abrir, 
 ## 10. Como contribuir e entrar em contato
 
 **Posso ajudar a traduzir o aplicativo para o meu idioma?**
-Sim, será um prazer. Por enquanto, o aplicativo está em inglês, japonês, chinês simplificado, russo, francês, alemão e português do Brasil. Abra um pull request no [GitHub]({{sourceUrl}}) ou escreva para [{{supportEmail}}](mailto:{{supportEmail}}) e diga com qual idioma você gostaria de ajudar.
+Sim, será um prazer. Por enquanto, o aplicativo está em inglês, japonês, chinês simplificado, russo, francês, alemão, português do Brasil e espanhol. Abra um pull request no [GitHub]({{sourceUrl}}) ou escreva para [{{supportEmail}}](mailto:{{supportEmail}}) e diga com qual idioma você gostaria de ajudar.
 
 **Posso contribuir com o próprio software, por exemplo, com uma correção ou suporte a um formato de imagem mais novo?**
 Sim. Abra um pull request no [GitHub]({{sourceUrl}}) ou, se quiser conversar sobre a ideia antes, escreva para [{{supportEmail}}](mailto:{{supportEmail}}).

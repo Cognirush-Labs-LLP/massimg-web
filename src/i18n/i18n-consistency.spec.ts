@@ -78,14 +78,24 @@ function textsOf(code: string): Record<string, string> {
   }
 }
 
-describe.each(['ru', 'fr', 'de', 'pt-BR'])('%s', (code) => {
+describe.each(['ru', 'fr', 'de', 'pt-BR', 'es'])('%s', (code) => {
   it('has a non-breaking space between a number and its unit', () => {
     const broken = Object.entries(textsOf(code))
       .filter(([, text]) =>
-        /[\d}] (KB|MB|GB|Мп|млн|Mpx|millions|мегапиксел|mégapixels|Megapixel|Millionen|megapixels|milhões)/.test(
+        /[\d}] (KB|MB|GB|Мп|млн|Mpx|millions|мегапиксел|mégapixels|Megapixel|Millionen|megapixels|milhões|megapíxeles|millones)/.test(
           text,
         ),
       )
+      .map(([place]) => place)
+
+    expect(broken).toEqual([])
+  })
+})
+
+describe('Spanish', () => {
+  it('has a non-breaking space before %', () => {
+    const broken = Object.entries(textsOf('es'))
+      .filter(([, text]) => /[^\u00a0]%/.test(text))
       .map(([place]) => place)
 
     expect(broken).toEqual([])

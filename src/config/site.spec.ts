@@ -34,6 +34,7 @@ describe('supportedLocales / defaultLocale', () => {
       'fr',
       'de',
       'pt-BR',
+      'es',
     ])
   })
 })

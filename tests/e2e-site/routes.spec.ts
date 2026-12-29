@@ -196,6 +196,42 @@ const ROUTES: PublicRoute[] = [
     title: /^Aplicativo para computador/,
     heading: 'Aplicativo para computador',
   },
+  {
+    path: '/es/',
+    file: 'es/index.html',
+    title: /gratuito y de código abierto$/,
+    heading: null,
+  },
+  {
+    path: '/es/faq',
+    file: 'es/faq.html',
+    title: /^Preguntas frecuentes/,
+    heading: 'Preguntas frecuentes',
+  },
+  {
+    path: '/es/privacy',
+    file: 'es/privacy.html',
+    title: /^Privacidad/,
+    heading: 'Privacy Policy',
+  },
+  {
+    path: '/es/terms',
+    file: 'es/terms.html',
+    title: /^Términos de uso/,
+    heading: 'Terms of Service',
+  },
+  {
+    path: '/es/credits',
+    file: 'es/credits.html',
+    title: /^Créditos y licencias/,
+    heading: 'Créditos y licencias',
+  },
+  {
+    path: '/es/desktop',
+    file: 'es/desktop.html',
+    title: /^Aplicación de escritorio/,
+    heading: 'Aplicación de escritorio',
+  },
 ]
 
 /** Records page errors and console errors, so a page that renders but throws still fails. */
@@ -253,7 +289,7 @@ for (const route of ROUTES) {
       if (route.heading === null) {
         await expect(
           page.getByRole('button', {
-            name: /^(Select images|画像を選択|选择图片|Выбрать изображения|Choisir des images|Bilder auswählen|Selecionar imagens)$/,
+            name: /^(Select images|画像を選択|选择图片|Выбрать изображения|Choisir des images|Bilder auswählen|Selecionar imagens|Seleccionar imágenes)$/,
           }),
         ).toBeVisible()
       } else {
@@ -280,10 +316,10 @@ for (const route of ROUTES) {
 
       // The translations a crawler is told about, and can follow links to.
       const hreflangs = [...html.matchAll(/<link[^>]*rel="alternate"[^>]*hreflang="([^"]+)"/g)]
-      expect(hreflangs).toHaveLength(/\/(privacy|terms)$/.test(route.path) ? 0 : 8)
+      expect(hreflangs).toHaveLength(/\/(privacy|terms)$/.test(route.path) ? 0 : 9)
       if (route.heading !== null) {
         const page = route.path.split('/').pop()!
-        for (const prefix of ['', '/ja', '/zh-Hans', '/ru', '/fr', '/de', '/pt-BR']) {
+        for (const prefix of ['', '/ja', '/zh-Hans', '/ru', '/fr', '/de', '/pt-BR', '/es']) {
           expect(html).toMatch(new RegExp(`<a [^>]*href="${prefix}/${page}"[^>]*hreflang=`))
         }
       }

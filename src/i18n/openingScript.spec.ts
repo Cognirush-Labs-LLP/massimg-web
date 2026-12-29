@@ -59,6 +59,12 @@ describe('openingScript', () => {
     }
   })
 
+  it('opens the one Spanish version in any country', () => {
+    for (const tag of ['es', 'es-ES', 'es-MX', 'es-419', 'es-US']) {
+      expect(openedAt('/faq', { languages: [tag] }), tag).toBe('/es/faq')
+    }
+  })
+
   it('opens Simplified Chinese for the browsers that ask for it, and not for Traditional', () => {
     for (const tag of ['zh', 'zh-CN', 'zh-SG', 'zh-Hans', 'zh-Hans-CN', 'ZH-cn']) {
       expect(openedAt('/faq', { languages: [tag] }), tag).toBe('/zh-Hans/faq')

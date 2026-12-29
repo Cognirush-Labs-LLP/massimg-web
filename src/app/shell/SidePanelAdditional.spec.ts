@@ -103,6 +103,7 @@ describe('SidePanelAdditional', () => {
       'Français',
       'Deutsch',
       'Português (Brasil)',
+      'Español',
     ])
     expect(last.querySelector('select')!.value).toBe('en')
   })

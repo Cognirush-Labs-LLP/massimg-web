@@ -40,6 +40,7 @@ test('sizes follow the interface language, not the browser', async ({ page }) =>
     ['/ja/', '12.33\u00a0MB'],
     ['/de/', '12,33\u00a0MB'],
     ['/pt-BR/', '12,33\u00a0MB'],
+    ['/es/', '12,33\u00a0MB'],
   ] as const) {
     await page.goto(path)
     await expect(page.getByTestId('quality-target-size')).toBeVisible()

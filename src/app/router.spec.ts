@@ -26,7 +26,7 @@ describe('router', () => {
     expect(routes).toHaveLength(6 * supportedLocales.length + 1)
   })
 
-  it.each(['/nope', '/faq.html', '/a/b/c', '/es/faq'])(
+  it.each(['/nope', '/faq.html', '/a/b/c', '/xx/faq'])(
     'resolves the unknown address %s to the not-found page, which search engines are told to skip',
     (path) => {
       const router = createRouter({ history: createMemoryHistory(), routes })

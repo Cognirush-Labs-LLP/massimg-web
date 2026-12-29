@@ -17,6 +17,7 @@
 // eslint.config.js and eslint-rules/no-translated-string-concat.js.
 import deMessages from './de/messages.json'
 import enMessages from './en/messages.json'
+import esMessages from './es/messages.json'
 import frMessages from './fr/messages.json'
 import jaMessages from './ja/messages.json'
 import pseudoMessages from './pseudo/messages'
@@ -42,6 +43,7 @@ const LOCALE_MESSAGES: Record<LocaleCode, Record<string, string>> = {
   fr: frMessages,
   de: deMessages,
   'pt-BR': ptBRMessages,
+  es: esMessages,
   pseudo: pseudoMessages,
 }
 
