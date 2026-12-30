@@ -1,5 +1,5 @@
 import type { Link, Meta, Script } from '@unhead/vue'
-import { siteBaseUrl, siteName } from '@/config/site'
+import { operator, siteBaseUrl, siteName } from '@/config/site'
 import type { LocaleCode } from '@/i18n/locale'
 import type { FaqEntry } from '@/app/content/extractFaqEntries'
 
@@ -16,7 +16,7 @@ export interface RouteSeoInput {
   path: string
   title: string
   description: string
-  /** True only for the tool route — adds WebApplication structured data (R-S7). */
+  /** True only for the tool route — adds WebApplication structured data and its publisher (R-S7). */
   isApp: boolean
   /**
    * True only for the not-found page: tells search engines to skip it, and leaves out the
@@ -83,6 +83,13 @@ export function buildRouteSeo(input: RouteSeoInput): RouteSeoHead {
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
         isAccessibleForFree: true,
         license: 'https://www.gnu.org/licenses/agpl-3.0.html',
+        publisher: {
+          '@type': 'Organization',
+          name: operator.legalName,
+          url: operator.websiteUrl,
+          email: operator.supportEmail,
+          sameAs: [operator.profileUrl],
+        },
       }),
     })
   }

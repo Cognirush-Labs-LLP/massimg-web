@@ -38,13 +38,17 @@ export const siteBaseUrl = resolveSiteBaseUrl(import.meta.env.VITE_SITE_BASE_URL
 /**
  * Who runs this deployment and where users reach them. Components import these directly, and
  * content/<locale>/*.md refers to them as `{{legalName}}`, `{{supportEmail}}`, `{{sourceUrl}}`
- * and `{{desktopDownloadUrl}}` (substituted in src/app/content/content.ts).
+ * and `{{desktopDownloadUrl}}` (substituted in src/app/content/content.ts). The tool page's
+ * structured data names the organization from the same block (src/app/seo/buildRouteSeo.ts).
  *
  * A fork edits this block and rewrites the legal pages. Terms sections 10 and 11 name the
  * upstream author on purpose and are not tokenised; see CONTRIBUTING.md, "Forking".
  */
 export const operator = {
   legalName: 'Cognirush Labs LLP',
+  websiteUrl: 'https://cognirush.com/',
+  /** The organization's own profile page, not this project's repository. */
+  profileUrl: 'https://github.com/Cognirush-Labs-LLP',
   supportEmail: 'support@cognirush.com',
   sourceUrl: 'https://github.com/Cognirush-Labs-LLP/massimg-web',
   desktopDownloadUrl: 'https://mic.cognirush.com/download/',

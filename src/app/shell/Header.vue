@@ -22,7 +22,7 @@ function handleOptionsClick(event: MouseEvent): void {
       <!-- mic192.png, not mic32.png: displayed at 32px but sourced at 6x that size so it stays
            sharp on 2x/3x-density screens rather than upscaling an already-32px source. -->
       <img class="wordmark-icon" src="/icons/mic192.png" alt="" width="32" height="32" />
-      <span class="wordmark-text">{{ t('site.nav.home') }}</span>
+      <h1 class="wordmark-text">{{ t('site.nav.home') }}</h1>
     </div>
     <button
       v-if="!isDesktop && stageMode !== 'processing'"
@@ -66,6 +66,7 @@ function handleOptionsClick(event: MouseEvent): void {
 
 .wordmark-text {
   overflow: hidden;
+  margin: 0;
   /* Larger on desktop, where there's room for it; one step down from the previous 14.5px on
      mobile. No uppercase transform either way — matches the outer site header's wordmark style
      (SiteHeader.vue) now that this header also carries the same icon+text pairing. */

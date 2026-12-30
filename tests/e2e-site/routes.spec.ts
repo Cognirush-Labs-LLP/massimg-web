@@ -18,18 +18,31 @@ interface PublicRoute {
   /** Matches dist/<file>.html: the root route is index.html. */
   file: string
   title: RegExp
-  /** The one <h1>; the tool route has none, its wordmark is the page identity. */
-  heading: string | null
+  /** The one <h1>. On the tool route it is the wordmark, the same in every language. */
+  heading: string
+  isTool?: true
 }
 
 const ROUTES: PublicRoute[] = [
-  { path: '/', file: 'index.html', title: /^Mass Image Compressor/, heading: null },
+  {
+    path: '/',
+    file: 'index.html',
+    title: /^Mass Image Compressor/,
+    heading: 'Mass Image Compressor',
+    isTool: true,
+  },
   { path: '/faq', file: 'faq.html', title: /^FAQ/, heading: 'Frequently Asked Questions' },
   { path: '/privacy', file: 'privacy.html', title: /^Privacy/, heading: 'Privacy Policy' },
   { path: '/terms', file: 'terms.html', title: /^Terms of Service/, heading: 'Terms of Service' },
   { path: '/credits', file: 'credits.html', title: /^Credits/, heading: 'Credits and licenses' },
   { path: '/desktop', file: 'desktop.html', title: /^Desktop/, heading: 'Desktop version' },
-  { path: '/ja/', file: 'ja/index.html', title: /画像圧縮ツール$/, heading: null },
+  {
+    path: '/ja/',
+    file: 'ja/index.html',
+    title: /画像圧縮ツール$/,
+    heading: 'Mass Image Compressor',
+    isTool: true,
+  },
   { path: '/ja/faq', file: 'ja/faq.html', title: /^よくある質問/, heading: 'よくある質問' },
   // Privacy and Terms are in English on purpose (docs/lang/README.md).
   {
@@ -51,7 +64,13 @@ const ROUTES: PublicRoute[] = [
     title: /^デスクトップ版/,
     heading: 'デスクトップ版',
   },
-  { path: '/zh-Hans/', file: 'zh-Hans/index.html', title: /图片压缩工具$/, heading: null },
+  {
+    path: '/zh-Hans/',
+    file: 'zh-Hans/index.html',
+    title: /图片压缩工具$/,
+    heading: 'Mass Image Compressor',
+    isTool: true,
+  },
   { path: '/zh-Hans/faq', file: 'zh-Hans/faq.html', title: /^常见问题/, heading: '常见问题' },
   {
     path: '/zh-Hans/privacy',
@@ -81,7 +100,8 @@ const ROUTES: PublicRoute[] = [
     path: '/ru/',
     file: 'ru/index.html',
     title: /сжатие изображений с открытым кодом$/,
-    heading: null,
+    heading: 'Mass Image Compressor',
+    isTool: true,
   },
   { path: '/ru/faq', file: 'ru/faq.html', title: /^Вопросы и ответы/, heading: 'Вопросы и ответы' },
   {
@@ -112,7 +132,8 @@ const ROUTES: PublicRoute[] = [
     path: '/fr/',
     file: 'fr/index.html',
     title: /gratuite et open source$/,
-    heading: null,
+    heading: 'Mass Image Compressor',
+    isTool: true,
   },
   { path: '/fr/faq', file: 'fr/faq.html', title: /^FAQ/, heading: 'Questions fréquentes' },
   {
@@ -143,7 +164,8 @@ const ROUTES: PublicRoute[] = [
     path: '/de/',
     file: 'de/index.html',
     title: /kostenlos und Open Source$/,
-    heading: null,
+    heading: 'Mass Image Compressor',
+    isTool: true,
   },
   { path: '/de/faq', file: 'de/faq.html', title: /^FAQ/, heading: 'Häufig gestellte Fragen' },
   {
@@ -169,7 +191,8 @@ const ROUTES: PublicRoute[] = [
     path: '/pt-BR/',
     file: 'pt-BR/index.html',
     title: /gratuita e de código aberto$/,
-    heading: null,
+    heading: 'Mass Image Compressor',
+    isTool: true,
   },
   { path: '/pt-BR/faq', file: 'pt-BR/faq.html', title: /^FAQ/, heading: 'Perguntas frequentes' },
   {
@@ -200,7 +223,8 @@ const ROUTES: PublicRoute[] = [
     path: '/es/',
     file: 'es/index.html',
     title: /gratuito y de código abierto$/,
-    heading: null,
+    heading: 'Mass Image Compressor',
+    isTool: true,
   },
   {
     path: '/es/faq',
@@ -286,15 +310,14 @@ for (const route of ROUTES) {
       expect(response?.status()).toBe(200)
       await expect(page).toHaveTitle(route.title)
 
-      if (route.heading === null) {
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(route.heading)
+      await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
+      if (route.isTool) {
         await expect(
           page.getByRole('button', {
             name: /^(Select images|画像を選択|选择图片|Выбрать изображения|Choisir des images|Bilder auswählen|Selecionar imagens|Seleccionar imágenes)$/,
           }),
         ).toBeVisible()
-      } else {
-        await expect(page.getByRole('heading', { level: 1 })).toHaveText(route.heading)
-        await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
       }
 
       expect(errors).toEqual([])
@@ -309,15 +332,13 @@ for (const route of ROUTES) {
       const html = await response.text()
 
       expect(/<title>([^<]*)<\/title>/i.exec(html)?.[1] ?? '').toMatch(route.title)
-      if (route.heading !== null) {
-        expect(html).toContain(route.heading)
-      }
+      expect(html).toMatch(new RegExp(`<h1[^>]*>${route.heading}</h1>`))
       expect(new URL(canonicalOf(html)).pathname).toBe(canonicalPathOf(route))
 
       // The translations a crawler is told about, and can follow links to.
       const hreflangs = [...html.matchAll(/<link[^>]*rel="alternate"[^>]*hreflang="([^"]+)"/g)]
       expect(hreflangs).toHaveLength(/\/(privacy|terms)$/.test(route.path) ? 0 : 9)
-      if (route.heading !== null) {
+      if (!route.isTool) {
         const page = route.path.split('/').pop()!
         for (const prefix of ['', '/ja', '/zh-Hans', '/ru', '/fr', '/de', '/pt-BR', '/es']) {
           expect(html).toMatch(new RegExp(`<a [^>]*href="${prefix}/${page}"[^>]*hreflang=`))

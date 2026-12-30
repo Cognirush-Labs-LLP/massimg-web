@@ -123,9 +123,9 @@ changed and when, so the reviewer can agree it is stale rather than take it on t
 
 You are welcome to run your own copy under the AGPL. To make it yours and not ours:
 
-- **Contact points.** Edit the `operator` block in `src/config/site.ts`: legal name, support email,
-  source URL and desktop download URL. The footer, the credits page and the FAQ, Privacy and
-  Terms pages read it. Point the source URL at your own repository; if you modify the app and
+- **Contact points.** Edit the `operator` block in `src/config/site.ts`: legal name, website,
+  profile page, support email, source URL and desktop download URL. The footer, the credits page,
+  the FAQ, Privacy and Terms pages and the tool page's structured data read it. Point the source URL at your own repository; if you modify the app and
   serve it over a network, the AGPL requires you to offer your users your source.
 - **Legal text.** Rewrite `content/en/privacy.md` and `content/en/terms.md` for your deployment.
   Sections 10 and 11 of the Terms name Cognirush Labs LLP as the original author and are

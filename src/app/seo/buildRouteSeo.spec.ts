@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Script } from '@unhead/vue'
 import { buildRouteSeo, type RouteSeoInput } from './buildRouteSeo'
-import { siteBaseUrl, siteName } from '@/config/site'
+import { operator, siteBaseUrl, siteName } from '@/config/site'
 
 // Scripts in this test are always ones buildRouteSeo built itself from a JSON.stringify call, so
 // `innerHTML` is always a non-empty string here even though Unhead's own type allows more.
@@ -94,12 +94,20 @@ describe('buildRouteSeo', () => {
       url: string
       isAccessibleForFree: boolean
       license: string
+      publisher: unknown
     }>(head.script[0]!)
     expect(data['@type']).toBe('WebApplication')
     expect(data.name).toBe(siteName)
     expect(data.url).toBe(siteBaseUrl + '/')
     expect(data.isAccessibleForFree).toBe(true)
     expect(data.license).toBe('https://www.gnu.org/licenses/agpl-3.0.html')
+    expect(data.publisher).toEqual({
+      '@type': 'Organization',
+      name: operator.legalName,
+      url: operator.websiteUrl,
+      email: operator.supportEmail,
+      sameAs: [operator.profileUrl],
+    })
   })
 
   it('adds FAQPage JSON-LD built from the given entries (R-S7), without duplicating them by hand', () => {

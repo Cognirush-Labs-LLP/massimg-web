@@ -1003,7 +1003,7 @@ Per-route metadata (title, description, canonical URL, Open Graph and Twitter ca
 
 A content page with no translation (§12.4) shows the English text, so its canonical URL is the English page, and it has no `hreflang` links and is not in the sitemap or `llms.txt`. Every page but the tool links its translations in the footer.
 
-Structured data: `WebApplication`/`SoftwareApplication` JSON-LD on the tool route, `FAQPage` JSON-LD on the FAQ route. Google mostly retired the FAQ rich result in 2023; this is included for other engines and for LLM-facing retrieval, not for a guaranteed search-result appearance.
+Structured data: `WebApplication`/`SoftwareApplication` JSON-LD on the tool route, with the operator (`src/config/site.ts`) as its `Organization` publisher, and `FAQPage` JSON-LD on the FAQ route. Google mostly retired the FAQ rich result in 2023; this is included for other engines and for LLM-facing retrieval, not for a guaranteed search-result appearance.
 
 `sitemap.xml` and `robots.txt` are generated at build time by a script that reads the same route list and locale list as §12.2/§12.3, so the sitemap can never drift from the routes actually built. `robots.txt` carries the `Sitemap:` line and an explicit `Allow:` entry for named crawlers (`GPTBot`, `ClaudeBot`, `Google-Extended`) in addition to the default allow-all.
 
