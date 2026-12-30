@@ -240,7 +240,7 @@
   "site.footer.githubAriaLabel": "在 GitHub 上查看源代码",
   "site.language.label": "语言",
   "site.seo.tool.title": "Mass Image Compressor - 免费开源的图片压缩工具",
-  "site.seo.tool.description": "免费开源的在线工具，可压缩 JPEG、PNG、WebP、AVIF 和 GIF 图片，调整尺寸并转换格式。图片不会上传，全部在你的设备上处理。",
+  "site.seo.tool.description": "免费开源的在线工具，可压缩 JPEG、PNG、WebP、AVIF、GIF、HEIC 和 RAW 图片，调整尺寸并转换格式。图片不会上传，全部在你的设备上处理。",
   "site.seo.faq.title": "常见问题 - Mass Image Compressor",
   "site.seo.faq.description": "解答有关 Mass Image Compressor 的常见问题：支持的格式、隐私、批量处理的限制，以及压缩、调整尺寸和裁剪的方式。",
   "site.seo.privacy.title": "隐私 - Mass Image Compressor",

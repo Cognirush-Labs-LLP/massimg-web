@@ -240,7 +240,7 @@
   "site.footer.githubAriaLabel": "Read by screen readers, not shown. Icon link to the app's source code. GitHub is a company name; do not translate it.",
   "site.language.label": "Label of the language menu, last in Additional options. Screen readers also read it as the name of the row of language links at the bottom of the other pages. Keep it short.",
   "site.seo.tool.title": "Title of the main page, for the browser tab and search results. Mass Image Compressor is the app's name; do not translate it.",
-  "site.seo.tool.description": "Description of the main page, for search results. Use the words people search for.",
+  "site.seo.tool.description": "Description of the main page, for search results. Use the words people search for. The app opens HEIC and RAW but cannot save in them, so do not say it converts to them.",
   "site.seo.faq.title": "Title of the FAQ page, for the browser tab and search results.",
   "site.seo.faq.description": "Description of the FAQ page, for search results.",
   "site.seo.privacy.title": "Title of the privacy policy page, for the browser tab and search results.",

@@ -240,7 +240,7 @@
   "site.footer.githubAriaLabel": "GitHub でソース コードを見る",
   "site.language.label": "言語",
   "site.seo.tool.title": "Mass Image Compressor - 無料、オープン ソースの画像圧縮ツール",
-  "site.seo.tool.description": "JPEG、PNG、WebP、AVIF、GIF 画像の圧縮、サイズ変更、形式の変換ができる、無料でオープン ソースのオンライン ツールです。画像はアップロードされず、お使いのデバイス上で処理されます。",
+  "site.seo.tool.description": "JPEG、PNG、WebP、AVIF、GIF、HEIC、RAW 画像の圧縮、サイズ変更、形式の変換ができる、無料でオープン ソースのオンライン ツールです。画像はアップロードされず、お使いのデバイス上で処理されます。",
   "site.seo.faq.title": "よくある質問 - Mass Image Compressor",
   "site.seo.faq.description": "Mass Image Compressor の対応形式、プライバシー、枚数などの上限、圧縮、サイズ変更、トリミングの仕組みについての質問にお答えします。",
   "site.seo.privacy.title": "プライバシー - Mass Image Compressor",
