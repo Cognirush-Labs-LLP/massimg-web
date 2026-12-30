@@ -23,7 +23,7 @@ A single-screen tool. The user brings images in, sets one compression target, on
 - Editing beyond rotation and crop in this version. See §4.5 for what the architecture must leave room for.
 - Server-side processing, accounts, history or cloud storage.
 - Platform-named export presets (rationale in §14.4).
-- Video, PDF or RAW input.
+- Video or PDF input.
 
 ### 1.3 Relationship to the desktop product
 
@@ -360,7 +360,7 @@ APNG is not a separate entry. An animated source written as PNG produces an anim
 **Requirements**
 
 - R-F1 "Don't change" is the default and preserves each image's input format independently.
-- R-F2 When the input format cannot be written by the encoder (for example HEIC, TIFF, BMP, JPEG XL), "Don't change" resolves to JPEG for that image, and the transform line shows the real output extension.
+- R-F2 When the input format cannot be written by the encoder (for example HEIC, camera RAW, TIFF, BMP, JPEG XL), "Don't change" resolves to JPEG for that image, and the transform line shows the real output extension.
 - R-F3 Format selection drives: the output extension in the transform line, alpha availability in the Edit background control, and the encoder path.
 - R-F4 With "Don't change" selected, the primary action meta line reads "Original formats" rather than naming one format.
 
@@ -405,13 +405,14 @@ Based on the verified capabilities of the chosen toolchain (§13).
 | GIF, still and animated | Yes | Yes, still and animated |
 | BMP, TIFF, JPEG XL, JPEG 2000 | Yes | No |
 | HEIC / HEIF | Yes | No |
+| Camera RAW (§5.8) | Yes | No |
 
 **Three classes of input.** The distinction drives what appears in the report (§6.6).
 
 | Class | Examples | Treatment |
 | --- | --- | --- |
 | Supported image | the table above | Processed |
-| Image we cannot handle | PSD, camera raw, SVG, ICO | Rejected and **listed** in the report |
+| Image we cannot handle | PSD, SVG, ICO, Sigma X3F | Rejected and **listed** in the report |
 | Not an image | txt, docx, xlsx, pdf, zip, video | Skipped silently, never listed |
 
 - R-I1 The accepted formats line in the empty state reflects what the running browser and build can actually handle.
@@ -500,6 +501,22 @@ A file the selection-time check cannot judge (an unusual format, a damaged heade
 - R-I21 Rejection messages caused by a hard browser or memory limit mention that the desktop application has no such limit.
 - R-I22 Animated sources are subject to a frame budget as well as a pixel budget, because frame count multiplies decoded memory.
 - R-I33 Storage quota differs sharply by platform and is checked before a run rather than assumed. See §6.7.
+
+### 5.8 Camera RAW
+
+A RAW file behaves like a HEIC photo: it opens, previews, can be edited, and is saved as JPEG unless another format is chosen. This follows the desktop product.
+
+A RAW file holds the sensor data and, usually, smaller pictures the camera made from it: a tiny thumbnail and one or more JPEG previews.
+
+- R-I37 If the largest stored preview is within 5% of the photo's width and of its height, the preview is the photo. It carries the camera's own light and color correction. Otherwise the sensor data is developed with the decoder's default settings. The desktop product applies this rule to DNG, NEF, CR2 and CR3; here it applies to every RAW type.
+- R-I38 A RAW file is never saved from a preview smaller than that.
+- R-I39 A gallery tile may show a smaller preview, as long as it has the shape of the photo.
+- R-I40 Many RAW files are laid out as TIFF files. Whether such a file is a RAW photo is decided by the RAW decoder, not by the extension. A file the decoder refuses is opened as an ordinary TIFF.
+- R-I41 Developing needs much more memory than opening a JPEG of the same size. A photo whose estimate is over the device's budget fails on its own, with the message for images that are too large, and the rest of the batch continues. The limit is about 48 megapixels on a desktop and 38 on mobile. It does not apply to a photo that uses its preview.
+- R-I42 Sigma X3F files are rejected and listed. RAW files with no recognizable signature, which some cameras of the early 2000s wrote, are treated as not an image.
+- R-I43 On a computer the file picker also lists the common RAW extensions, because a browser may leave them out of "images". On a phone it asks for images only, so that the photo library still opens.
+
+Two results of this are accepted. Photos in one batch can look different, because some keep the camera's look and others are developed. And for a few cameras of the 1990s and 2000s whose sensors have diagonal or oblong pixels, the size shown before saving is the sensor's, not the photo's.
 
 ## 6. Processing view
 

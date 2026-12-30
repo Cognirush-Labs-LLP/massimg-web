@@ -431,6 +431,7 @@ A second question sits underneath: whether separately compiled WASM modules exch
   imagemagick/        LICENSE, NOTICE
   libde265/           COPYING
   libheif/            COPYING
+  libraw/             LICENSE.LGPL
   libwebp/            COPYING, PATENTS
   aom/                LICENSE, PATENTS
   lcms2/              COPYING
@@ -449,7 +450,7 @@ Note that the ImageMagick WASM binary statically links many of these. Their lice
 
 **Manifest.** `components.json` is the single source of truth for which components are credited, holding a display name, licence name, SPDX identifier (or `null` where no single identifier is honest for a dual-licensed component), upstream source URL and licence filenames for each. It is read by `scripts/check-licenses.mjs`, by `scripts/copy-licenses.mjs` and by the credits page itself, so the audited set, the served set and the credited set cannot drift apart.
 
-It holds 17 entries over 15 directories: two directories carry a JavaScript wrapper's own licence alongside the upstream library's (`gifsicle-wasm-browser` beside gifsicle, the jSquash wrapper beside oxipng), and crediting each separately is what lets the wrapper's licence be stated accurately rather than folded into a compound string.
+It holds 18 entries over 16 directories: two directories carry a JavaScript wrapper's own licence alongside the upstream library's (`gifsicle-wasm-browser` beside gifsicle, the jSquash wrapper beside oxipng), and crediting each separately is what lets the wrapper's licence be stated accurately rather than folded into a compound string.
 
 `scripts/check-licenses.mjs` checks both directions: a manifest entry with no licence text on disk fails, and licence text on disk that no entry claims — a whole directory or a single file — fails too. The second direction is what keeps R-V4 true as dependencies change, rather than only at the moment someone last looked. It runs as its own CI step rather than inside `pnpm check`, which deliberately excludes this tree from its lint and format tooling.
 
@@ -700,7 +701,7 @@ Limits are not found by driving devices to failure, because a failure point belo
 1. *The guard, always on.* When ImageMagick initialises, the loader applies `disk = 0`, `memory`, `maxMemoryRequest`, `area` and `listLength` from the worker's budget. `disk = 0` is what makes the others bite: without it an over-budget cache spills into the same WASM heap and the decode succeeds (measured, T50). An over-budget file then fails in milliseconds with a catchable error and the worker stays usable. Whatever the header reader cannot judge reaches this layer, so an unusual file is never rejected for being unusual: if ImageMagick can read it within budget, it is processed.
 2. *The header reader, at selection* (`domain/image-header.ts`). It learns the dimensions and frame count of JPEG, PNG/APNG, GIF, WebP and AVIF/HEIC, the formats where a tiny file can declare a huge image, and an over-cap image is turned away with a message naming its size and the cap. It runs on bytes already in memory, reads through bounds-checked `DataView` accesses inside a single `try`, advances at least one box, chunk or segment per loop iteration, and allocates nothing from a number in the file; it never decodes, never throws, and returns *unknown* for anything it cannot parse or has no reader for (BMP, TIFF, JXL, JPEG 2000). Unknown is allowed through to layer 1. A file over the size cap is classified from a 64 KiB prefix only, so a huge file is never read into memory just to be refused.
 
-The bytes-per-pixel constants are measured on desktop ImageMagick, and the mobile budget was run through the real pipeline on an Android phone (C3): a 50 MP photo completed for every output format with no tab loss. The limits above govern ImageMagick's pixel cache only; the PNG and AVIF encoders add their own memory on top (about 2.1 GB and 1.4 GB at 50 MP on that phone), which no limit here bounds. The iPhone floor is the part no model can replace (C4). The worker's `out-of-memory` failure halts a whole run (§10), so a budget breach must be reported as a per-image failure and never as that kind.
+The bytes-per-pixel constants are measured on desktop ImageMagick, and the mobile budget was run through the real pipeline on an Android phone (C3): a 50 MP photo completed for every output format with no tab loss. The limits above govern ImageMagick's pixel cache only; the PNG and AVIF encoders add their own memory on top (about 2.1 GB and 1.4 GB at 50 MP on that phone), which no limit here bounds. LibRaw, which develops camera RAW files, also allocates outside these limits, so §10.5 checks its estimate before it starts. The iPhone floor is the part no model can replace (C4). The worker's `out-of-memory` failure halts a whole run (§10), so a budget breach must be reported as a per-image failure and never as that kind.
 
 `RuntimeLimits` also owns `maximumShareFiles`, fixed at the product limit of 10, and `maximumShareBytes`, measured in T39-A on desktop and Android. The first decides before the run whether individual outputs may be retained; the second is applied to the exact successful output bytes before Share is exposed.
 
@@ -888,6 +889,20 @@ pathologically tall image.
 
 **C5 is 55% confident** about throughput. It sets the threshold in R-G8, so until measured the app defaults to list mode at a conservative file count.
 
+### 10.5 Camera RAW
+
+Functional Design §5.8 has the rules. The ImageMagick build already contains LibRaw, so RAW adds no library and no download.
+
+**One module opens source files.** `pipeline/codecs/raw.ts` stands between the source bytes and ImageMagick for decoding, thumbnails and the dimension probe. ImageMagick's own reader opens the *first* image of a TIFF-based RAW, which is a thumbnail, and reports success, so nothing may open source bytes directly. The decisions themselves (is the preview full size, does the photo fit in memory) are pure functions in `raw-plan.ts`.
+
+**Asking LibRaw.** ImageMagick hands every RAW format to LibRaw, which identifies the file itself, so reading with the format set to `Dng` works for all of them. With the `dng:read-thumbnail` define, a ping returns the photo's size and its largest preview, without decoding, in about 35 ms. A file that starts like a TIFF goes to LibRaw first; an ordinary TIFF is refused there and is then read as a TIFF.
+
+Profile bytes from ImageMagick are a view onto its memory and must be copied before the image is disposed. Otherwise the preview is sometimes damaged, and the photo is then developed instead, with no error.
+
+**Memory.** Developing takes 19 to 22 bytes per pixel, measured in all three engines at 6 to 50 megapixels. The estimate uses 22 and is compared with `cacheBytes` (§8.3). A photo over it fails with the reason `too-large`, which concerns that image only. `out-of-memory` would halt the run. Developing 24 megapixels takes 1.5 to 4.5 seconds on a desktop.
+
+**RAW and TIFF are never given to the browser.** WebKit opens some of them, and may choose another of the images inside than the pipeline does. The `drawable` worker job therefore returns the opened photo as a JPEG for the Original tab and for Edit, and the tiles use the same function. The job neither supersedes nor is superseded by encodes of the same image.
+
 ---
 
 ## 11. Internationalisation
@@ -1023,7 +1038,7 @@ This is the concrete mechanism for Functional Design R-V3's "if analytics are ad
 
 The fixture set is the part most likely to be skipped and most likely to catch real bugs. D4 in particular fails on the mirrored orientations, not the rotations, and only a full test set finds that.
 
-T23 built the first of these: `tests/fixtures/decode/`, generated by `scripts/build-test-fixtures.mjs` — the eight-orientation EXIF set, an ICC-tagged JPEG and AVIF, a CICP-signalled AVIF, and the untagged counterpart of each. Uprightness is asserted by pixel content rather than dimensions, because 2 and 4 share their output dimensions with 1 and 3, and 5 and 7 with 6 and 8: a dimensions-only check passes on all eight while every flip is wrong. **A real HEIC cannot be committed** — the build has no HEVC encoder (A11) and a real one is a copyrighted photograph — so HEIC decode, including the CICP-only case, is proven against the machine-local fixture directory in `verification/t23-decode/` instead.
+T23 built the first of these: `tests/fixtures/decode/`, generated by `scripts/build-test-fixtures.mjs` — the eight-orientation EXIF set, an ICC-tagged JPEG and AVIF, a CICP-signalled AVIF, and the untagged counterpart of each. Uprightness is asserted by pixel content rather than dimensions, because 2 and 4 share their output dimensions with 1 and 3, and 5 and 7 with 6 and 8: a dimensions-only check passes on all eight while every flip is wrong. `tests/fixtures/raw/`, generated by `scripts/build-raw-fixtures.mjs`, holds small RAW files laid out as cameras do it. `tests/e2e/raw-private.spec.ts` opens a private photo collection when `PHOTO_FIXTURES_DIR` is set, because each camera maker nests its previews differently. **A real HEIC cannot be committed** — the build has no HEVC encoder (A11) and a real one is a copyrighted photograph — so HEIC decode, including the CICP-only case, is proven against the machine-local fixture directory in `verification/t23-decode/` instead.
 
 ---
 

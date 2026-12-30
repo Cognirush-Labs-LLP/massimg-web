@@ -240,6 +240,9 @@ describe('real-run formatters (T41)', () => {
     expect(formatFailureReason({ kind: 'decode-failed' })).toBe('File could not be decoded')
     expect(formatFailureReason({ kind: 'encode-failed' })).toBe('File could not be encoded')
     expect(formatFailureReason({ kind: 'out-of-memory' })).toBe('Ran out of memory')
+    expect(formatFailureReason({ kind: 'too-large' })).toBe(
+      'Image too large for this browser to decode',
+    )
   })
 
   it('formats every RejectionReason as hardcoded English, without routing through i18n', () => {
@@ -259,7 +262,7 @@ describe('real-run formatters (T41)', () => {
       'SVG files are not supported',
     )
     expect(formatRejectionReason({ kind: 'unhandled', reason: 'camera-raw' })).toBe(
-      'Camera RAW files are not supported',
+      'This type of camera RAW file is not supported',
     )
     expect(formatRejectionReason({ kind: 'unhandled', reason: 'animated-avif' })).toBe(
       'Animated AVIF is not supported',

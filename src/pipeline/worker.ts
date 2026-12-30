@@ -7,6 +7,7 @@
 // the stages can be unit-tested without a worker.
 
 import { configureCodecLimits, ensureImageMagick } from './codecs/loader'
+import { RawTooLargeError } from './codecs/raw'
 import { JobExecutionError, executePipelineJob } from './execute'
 import type { JobFailure, WorkerRequest, WorkerResponse } from './protocol'
 import { DecodeError } from './stages/decode'
@@ -35,6 +36,10 @@ function reasonFor(error: unknown): JobFailure {
   // should not have, and telling the user their file is corrupt would be the wrong message (§10).
   if (error instanceof DecodeError) {
     return { kind: 'decode-failed' }
+  }
+
+  if (error instanceof RawTooLargeError) {
+    return { kind: 'too-large' }
   }
 
   // A `RangeError` from an allocation the WASM heap could not satisfy is the out-of-memory shape

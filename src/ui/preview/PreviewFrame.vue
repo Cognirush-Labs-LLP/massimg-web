@@ -402,9 +402,18 @@ const errorMessage = computed(() => {
 const retryable = computed(() => props.error !== null && props.error.kind !== 'animated-avif')
 
 const showsError = computed(() => !showsOriginal.value && props.phase === 'error')
-const showsCreating = computed(() => !showsOriginal.value && props.phase === 'encoding')
+// The original can take seconds too: a RAW photo is decoded before the browser can draw it.
+const showsCreating = computed(() =>
+  showsOriginal.value
+    ? props.originalUrl === null && !props.originalUnrenderable
+    : props.phase === 'encoding',
+)
 const creatingMessage = computed(() =>
-  t(props.findingFaces ? 'preview.frame.findingFaces' : 'preview.frame.creating'),
+  t(
+    props.findingFaces && !showsOriginal.value
+      ? 'preview.frame.findingFaces'
+      : 'preview.frame.creating',
+  ),
 )
 
 /** R-K5: the encode starting, finishing or failing is otherwise a purely visual change. */

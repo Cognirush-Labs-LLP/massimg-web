@@ -11,6 +11,7 @@
 
 import type { PixelSize } from '@/domain/edit'
 import type { ImageId } from '@/domain/types'
+import { fileMayBeRaw } from './raw-source'
 
 export interface DimensionProbeRequest {
   /** Echoed back so a response from a terminated/superseded generation is never applied. */
@@ -25,6 +26,14 @@ export type DimensionProbeResponse =
 
 export async function probe(request: DimensionProbeRequest): Promise<DimensionProbeResponse> {
   try {
+    // Never offered to the browser: one that can open a RAW or a TIFF may choose another of the
+    // images inside than the pipeline does.
+    if (await fileMayBeRaw(request.file)) {
+      const { readSourceSize } = await import('@/pipeline/codecs/raw')
+      const size = await readSourceSize(new Uint8Array(await request.file.arrayBuffer()))
+      return { token: request.token, id: request.id, ok: true, size }
+    }
+
     const bitmap = await createImageBitmap(request.file)
     const size: PixelSize = { width: bitmap.width, height: bitmap.height }
     bitmap.close()

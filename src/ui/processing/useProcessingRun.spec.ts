@@ -317,6 +317,27 @@ describe('useProcessingRun out-of-memory halt (T39, §10 "Out of memory")', () =
     expect(runStore.progress.failed).toBe(0)
   })
 
+  it('fails only the image when one is too large to decode, and goes on', async () => {
+    seed(['a', 'b'])
+    const { run: api } = setupRun()
+
+    api.start()
+    await flush()
+    runs[0]?.settle({
+      token: 1 as JobToken,
+      imageId: 'a' as ImageId,
+      outcome: 'failed',
+      reason: { kind: 'too-large' },
+    })
+    await flush()
+
+    const runStore = useRunStore()
+    expect(runStore.haltReason).toBeNull()
+    expect(runStore.finished).toBe(false)
+    expect(runStore.progress.failed).toBe(1)
+    expect(cancel).not.toHaveBeenCalled()
+  })
+
   it('drops any other outcome that settles after the halt, succeeded or not', async () => {
     seed(['a', 'b'])
     const { run: api } = setupRun()

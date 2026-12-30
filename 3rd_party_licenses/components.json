@@ -25,6 +25,14 @@
       "files": ["COPYING"]
     },
     {
+      "directory": "libraw",
+      "name": "LibRaw",
+      "license": "LGPL-2.1",
+      "licenseId": "LGPL-2.1-only",
+      "sourceUrl": "https://github.com/LibRaw/LibRaw",
+      "files": ["LICENSE.LGPL"]
+    },
+    {
       "directory": "libwebp",
       "name": "libwebp",
       "license": "BSD-3-Clause, with an additional patent grant",

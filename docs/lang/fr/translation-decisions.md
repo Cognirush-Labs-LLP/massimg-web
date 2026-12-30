@@ -66,6 +66,7 @@ _Taille_ means both file size and width × height, and the Windows app uses it f
 | Hide (the settings) | Masquer | Windows “Hide Filters” |
 | Additional options | Options supplémentaires | Ours |
 | Hide faces, Blur face, Draw smiley | Masquer les visages, Flouter, Mettre un smiley | Ours |
+| Camera RAW file | fichier RAW d'appareil photo | Ours |
 | Download, Share | Télécharger, Partager | The words phones use |
 | Upload | envoyer | Ours. Télécharger can mean both upload and download. |
 | Batch | lot | Windows |

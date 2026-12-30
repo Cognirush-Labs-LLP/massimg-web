@@ -234,6 +234,15 @@ export async function ingestSelectedFiles(
   let addedCount = 0
   let batchCapHit = false
 
+  // Probed only once in the store: a size reported for an image that is not there yet is lost.
+  const flush = (): void => {
+    batchStore.addImages(pending)
+    for (const { id, width } of pending) {
+      if (width === 0) service.enqueue(id, () => getSourceFile(id))
+    }
+    pending = []
+  }
+
   for (const item of selected) {
     const outcome = await buildIngestOutcome(item, capabilities)
     if (generation !== ingestGeneration) return { addedCount: 0, rejections: [] }
@@ -265,20 +274,16 @@ export async function ingestSelectedFiles(
     }
     if (generation !== ingestGeneration) return { addedCount: 0, rejections: [] }
     if (!sourceFile) continue
-    if (outcome.record.width === 0) {
-      service.enqueue(outcome.record.id, () => getSourceFile(outcome.record.id))
-    }
     pending.push(outcome.record)
     addedCount += 1
 
     if (pending.length >= FLUSH_CHUNK_SIZE) {
-      batchStore.addImages(pending)
-      pending = []
+      flush()
     }
   }
 
   if (pending.length > 0) {
-    batchStore.addImages(pending)
+    flush()
   }
 
   if (batchCapHit) {

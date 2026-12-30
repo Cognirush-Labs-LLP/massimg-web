@@ -15,6 +15,7 @@ const REQUIRED_DIRECTORIES = [
   'imagemagick',
   'libde265',
   'libheif',
+  'libraw',
   'libwebp',
   'aom',
   'lcms2',

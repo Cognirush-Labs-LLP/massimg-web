@@ -1,33 +1,37 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { pickFiles } from './picker'
 
-// T39: the ordinary "Select images"/"Add images" picker uses `accept="image/*"` as a native-picker
-// hint, stays `multiple`, and never sets `capture` (that would turn it into a camera shortcut).
-// `accept` filtering is cosmetic only — classify() still inspects bytes downstream (R-I23).
+const device = vi.hoisted(() => ({ mobile: false }))
+vi.mock('./device', () => ({ detectMobile: () => device.mobile }))
+
+function openedInput(): HTMLInputElement {
+  void pickFiles()
+  const inputs = document.querySelectorAll<HTMLInputElement>('input[type=file]')
+  expect(inputs).toHaveLength(1)
+  return inputs[0]!
+}
+
+// `accept` is only a hint to the native picker: classify() still inspects bytes downstream (R-I23).
 describe('pickFiles', () => {
-  it('creates a hidden file input with accept="image/*", multiple, and no capture attribute', () => {
-    let created: HTMLInputElement | undefined
-    const originalCreateElement = document.createElement.bind(document)
-    const spy = (tagName: string) => {
-      const element = originalCreateElement(tagName)
-      if (tagName === 'input') {
-        created = element as HTMLInputElement
-      }
-      return element
-    }
-    document.createElement = spy as typeof document.createElement
+  afterEach(() => {
+    device.mobile = false
+    document.body.replaceChildren()
+  })
 
-    try {
-      void pickFiles()
-    } finally {
-      document.createElement = originalCreateElement
-    }
+  it('opens a hidden multiple file input for images, never a camera shortcut', () => {
+    const input = openedInput()
+    expect(input.accept.split(',')).toContain('image/*')
+    expect(input.multiple).toBe(true)
+    expect(input.hasAttribute('capture')).toBe(false)
+  })
 
-    expect(created).toBeDefined()
-    expect(created?.type).toBe('file')
-    expect(created?.accept).toBe('image/*')
-    expect(created?.multiple).toBe(true)
-    expect(created?.hasAttribute('capture')).toBe(false)
-    created?.remove()
+  it('also names the camera RAW extensions on a desktop', () => {
+    const accepted = openedInput().accept.split(',')
+    expect(accepted).toEqual(expect.arrayContaining(['.cr2', '.nef', '.arw', '.dng', '.raf']))
+  })
+
+  it('asks for images only on a phone, which keeps its photo picker', () => {
+    device.mobile = true
+    expect(openedInput().accept).toBe('image/*')
   })
 })

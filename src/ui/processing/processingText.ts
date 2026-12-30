@@ -21,6 +21,7 @@ export function describeFailureReason(reason: FailureReason): string {
     case 'encode-failed':
       return t('processing.failure.encode')
     case 'out-of-memory':
+    case 'too-large':
       return t('processing.failure.memory')
   }
 }

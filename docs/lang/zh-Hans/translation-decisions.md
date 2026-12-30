@@ -46,6 +46,7 @@ Use other wording where the same English means something else in this app. The t
 | Additional options | 其他选项 | Ours |
 | Drop images to compress | 拖放图片到此处 | Windows "Drag & Drop Images or Folders", shortened |
 | Hide faces, Draw smiley | 隐藏人脸, 用笑脸遮挡 | Ours |
+| Camera RAW file | 相机 RAW 文件 | Ours |
 | Share | 分享 | Ours. Android and most apps use it; iPhones say 共享. |
 | Leave, Stay | 离开, 留在此页 | Ours |
 | Batch | 一次, 批量, 这些图片 | Ours. Say what is meant rather than use one word. |

@@ -65,6 +65,7 @@ const { folderPicker } = useCapabilities()
   font-size: 11.5px;
   letter-spacing: 0.04em;
   color: var(--color-text-muted-quiet);
+  text-wrap: balance;
 }
 
 .privacy {

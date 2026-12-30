@@ -38,7 +38,7 @@ Yes. Under **Additional options**, turn on **Hide faces** and choose whether to 
 ## 3. Files, formats & folders
 
 **Which image formats can I upload?**
-JPEG, PNG (including animated PNG), WebP (still and animated), AVIF (still images only), GIF (still and animated), and iPhone/iPad HEIC and HEIF photos. It can also open BMP, TIFF, JPEG XL and JPEG 2000 files, but it can't save in those formats. Animated AVIF files aren't supported: the app turns them away with a message rather than quietly keeping only the first frame.
+JPEG, PNG (including animated PNG), WebP (still and animated), AVIF (still images only), GIF (still and animated), and iPhone/iPad HEIC and HEIF photos. It can also open camera RAW files from most cameras (such as CR2, CR3, NEF, ARW and DNG), and BMP, TIFF, JPEG XL and JPEG 2000 files. It can't save in those formats, so they're saved as JPEG unless you choose a different format. Animated AVIF files aren't supported: the app turns them away with a message rather than quietly keeping only the first frame.
 
 **Which formats can I save to?**
 JPEG, PNG, WebP, AVIF (still images only) and GIF.
@@ -52,11 +52,11 @@ It's saved as JPEG instead, and the app shows you which format it actually used.
 **Can I upload a whole folder instead of picking files one by one?**
 Yes. The app finds every image inside, including in subfolders, and keeps the same folder structure in your download. This has been tested in Chrome, Firefox and Safari on a computer.
 
-**What happens to files the app can't read, like Photoshop files or camera RAW files?**
-They're listed as skipped, with the reason, so you know they weren't silently ignored. Files that aren't images at all, such as documents or videos, are simply left out. Camera RAW files vary: some (such as Canon and Panasonic) are recognized and skipped straight away, while others look like ordinary TIFF images, so the app tries to open them and reports them as failed if it can't.
+**What happens to files the app can't read, like Photoshop files?**
+They're listed as skipped, with the reason, so you know they weren't silently ignored. Files that aren't images at all, such as documents or videos, are simply left out.
 
 **Is there a limit on how many images or how large a batch I can process?**
-Yes. A batch can hold up to 500 images. Each image can be up to 100 MB and about 67 megapixels on a computer, or about 52 megapixels on a phone. An animation can have up to 500 frames, and a folder you add can hold up to 2,000 files. If something is over a limit, the app tells you and leaves it out, rather than letting your browser tab crash. The [desktop app](/desktop) has none of these limits.
+Yes. A batch can hold up to 500 images. Each image can be up to 100 MB and about 67 megapixels on a computer, or about 52 megapixels on a phone. Very large camera RAW files need more memory and may not open, especially on a phone. An animation can have up to 500 frames, and a folder you add can hold up to 2,000 files. If something is over a limit, the app tells you and leaves it out, rather than letting your browser tab crash. The [desktop app](/desktop) has none of these limits.
 
 ## 4. Compression & quality
 

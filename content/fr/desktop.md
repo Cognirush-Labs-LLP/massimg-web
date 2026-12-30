@@ -12,7 +12,7 @@ Cet outil web fonctionne entièrement dans votre navigateur et suffit pour une c
 | Partager les images avec d'autres applications | Oui | Non |
 | Très grands lots | Non | Oui |
 | Très gros fichiers | Non | Oui |
-| Autres formats d'entrée (surtout ceux des appareils photo) | Non | Oui |
+| Autres formats d'entrée (comme Photoshop et SVG) | Non | Oui |
 | Renommer les fichiers obtenus | Non | Oui |
 | Filtres puissants pour choisir les fichiers | Non | Oui |
 | Compression plus rapide | Non | Oui |

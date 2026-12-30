@@ -74,6 +74,7 @@ _Größe_ means both file size and width × height, and the Windows app uses it 
 | Hide faces | Gesichter verbergen | Ours. _Unkenntlich machen_ is more usual, but takes two lines. The FAQ uses it to explain. |
 | (animated images not supported) | (außer Animationen) | Ours. Anything longer takes two lines beside “Hide faces”. |
 | Blur face, Draw smiley | Weichzeichnen, Smiley einfügen | Ours |
+| Camera RAW file | RAW-Datei | Ours |
 | Download, Share, Upload | Herunterladen, Teilen, hochladen | The words phones use |
 | Batch | viele Bilder, diese Bilder | Ours. Stapel is less clear in a sentence. |
 | Limit | Limit | Windows |

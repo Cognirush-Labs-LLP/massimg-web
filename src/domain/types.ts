@@ -4,7 +4,18 @@ declare const imageIdBrand: unique symbol
 export type ImageId = string & { readonly [imageIdBrand]: true }
 
 export type Format =
-  'jpeg' | 'png' | 'webp' | 'avif' | 'gif' | 'bmp' | 'tiff' | 'jxl' | 'jp2' | 'heic' | 'heif'
+  | 'jpeg'
+  | 'png'
+  | 'webp'
+  | 'avif'
+  | 'gif'
+  | 'bmp'
+  | 'tiff'
+  | 'jxl'
+  | 'jp2'
+  | 'heic'
+  | 'heif'
+  | 'raw'
 
 export type EncodableFormat = Extract<Format, 'jpeg' | 'png' | 'webp' | 'avif' | 'gif'>
 
@@ -36,7 +47,11 @@ export interface EditRecord {
 }
 
 export type FailureReason =
-  { kind: 'decode-failed' } | { kind: 'encode-failed' } | { kind: 'out-of-memory' }
+  | { kind: 'decode-failed' }
+  | { kind: 'encode-failed' }
+  | { kind: 'out-of-memory' }
+  /** This one image is over the device's codec budget. Unlike `out-of-memory`, the run goes on. */
+  | { kind: 'too-large' }
 
 export interface SizeTargetSkipReason {
   kind: 'size-target-unreachable'
@@ -173,7 +188,15 @@ export interface DetectFacesJob {
   rotations: readonly (0 | 90 | 270)[]
 }
 
-export type PipelineJob = Job | JpegRecoveryJob | DimensionRecoveryJob | DetectFacesJob
+/** Turns a source the browser cannot draw (RAW, TIFF) into one it can, for Edit and the Original tab. */
+export interface DrawableJob {
+  kind: 'drawable'
+  imageId: ImageId
+  source: Uint8Array
+}
+
+export type PipelineJob =
+  Job | JpegRecoveryJob | DimensionRecoveryJob | DetectFacesJob | DrawableJob
 
 export type OriginalKeptReason = 'already-within-size-target' | 'encoded-not-smaller'
 

@@ -55,6 +55,7 @@ right: `фон: {color}`, `Оригинал: {filename}`, `в формате {fo
 | Hide (the settings) | Скрыть | Windows "Hide Filters" |
 | Additional options | Дополнительные параметры | Ours |
 | Hide faces, Draw smiley | Скрыть лица, Закрыть смайликом | Ours |
+| Camera RAW file | файл RAW | Ours. RAW stays in Latin letters. |
 | Download, Share | Скачать, Поделиться | Microsoft, and the word phones use |
 | Shared | Вы поделились | Ours. Not Отправлено: the app cannot see whether anything was sent. |
 | Upload | отправлять | Ours. Загружать can mean both upload and download. |

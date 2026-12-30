@@ -13,7 +13,7 @@
 //      is parsed from the source bytes by `colour.ts`.
 //
 // HEIC is decoded as ordinary input: there is no format switch anywhere below, no capability probe
-// and no browser branch (A8 settled that; §10.3).
+// and no browser branch (A8 settled that; §10.3). Camera RAW is `codecs/raw.ts`'s concern.
 //
 // This module imports `codecs/loader.ts`, so it cannot be unit-tested under Vitest — Vitest
 // statically resolves the loader's dynamic `import()` specifiers and `imagequant`'s bare `.wasm`
@@ -21,7 +21,7 @@
 // `frame.ts` and `colour.ts`, which have unit tests, and this module is proven in
 // `tests/e2e/decode.spec.ts` on all three engines.
 
-import { ensureImageMagick } from '@/pipeline/codecs/loader'
+import { readSource } from '@/pipeline/codecs/raw'
 import { resolveFrameColour } from './colour'
 import { classifySourceOrientation, ownsWholeBuffer } from './frame'
 import type { Frame } from './frame'
@@ -41,9 +41,7 @@ export class DecodeError extends Error {
  * CICP box has to be read from the container and a re-encode is where such a box gets dropped.
  */
 export async function decodeFrame(source: Uint8Array): Promise<Frame> {
-  const { ImageMagick } = await ensureImageMagick()
-
-  return ImageMagick.read(source, (image) => {
+  return readSource(source, (image, opened) => {
     // Read before `autoOrient()`, which rewrites the field to TopLeft once it has acted. `0` here is
     // `Orientation.Undefined` — no tag at all — and is a different state from a tag that says `1`.
     const sourceOrientation = classifySourceOrientation(image.orientation)
@@ -60,7 +58,7 @@ export async function decodeFrame(source: Uint8Array): Promise<Frame> {
       // frame that outlives this callback holding that view carries bytes that quietly stop being
       // the profile. The e2e caught exactly this: the profile read back was not the one embedded.
       profile ? { profile: new Uint8Array(profile.data), description: profile.description } : null,
-      source,
+      opened,
     )
 
     const width = image.width

@@ -38,7 +38,7 @@ Sí. En **Más opciones**, activa **Ocultar rostros** y elige si quieres desenfo
 ## 3. Archivos, formatos y carpetas
 
 **¿Qué formatos de imagen puedo usar?**
-JPEG, PNG (también animado), WebP (fijo y animado), AVIF (solo imágenes fijas), GIF (fijo y animado) y las fotos HEIC y HEIF del iPhone y el iPad. También abre archivos BMP, TIFF, JPEG XL y JPEG 2000, pero no puede guardar en esos formatos. Los archivos AVIF animados no son compatibles: la aplicación los rechaza con un mensaje, en lugar de conservar solo el primer fotograma sin avisar.
+JPEG, PNG (también animado), WebP (fijo y animado), AVIF (solo imágenes fijas), GIF (fijo y animado) y las fotos HEIC y HEIF del iPhone y el iPad. También abre archivos RAW de la mayoría de las cámaras (como CR2, CR3, NEF, ARW y DNG), además de archivos BMP, TIFF, JPEG XL y JPEG 2000. No puede guardar en esos formatos, así que esos archivos se guardan como JPEG, a menos que elijas otro formato. Los archivos AVIF animados no son compatibles: la aplicación los rechaza con un mensaje, en lugar de conservar solo el primer fotograma sin avisar.
 
 **¿En qué formatos puedo guardar?**
 JPEG, PNG, WebP, AVIF (solo imágenes fijas) y GIF.
@@ -52,11 +52,11 @@ La imagen se guarda como JPEG y la aplicación muestra qué formato se usó.
 **¿Puedo agregar una carpeta entera en lugar de elegir los archivos uno por uno?**
 Sí. La aplicación encuentra todas las imágenes de la carpeta, también las de las subcarpetas, y mantiene la misma estructura de carpetas en la descarga. Lo probamos en Chrome, Firefox y Safari en PC y Mac.
 
-**¿Qué pasa con los archivos que la aplicación no puede leer, como los de Photoshop o los RAW de cámara?**
-Aparecen en una lista de archivos que no se agregaron, con el motivo, para que ninguno se ignore sin que lo sepas. Los archivos que no son imágenes, como documentos o vídeos, simplemente se dejan fuera. Los archivos RAW varían: algunos (como los de Canon y Panasonic) se reconocen y se rechazan enseguida. Otros parecen imágenes TIFF normales, así que la aplicación intenta abrirlos y muestra un error si no puede.
+**¿Qué pasa con los archivos que la aplicación no puede leer, como los de Photoshop?**
+Aparecen en una lista de archivos que no se agregaron, con el motivo, para que ninguno se ignore sin que lo sepas. Los archivos que no son imágenes, como documentos o vídeos, simplemente se dejan fuera.
 
 **¿Hay un límite de imágenes o de tamaño del lote?**
-Sí. Un lote puede tener hasta 500 imágenes. Cada imagen puede tener hasta 100 MB y unos 67 megapíxeles en PC o Mac, o unos 52 megapíxeles en un teléfono. Una animación puede tener hasta 500 fotogramas, y una carpeta, hasta 2000 archivos. Si algo supera un límite, la aplicación te avisa y lo deja fuera, para que la pestaña del navegador no se cierre de golpe. La [aplicación de escritorio](/desktop) no tiene ninguno de estos límites.
+Sí. Un lote puede tener hasta 500 imágenes. Cada imagen puede tener hasta 100 MB y unos 67 megapíxeles en PC o Mac, o unos 52 megapíxeles en un teléfono. Los archivos RAW necesitan más memoria, y es posible que los muy grandes no se abran, sobre todo en un teléfono. Una animación puede tener hasta 500 fotogramas, y una carpeta, hasta 2000 archivos. Si algo supera un límite, la aplicación te avisa y lo deja fuera, para que la pestaña del navegador no se cierre de golpe. La [aplicación de escritorio](/desktop) no tiene ninguno de estos límites.
 
 ## 4. Compresión y calidad
 

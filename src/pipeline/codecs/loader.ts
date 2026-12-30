@@ -45,6 +45,10 @@ export function configureCodecLimits(limits: CodecLimits): void {
   codecLimits = limits
 }
 
+export function currentCodecLimits(): CodecLimits {
+  return codecLimits
+}
+
 /**
  * Without `disk = 0` the other limits are decoration. ImageMagick answers an over-budget pixel cache
  * by spilling it to "disk", which in this build is the same WASM heap, so a 324 MP decode under a

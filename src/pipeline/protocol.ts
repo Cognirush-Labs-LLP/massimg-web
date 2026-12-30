@@ -110,12 +110,18 @@ export interface FaceCandidatesResult {
   height: number
 }
 
+export interface DrawableResult {
+  kind: 'drawable'
+  blob: Blob
+}
+
 export type JobResult =
   | OutputJobResult
   | SizeTargetUnreachableResult
   | JpegRecoveryResult
   | DimensionRecoveryResult
   | FaceCandidatesResult
+  | DrawableResult
 
 export type WorkerRequest =
   | { kind: 'run'; token: JobToken; job: PipelineJob }

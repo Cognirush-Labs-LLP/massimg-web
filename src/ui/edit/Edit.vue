@@ -47,17 +47,20 @@ function tryInit(): void {
   }
 
   draft.initFor(current, hostSize)
-  initialized = true
+  // The size is 0 until the background probe reports it, and nothing can be edited until then.
+  initialized = current.width > 0
 }
 
-const stopWatchingFrame = watch(() => draft.frame, tryInit, { immediate: true })
+const stopWatching = watch([() => draft.frame, () => image.value?.width], tryInit, {
+  immediate: true,
+})
 
 onMounted(() => {
   tryInit()
 })
 
 onBeforeUnmount(() => {
-  stopWatchingFrame()
+  stopWatching()
   draft.reset()
 })
 

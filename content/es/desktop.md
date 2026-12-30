@@ -12,7 +12,7 @@ Esta herramienta web funciona por completo en el navegador y es suficiente por s
 | Compartir las imágenes terminadas con otras aplicaciones | Sí | No |
 | Lotes muy grandes | No | Sí |
 | Archivos muy grandes | No | Sí |
-| Más formatos de entrada (sobre todo de cámaras) | No | Sí |
+| Más formatos de entrada (como Photoshop y SVG) | No | Sí |
 | Cambiar el nombre de los archivos de salida | No | Sí |
 | Filtros avanzados para seleccionar archivos | No | Sí |
 | Compresión más rápida | No | Sí |

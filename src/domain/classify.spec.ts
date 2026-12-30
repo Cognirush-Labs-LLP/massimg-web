@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { classify, type Classification } from './classify'
+import { classify, mayBeRaw, type Classification } from './classify'
 import type { Format } from './types'
 
 function ascii(text: string): Uint8Array {
@@ -167,6 +167,7 @@ describe('classify', () => {
       jp2: () => Uint8Array.of(0xff, 0x4f, 0xff, 0x51),
       heic: () => ftypBox('heic', ['mif1', 'heic']),
       heif: () => ftypBox('mif1', ['msf1']),
+      raw: () => ascii('FUJIFILMCCD-RAW 0201'),
     } as const satisfies Record<Format, () => Uint8Array>
 
     it.each(Object.entries(FIXTURES))('%s', (format, build) => {
@@ -249,19 +250,36 @@ describe('classify', () => {
     expect(classify(bytes)).toEqual(SUPPORTED('jp2'))
   })
 
-  it('classifies a CR2 (standard TIFF header plus the CR marker) as camera-raw', () => {
-    const bytes = Uint8Array.of(0x49, 0x49, 0x2a, 0x00, 0, 0, 0, 0, 0x43, 0x52, 0x02, 0x00)
-    expect(classify(bytes)).toEqual({ class: 'unhandled', reason: 'camera-raw' })
+  it.each([
+    ['a CR2, a TIFF header with a CR marker', ascii('II*\0\x10\0\0\0CR\x02\0')],
+    ['a CR3, an ftyp box with the crx brand', ftypBox('crx ', ['crx ', 'isom'])],
+    ['a CRW', ascii('II\x1a\0\0\0HEAPCCDR')],
+    ['an RW2, a TIFF-like header with version 0x55', ascii('IIU\0')],
+    ['a RAF', ascii('FUJIFILMCCD-RAW 0201')],
+    ['an ORF', ascii('IIRO\x08\0\0\0')],
+    ['an older ORF', ascii('IIRS\x08\0\0\0')],
+    ['a big-endian ORF', ascii('MMOR\0\0\0\x08')],
+    ['an MRW', ascii('\0MRM\0\0\xf5\xf8')],
+  ])('classifies %s as camera RAW', (_name, bytes) => {
+    expect(classify(bytes)).toEqual(SUPPORTED('raw'))
+    expect(mayBeRaw(bytes)).toBe(true)
   })
 
-  it('classifies a CR3 (ftyp crx brand) as camera-raw', () => {
-    const bytes = ftypBox('crx ', ['crx ', 'isom'])
-    expect(classify(bytes)).toEqual({ class: 'unhandled', reason: 'camera-raw' })
+  it('names an X3F, which this build cannot open, instead of ignoring it', () => {
+    expect(classify(ascii('FOVb\x01\0\x02\0'))).toEqual({
+      class: 'unhandled',
+      reason: 'camera-raw',
+    })
   })
 
-  it('classifies an RW2 (TIFF-like header with version 0x55) as camera-raw', () => {
-    const bytes = Uint8Array.of(0x49, 0x49, 0x55, 0x00)
-    expect(classify(bytes)).toEqual({ class: 'unhandled', reason: 'camera-raw' })
+  it('lets a TIFF be a RAW, and nothing else', () => {
+    // NEF, ARW and DNG start exactly like a TIFF.
+    expect(mayBeRaw(ascii('II*\0\x08\0\0\0'))).toBe(true)
+    expect(mayBeRaw(ascii('MM\0*\0\0\0\x08'))).toBe(true)
+    expect(mayBeRaw(Uint8Array.of(0xff, 0xd8, 0xff, 0xe1))).toBe(false)
+    expect(mayBeRaw(ftypBox('heic', ['mif1', 'heic']))).toBe(false)
+    expect(mayBeRaw(ascii('FOVb'))).toBe(false)
+    expect(mayBeRaw(new Uint8Array(0))).toBe(false)
   })
 
   it('classifies a plain TIFF with no raw-vendor marker as a supported TIFF, not camera-raw', () => {

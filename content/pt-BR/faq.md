@@ -38,7 +38,7 @@ Sim. Em **Mais opções**, ative **Ocultar rostos** e escolha entre desfocar os 
 ## 3. Arquivos, formatos e pastas
 
 **Quais formatos de imagem posso usar?**
-JPEG, PNG (inclusive animado), WebP (estático e animado), AVIF (só imagens estáticas), GIF (estático e animado) e fotos HEIC e HEIF do iPhone e do iPad. O aplicativo também abre arquivos BMP, TIFF, JPEG XL e JPEG 2000, mas não salva nesses formatos. Arquivos AVIF animados não são compatíveis: o aplicativo os recusa com uma mensagem, em vez de manter só o primeiro quadro sem avisar.
+JPEG, PNG (inclusive animado), WebP (estático e animado), AVIF (só imagens estáticas), GIF (estático e animado) e fotos HEIC e HEIF do iPhone e do iPad. O aplicativo também abre arquivos RAW da maioria das câmeras (como CR2, CR3, NEF, ARW e DNG), além de arquivos BMP, TIFF, JPEG XL e JPEG 2000. Ele não salva nesses formatos, por isso esses arquivos são salvos como JPEG, a menos que você escolha outro formato. Arquivos AVIF animados não são compatíveis: o aplicativo os recusa com uma mensagem, em vez de manter só o primeiro quadro sem avisar.
 
 **Em quais formatos posso salvar?**
 JPEG, PNG, WebP, AVIF (só imagens estáticas) e GIF.
@@ -52,11 +52,11 @@ A imagem é salva como JPEG, e o aplicativo mostra qual formato foi usado.
 **Posso adicionar uma pasta inteira em vez de escolher os arquivos um por um?**
 Sim. O aplicativo encontra todas as imagens da pasta, inclusive nas subpastas, e mantém a mesma estrutura de pastas no download. Testamos isso no Chrome, no Firefox e no Safari em computadores.
 
-**O que acontece com os arquivos que o aplicativo não consegue ler, como arquivos do Photoshop ou RAW de câmera?**
-Eles aparecem em uma lista de arquivos não adicionados, com o motivo, para você saber que não foram ignorados em silêncio. Arquivos que não são imagens, como documentos ou vídeos, simplesmente ficam de fora. Os arquivos RAW variam: alguns (como os da Canon e da Panasonic) são reconhecidos e recusados na hora. Outros parecem imagens TIFF comuns, então o aplicativo tenta abri-los e informa uma falha se não conseguir.
+**O que acontece com os arquivos que o aplicativo não consegue ler, como arquivos do Photoshop?**
+Eles aparecem em uma lista de arquivos não adicionados, com o motivo, para você saber que não foram ignorados em silêncio. Arquivos que não são imagens, como documentos ou vídeos, simplesmente ficam de fora.
 
 **Há um limite para o número de imagens ou para o tamanho do lote?**
-Sim. Um lote pode ter até 500 imagens. Cada imagem pode ter até 100 MB e cerca de 67 megapixels no computador, ou cerca de 52 megapixels no celular. Uma animação pode ter até 500 quadros, e uma pasta pode ter até 2.000 arquivos. Se algo passar de um limite, o aplicativo avisa e deixa o arquivo de fora, para que a aba do navegador não trave. O [aplicativo para computador](/desktop) não tem nenhum desses limites.
+Sim. Um lote pode ter até 500 imagens. Cada imagem pode ter até 100 MB e cerca de 67 megapixels no computador, ou cerca de 52 megapixels no celular. Arquivos RAW precisam de mais memória, e os muito grandes podem não abrir, principalmente no celular. Uma animação pode ter até 500 quadros, e uma pasta pode ter até 2.000 arquivos. Se algo passar de um limite, o aplicativo avisa e deixa o arquivo de fora, para que a aba do navegador não trave. O [aplicativo para computador](/desktop) não tem nenhum desses limites.
 
 ## 4. Compressão e qualidade
 

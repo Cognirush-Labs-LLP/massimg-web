@@ -13,6 +13,10 @@ describe('describeFailureReason', () => {
       'out-of-memory',
       'Too large for this browser to compress. Try a smaller image — the desktop application has no such limit.',
     ],
+    [
+      'too-large',
+      'Too large for this browser to compress. Try a smaller image — the desktop application has no such limit.',
+    ],
   ])('describes %s', (kind, expected) => {
     expect(describeFailureReason({ kind } as FailureReason)).toBe(expected)
   })

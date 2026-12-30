@@ -104,6 +104,24 @@ function isStandardTiffMagic(bytes: Uint8Array): boolean {
   )
 }
 
+const CAMERA_RAW: Classification = { class: 'supported', format: 'raw', isAnimated: false }
+
+function classifyCameraRaw(bytes: Uint8Array): Classification | undefined {
+  if (
+    matchesAscii(bytes, 0, 'FUJIFILMCCD-RAW') || // RAF (Fujifilm)
+    matchesAscii(bytes, 0, 'IIRO') || // ORF (Olympus), in three variants
+    matchesAscii(bytes, 0, 'IIRS') ||
+    matchesAscii(bytes, 0, 'MMOR') ||
+    matchesAscii(bytes, 6, 'HEAPCCDR') || // CRW (Canon)
+    matchesAscii(bytes, 0, '\0MRM') // MRW (Minolta)
+  ) {
+    return CAMERA_RAW
+  }
+  // X3F (Sigma): the one signature here that this build's LibRaw cannot open.
+  if (matchesAscii(bytes, 0, 'FOVb')) return { class: 'unhandled', reason: 'camera-raw' }
+  return undefined
+}
+
 function classifyTiffFamily(bytes: Uint8Array): Classification | undefined {
   // RW2 (Panasonic): a TIFF-like header, but with version 0x55 where TIFF has 0x2A.
   if (
@@ -113,7 +131,7 @@ function classifyTiffFamily(bytes: Uint8Array): Classification | undefined {
     bytes[2] === 0x55 &&
     bytes[3] === 0x00
   ) {
-    return { class: 'unhandled', reason: 'camera-raw' }
+    return CAMERA_RAW
   }
 
   if (isStandardTiffMagic(bytes)) {
@@ -125,12 +143,10 @@ function classifyTiffFamily(bytes: Uint8Array): Classification | undefined {
       bytes[10] === 0x02 &&
       bytes[11] === 0x00
     ) {
-      return { class: 'unhandled', reason: 'camera-raw' }
+      return CAMERA_RAW
     }
-    // Plain TIFF, or a raw format (NEF/ARW/DNG) with no cheap distinguishing
-    // signature at this container layer. See the T16 handover note: this
-    // falls through to a decode-time failure rather than an invented,
-    // unreliable per-vendor heuristic.
+    // A plain TIFF, or a raw format (NEF/ARW/DNG) that starts exactly like one. Both are
+    // accepted here, and `pipeline/codecs/raw.ts` asks LibRaw which it is when it opens the file.
     return { class: 'supported', format: 'tiff', isAnimated: false }
   }
 
@@ -201,7 +217,7 @@ function classifyIsoBmff(bytes: Uint8Array): Classification | undefined {
   if (brands.has('avis')) return { class: 'unhandled', reason: 'animated-avif' }
   if (brands.has('avif')) return { class: 'supported', format: 'avif', isAnimated: false }
   // CR3 (Canon): an ISO-BMFF ftyp box with the "crx " brand.
-  if (brands.has('crx ')) return { class: 'unhandled', reason: 'camera-raw' }
+  if (brands.has('crx ')) return CAMERA_RAW
   // Live Photo / portrait auxiliary images (R-I34) are a decode-stage
   // concern, not this module's — HEIC/HEIF are never reported as animated.
   if (HEIC_BRANDS.some((brand) => brands.has(brand))) {
@@ -262,6 +278,7 @@ export function classify(bytes: Uint8Array): Classification {
     classifyWebp(bytes) ??
     classifyBmp(bytes) ??
     classifyTiffFamily(bytes) ??
+    classifyCameraRaw(bytes) ??
     classifyJxl(bytes) ??
     classifyJp2(bytes) ??
     classifyIsoBmff(bytes) ??
@@ -269,4 +286,13 @@ export function classify(bytes: Uint8Array): Classification {
     classifyIco(bytes) ??
     classifySvg(bytes) ?? { class: 'not-image' }
   )
+}
+
+/**
+ * Whether these bytes start like a RAW file. Many RAW formats start exactly like a TIFF, so a TIFF
+ * answers yes too and LibRaw decides. The first 64 bytes are enough.
+ */
+export function mayBeRaw(bytes: Uint8Array): boolean {
+  const found = classify(bytes)
+  return found.class === 'supported' && (found.format === 'raw' || found.format === 'tiff')
 }

@@ -12,7 +12,7 @@ Dieses Web-Tool läuft vollständig in Ihrem Browser und reicht aus, um im Allta
 | Fertige Bilder mit anderen Apps teilen | Ja | Nein |
 | Sehr viele Bilder auf einmal | Nein | Ja |
 | Sehr große Dateien | Nein | Ja |
-| Weitere Eingabeformate (vor allem von Kameras) | Nein | Ja |
+| Weitere Eingabeformate (zum Beispiel Photoshop und SVG) | Nein | Ja |
 | Ausgabedateien umbenennen | Nein | Ja |
 | Leistungsstarke Filter für die Dateiauswahl | Nein | Ja |
 | Schnellere Komprimierung | Nein | Ja |

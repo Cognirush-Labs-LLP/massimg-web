@@ -84,6 +84,7 @@ _Tamanho_ means both file size and width × height, and the Windows app uses it 
 | Hide faces | Ocultar rostos | Ours |
 | (animated images not supported) | (exceto animações) | Ours. It must fit on one line beside “Hide faces”. |
 | Blur face, Draw smiley | Desfocar, Cobrir com emoji | Ours. Emoji is the everyday word. |
+| Camera RAW file | arquivo RAW de câmera | Ours |
 | Download | Baixar; as a noun, download | The word phones use |
 | Share, Upload | Compartilhar, enviar | The words phones use |
 | Batch | lote | Windows |

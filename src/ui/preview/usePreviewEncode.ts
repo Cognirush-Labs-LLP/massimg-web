@@ -42,6 +42,7 @@ import type {
 } from '@/pipeline/protocol'
 import { getSourceFile } from '@/platform/source-files'
 import { dropQueuedScans, ensureFaces, storeFaces } from '@/ui/faces/faces-service'
+import { getDrawableSource } from './drawable-source'
 import { getPreviewPool } from './preview-pool'
 
 /** Technical Design §5.3: "Debounce interval: 1000 ms after the last input event." */
@@ -477,7 +478,8 @@ export function usePreviewEncode(options: PreviewEncodeOptions): PreviewEncodeSt
 
       const expected = generation
       try {
-        const file = await getSourceFile(id)
+        const image = options.image.value
+        const file = image === null ? undefined : await getDrawableSource(image)
         if (
           file === undefined ||
           generation !== expected ||
@@ -542,6 +544,7 @@ function describeFailure(reason: JobFailure, format: EncodableFormat): PreviewEn
     case 'decode-failed':
       return { kind: 'decode-failed' }
     case 'out-of-memory':
+    case 'too-large':
       return { kind: 'out-of-memory' }
     case 'unimplemented':
       return { kind: 'unsupported', format }

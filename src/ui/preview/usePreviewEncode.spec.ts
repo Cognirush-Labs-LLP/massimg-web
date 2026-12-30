@@ -404,6 +404,7 @@ describe('usePreviewEncode', () => {
     ['decode-failed', { kind: 'decode-failed' }],
     ['encode-failed', { kind: 'encode-failed' }],
     ['out-of-memory', { kind: 'out-of-memory' }],
+    ['too-large', { kind: 'out-of-memory' }],
   ] as const)('surfaces a %s failure inline (§10)', async (kind, expected) => {
     const harness = mountEncode()
     await flushPromises()

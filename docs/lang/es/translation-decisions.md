@@ -98,6 +98,7 @@ _Tamaño_ can mean file size or width × height. Here:
 | Hide faces | Ocultar rostros | |
 | (animated images not supported) | (excepto animaciones) | It must fit on one line beside “Hide faces”. |
 | Blur face, Draw smiley | Desenfocar, Cubrir con emoji | |
+| Camera RAW file | archivo RAW de cámara | |
 | Download, Share | Descargar, Compartir | The words phones use |
 | Upload | subir | |
 | Clear temporary data | Borrar datos temporales | |

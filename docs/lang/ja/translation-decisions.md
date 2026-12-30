@@ -40,6 +40,7 @@ Use other wording where the same English means something else in this app. The t
 | Leave, Stay | 離れる, とどまる | Ours. Browsers use 離れる for leaving a page. |
 | Batch | 一度に処理できる…, 今回の画像, 一括 | Ours. Japanese has no everyday word for it, so say what is meant. |
 | Hide faces, Draw smiley | 顔を隠す, スマイリーで隠す | Ours |
+| Camera RAW file | カメラの RAW ファイル | Ours |
 | Desktop application | デスクトップ版 | Ours |
 | Lossless | 可逆圧縮 | The usual technical word |
 

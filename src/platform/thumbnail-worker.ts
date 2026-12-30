@@ -9,6 +9,7 @@
 // *every* tile through it. Running it on the main thread would satisfy R-G12's "the result is
 // discarded" while breaking its "generation stops", and would block the thread it ran on.
 
+import { fileMayBeRaw } from './raw-source'
 import { failureFor, fitWithin, render } from './thumbnail-render'
 import type { ThumbnailJobRequest, ThumbnailJobResponse } from './thumbnail-render'
 import type { FallbackDecoder } from './thumbnails'
@@ -63,25 +64,36 @@ async function fallback(request: ThumbnailJobRequest): Promise<ThumbnailJobRespo
   }
 }
 
+/** A RAW or TIFF is made drawable first, so that `render` applies its edit as for any other image. */
+async function toDrawable(request: ThumbnailJobRequest): Promise<ThumbnailJobRequest> {
+  if (!request.allowFallback || !(await fileMayBeRaw(request.blob))) return request
+
+  const { readDrawable } = await import('@/pipeline/codecs/raw')
+  const source = new Uint8Array(await request.blob.arrayBuffer())
+  return { ...request, blob: await readDrawable(source, { forTile: true }) }
+}
+
 scope.addEventListener('message', (event) => {
   const request = event.data
   const { token, id } = request
 
-  void render(request).then(
-    ({ blob, width, height }) => {
-      scope.postMessage({ token, id, ok: true, blob, width, height })
-    },
-    async (error: unknown) => {
-      const reason = failureFor(error)
+  void toDrawable(request)
+    .then(render)
+    .then(
+      ({ blob, width, height }) => {
+        scope.postMessage({ token, id, ok: true, blob, width, height })
+      },
+      async (error: unknown) => {
+        const reason = failureFor(error)
 
-      // `unsupported` means the engine cannot decode this input, not that the input is bad — the
-      // one condition §10.4's fallback exists for.
-      if (reason === 'unsupported' && request.allowFallback) {
-        scope.postMessage(await fallback(request))
-        return
-      }
+        // `unsupported` means the engine cannot decode this input, not that the input is bad — the
+        // one condition §10.4's fallback exists for.
+        if (reason === 'unsupported' && request.allowFallback) {
+          scope.postMessage(await fallback(request))
+          return
+        }
 
-      scope.postMessage({ token, id, ok: false, reason })
-    },
-  )
+        scope.postMessage({ token, id, ok: false, reason })
+      },
+    )
 })

@@ -154,6 +154,8 @@ export function formatFailureReason(reason: FailureReason): string {
       // Unreachable in practice: an out-of-memory result halts the whole run (useProcessingRun.ts)
       // rather than being recorded as a per-image failure. Kept for the exhaustive switch.
       return 'Ran out of memory'
+    case 'too-large':
+      return 'Image too large for this browser to decode'
   }
 }
 
@@ -180,7 +182,7 @@ export function formatRejectionReason(reason: RejectionReason): string {
         case 'svg':
           return 'SVG files are not supported'
         case 'camera-raw':
-          return 'Camera RAW files are not supported'
+          return 'This type of camera RAW file is not supported'
         case 'animated-avif':
           return 'Animated AVIF is not supported'
       }

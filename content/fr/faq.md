@@ -38,7 +38,7 @@ Oui. Sous **Options supplémentaires**, activez **Masquer les visages**, puis ch
 ## 3. Fichiers, formats et dossiers
 
 **Quels formats d'image puis-je ajouter ?**
-JPEG, PNG (y compris PNG animé), WebP (fixe et animé), AVIF (images fixes uniquement), GIF (fixe et animé), et les photos HEIC et HEIF d'iPhone et d'iPad. L'outil ouvre aussi les fichiers BMP, TIFF, JPEG XL et JPEG 2000, mais ne peut pas enregistrer dans ces formats. Les fichiers AVIF animés ne sont pas pris en charge : l'application les refuse avec un message, au lieu de n'en garder que la première image sans rien dire.
+JPEG, PNG (y compris PNG animé), WebP (fixe et animé), AVIF (images fixes uniquement), GIF (fixe et animé), et les photos HEIC et HEIF d'iPhone et d'iPad. L'outil ouvre aussi les fichiers RAW de la plupart des appareils photo (comme CR2, CR3, NEF, ARW et DNG), ainsi que les fichiers BMP, TIFF, JPEG XL et JPEG 2000. Il ne peut pas enregistrer dans ces formats : ces fichiers sont donc enregistrés en JPEG, sauf si vous choisissez un autre format. Les fichiers AVIF animés ne sont pas pris en charge : l'application les refuse avec un message, au lieu de n'en garder que la première image sans rien dire.
 
 **Dans quels formats puis-je enregistrer ?**
 JPEG, PNG, WebP, AVIF (images fixes uniquement) et GIF.
@@ -52,11 +52,11 @@ L'image est enregistrée en JPEG, et l'application vous montre le format réelle
 **Puis-je ajouter un dossier entier au lieu de choisir les fichiers un par un ?**
 Oui. L'application trouve toutes les images du dossier, y compris dans les sous-dossiers, et garde la même structure de dossiers dans votre téléchargement. Cela a été testé dans Chrome, Firefox et Safari sur ordinateur.
 
-**Que deviennent les fichiers que l'application ne peut pas lire, comme les fichiers Photoshop ou RAW d'appareil photo ?**
-Ils sont listés avec la raison de leur refus, pour que vous sachiez qu'ils n'ont pas été oubliés. Les fichiers qui ne sont pas des images, comme les documents ou les vidéos, sont simplement laissés de côté. Pour les fichiers RAW, cela dépend : certains (comme ceux de Canon et de Panasonic) sont reconnus et refusés tout de suite, d'autres ressemblent à des images TIFF ordinaires. L'application essaie alors de les ouvrir, et les signale en échec si elle n'y arrive pas.
+**Que deviennent les fichiers que l'application ne peut pas lire, comme les fichiers Photoshop ?**
+Ils sont listés avec la raison de leur refus, pour que vous sachiez qu'ils n'ont pas été oubliés. Les fichiers qui ne sont pas des images, comme les documents ou les vidéos, sont simplement laissés de côté.
 
 **Y a-t-il une limite au nombre d'images ou à la taille d'un lot ?**
-Oui. Un lot peut contenir jusqu'à 500 images. Chaque image peut faire jusqu'à 100 MB et environ 67 mégapixels sur un ordinateur, ou environ 52 mégapixels sur un téléphone. Une animation peut compter jusqu'à 500 images, et un dossier ajouté peut contenir jusqu'à 2 000 fichiers. Si quelque chose dépasse une limite, l'application vous le dit et le laisse de côté, pour ne pas faire planter l'onglet de votre navigateur. L'[application de bureau](/desktop) n'a aucune de ces limites.
+Oui. Un lot peut contenir jusqu'à 500 images. Chaque image peut faire jusqu'à 100 MB et environ 67 mégapixels sur un ordinateur, ou environ 52 mégapixels sur un téléphone. Les fichiers RAW demandent plus de mémoire : les très gros peuvent ne pas s'ouvrir, surtout sur un téléphone. Une animation peut compter jusqu'à 500 images, et un dossier ajouté peut contenir jusqu'à 2 000 fichiers. Si quelque chose dépasse une limite, l'application vous le dit et le laisse de côté, pour ne pas faire planter l'onglet de votre navigateur. L'[application de bureau](/desktop) n'a aucune de ces limites.
 
 ## 4. Compression et qualité
 

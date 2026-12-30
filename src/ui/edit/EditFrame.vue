@@ -22,10 +22,10 @@ import {
   type FrameRect,
   type ResizeAnchor,
 } from '@/domain/edit'
-import { getSourceFile } from '@/platform/source-files'
 import { t, type MessageKey } from '@/i18n/t'
 import { useBatchStore } from '@/stores/batch'
 import { useEditDraftStore } from '@/stores/edit-draft'
+import { getDrawableSource } from '@/ui/preview/drawable-source'
 import EditFaceLayer from './EditFaceLayer.vue'
 
 /** Frame-pixel nudge steps for arrow-key move/resize (R-K4). Not specified by any design
@@ -104,11 +104,13 @@ function revokeCurrentUrl(): void {
 
 watch(
   currentImageId,
-  async (id) => {
+  async () => {
     const expected = ++sourceGeneration
     revokeCurrentUrl()
     imageUrl.value = null
-    const file = id === null ? undefined : await getSourceFile(id).catch(() => undefined)
+    const current = image.value
+    const file =
+      current === null ? undefined : await getDrawableSource(current).catch(() => undefined)
     if (sourceGeneration !== expected) return
     if (file === undefined) {
       imageUrl.value = null

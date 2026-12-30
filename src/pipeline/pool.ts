@@ -435,7 +435,8 @@ export function createWorkerPool(options: WorkerPoolOptions = {}): WorkerPool {
 
       // A face scan is never superseded and supersedes nothing: it can take seconds, its boxes are
       // stored for every later encode, and a quality change during it must not throw them away.
-      if (job.kind !== 'detect-faces') {
+      // Neither does making a drawable copy, whose image does not depend on the settings.
+      if (job.kind !== 'detect-faces' && job.kind !== 'drawable') {
         supersede(job.imageId)
         latestByImage.set(job.imageId, token)
       }

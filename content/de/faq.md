@@ -38,7 +38,7 @@ Ja. Aktivieren Sie unter **Weitere Optionen** die Option **Gesichter verbergen**
 ## 3. Dateien, Formate und Ordner
 
 **Welche Bildformate kann ich verwenden?**
-JPEG, PNG (auch animiertes PNG), WebP (Standbilder und animiert), AVIF (nur Standbilder), GIF (Standbilder und animiert) sowie HEIC- und HEIF-Fotos von iPhone und iPad. Die App kann auch BMP-, TIFF-, JPEG-XL- und JPEG-2000-Dateien öffnen, aber nicht in diesen Formaten speichern. Animierte AVIF-Dateien werden nicht unterstützt: Die App lehnt sie mit einer Meldung ab, statt stillschweigend nur das erste Einzelbild zu behalten.
+JPEG, PNG (auch animiertes PNG), WebP (Standbilder und animiert), AVIF (nur Standbilder), GIF (Standbilder und animiert) sowie HEIC- und HEIF-Fotos von iPhone und iPad. Die App kann auch RAW-Dateien der meisten Kameras (zum Beispiel CR2, CR3, NEF, ARW und DNG) sowie BMP-, TIFF-, JPEG-XL- und JPEG-2000-Dateien öffnen. Sie kann nicht in diesen Formaten speichern. Die Dateien werden daher als JPEG gespeichert, wenn Sie kein anderes Format wählen. Animierte AVIF-Dateien werden nicht unterstützt: Die App lehnt sie mit einer Meldung ab, statt stillschweigend nur das erste Einzelbild zu behalten.
 
 **In welchen Formaten kann ich speichern?**
 JPEG, PNG, WebP, AVIF (nur Standbilder) und GIF.
@@ -52,11 +52,11 @@ Das Bild wird stattdessen als JPEG gespeichert, und die App zeigt Ihnen, welches
 **Kann ich einen ganzen Ordner hinzufügen, statt die Dateien einzeln auszuwählen?**
 Ja. Die App findet alle Bilder im Ordner, auch in Unterordnern, und behält die Ordnerstruktur im Download bei. Das wurde in Chrome, Firefox und Safari auf einem Computer getestet.
 
-**Was passiert mit Dateien, die die App nicht lesen kann, zum Beispiel Photoshop-Dateien oder RAW-Dateien von Kameras?**
-Sie werden mit dem Grund als übersprungen aufgeführt, damit Sie wissen, dass sie nicht stillschweigend ignoriert wurden. Dateien, die gar keine Bilder sind, zum Beispiel Dokumente oder Videos, werden einfach ausgelassen. Bei RAW-Dateien gibt es Unterschiede: Einige (zum Beispiel von Canon und Panasonic) werden erkannt und sofort übersprungen. Andere sehen wie gewöhnliche TIFF-Bilder aus. Die App versucht dann, sie zu öffnen, und meldet sie als fehlgeschlagen, wenn das nicht möglich ist.
+**Was passiert mit Dateien, die die App nicht lesen kann, zum Beispiel Photoshop-Dateien?**
+Sie werden mit dem Grund als übersprungen aufgeführt, damit Sie wissen, dass sie nicht stillschweigend ignoriert wurden. Dateien, die gar keine Bilder sind, zum Beispiel Dokumente oder Videos, werden einfach ausgelassen.
 
 **Gibt es ein Limit für die Anzahl oder die Größe der Bilder, die ich verarbeiten kann?**
-Ja. Sie können bis zu 500 Bilder auf einmal verarbeiten. Jedes Bild darf bis zu 100 MB groß sein und auf einem Computer etwa 67 Megapixel haben, auf einem Smartphone etwa 52 Megapixel. Eine Animation darf bis zu 500 Einzelbilder haben, und ein hinzugefügter Ordner darf bis zu 2.000 Dateien enthalten. Wenn etwas über einem Limit liegt, sagt Ihnen die App das und lässt es aus, statt den Browsertab abstürzen zu lassen. Die [Desktop-App](/desktop) hat keines dieser Limits.
+Ja. Sie können bis zu 500 Bilder auf einmal verarbeiten. Jedes Bild darf bis zu 100 MB groß sein und auf einem Computer etwa 67 Megapixel haben, auf einem Smartphone etwa 52 Megapixel. RAW-Dateien brauchen mehr Arbeitsspeicher. Sehr große lassen sich daher möglicherweise nicht öffnen, vor allem auf einem Smartphone. Eine Animation darf bis zu 500 Einzelbilder haben, und ein hinzugefügter Ordner darf bis zu 2.000 Dateien enthalten. Wenn etwas über einem Limit liegt, sagt Ihnen die App das und lässt es aus, statt den Browsertab abstürzen zu lassen. Die [Desktop-App](/desktop) hat keines dieser Limits.
 
 ## 4. Komprimierung und Qualität
 

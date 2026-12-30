@@ -33,6 +33,7 @@
 import { ensureCodecsForJob } from './codecs/loader'
 import type { JobResult, OutputJobResult } from './protocol'
 import { applyEditFrames, applyResizeFrames, decodeAnimation } from './stages/animation'
+import { RawTooLargeError, readDrawable } from './codecs/raw'
 import { encodeAnimatedWebp, encodeApng } from './stages/animation-encode'
 import { DecodeError, decodeFrame } from './stages/decode'
 import { applyEdit } from './stages/edit'
@@ -81,7 +82,11 @@ async function decodeSource(source: Uint8Array) {
   } catch (error) {
     // An allocation failure is still out-of-memory; anything else ImageMagick raises while reading
     // the source (a corrupt or truncated file) is a decode failure, not an encode one.
-    if (error instanceof RangeError || error instanceof DecodeError) {
+    if (
+      error instanceof RangeError ||
+      error instanceof DecodeError ||
+      error instanceof RawTooLargeError
+    ) {
       throw error
     }
 
@@ -439,6 +444,8 @@ export async function executePipelineJob(job: PipelineJob): Promise<JobResult> {
       return await executeDimensionRecovery(job)
     case 'detect-faces':
       return await executeDetectFaces(job)
+    case 'drawable':
+      return { kind: 'drawable', blob: await readDrawable(job.source) }
     default:
       return await executeJob(job)
   }

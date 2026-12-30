@@ -14,7 +14,7 @@ large files without any browser limits, a separate desktop application is also a
 | Share finished images to other apps         | Yes      | No          |
 | Very large batches                          | No       | Yes         |
 | Very large files                            | No       | Yes         |
-| Extra input formats (camera formats mainly) | No       | Yes         |
+| Extra input formats (such as Photoshop and SVG) | No       | Yes         |
 | Output file renaming                        | No       | Yes         |
 | Powerful file selection filters             | No       | Yes         |
 | Faster compression                          | No       | Yes         |

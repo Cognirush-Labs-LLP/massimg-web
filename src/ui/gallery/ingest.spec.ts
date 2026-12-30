@@ -475,6 +475,30 @@ describe('selection-time rejections (T39)', () => {
     expect(useBatchStore().images[0]).toMatchObject({ width: 4000, height: 3000, frameCount: null })
   })
 
+  it('keeps the size the probe reports while later files are still being stored', async () => {
+    class InstantProbe extends EventTarget {
+      postMessage({ token, id }: { token: number; id: string }): void {
+        const data = { token, id, ok: true, size: { width: 800, height: 600 } }
+        queueMicrotask(() => this.dispatchEvent(new MessageEvent('message', { data })))
+      }
+      terminate(): void {}
+    }
+    vi.stubGlobal('Worker', InstantProbe)
+    classifyMock.mockReturnValue({ class: 'supported', format: 'raw', isAnimated: false })
+    writeSourceCopyMock.mockImplementation(async (_id, file) => {
+      await new Promise((resolve) => setTimeout(resolve, 5))
+      return file
+    })
+
+    await ingestSelectedFiles(['a.nef', 'b.nef', 'c.nef'].map((name) => selectedFile(name)))
+    await vi.waitFor(() => {
+      expect(useBatchStore().images.map(({ width }) => width)).toEqual([800, 800, 800])
+    })
+
+    clearGallery()
+    vi.unstubAllGlobals()
+  })
+
   it('records the frame count of an animation that is within the caps', async () => {
     classifyMock.mockReturnValue({ class: 'supported', format: 'gif', isAnimated: true })
     pickFilesMock.mockResolvedValue([

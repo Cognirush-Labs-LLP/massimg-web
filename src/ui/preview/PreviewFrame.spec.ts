@@ -24,6 +24,7 @@ interface FrameProps {
   compressedUrl: string | null
   originalUrl: string | null
   originalUnrenderable: boolean
+  findingFaces?: boolean
   error: PreviewEncodeError | null
   placeholderSizes: { original: PixelSize; compressed: PixelSize } | null
 }
@@ -277,6 +278,19 @@ describe('PreviewFrame', () => {
 
     expect(wrapper.get('[data-testid="preview-image"]').attributes('src')).toBe('blob:original')
     expect(wrapper.find('[data-testid="preview-creating"]').exists()).toBe(false)
+  })
+
+  it('shows the Creating preview state while the original is made ready, and not once it failed', async () => {
+    const pending = await mountFrame({ tab: 'original', originalUrl: null, findingFaces: true })
+    expect(pending.get('[data-testid="preview-creating"]').text()).toContain('Creating preview')
+
+    const failed = await mountFrame({
+      tab: 'original',
+      originalUrl: null,
+      originalUnrenderable: true,
+    })
+    expect(failed.find('[data-testid="preview-creating"]').exists()).toBe(false)
+    expect(failed.find('[data-testid="preview-original-unavailable"]').exists()).toBe(true)
   })
 
   it('shows an inline error with a retry, and emits on press (§10)', async () => {

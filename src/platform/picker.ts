@@ -1,5 +1,11 @@
 // File selection only — folder selection and its own traversal live in platform/folder.ts
 // (Technical Design §10.1).
+import { detectMobile } from './device'
+
+// `image/*` alone hides camera RAW files in some desktop file dialogs. Only on desktop: on a phone,
+// anything beyond `image/*` replaces the photo picker with a file browser.
+const RAW_EXTENSIONS =
+  '.3fr,.arw,.cr2,.cr3,.crw,.dcr,.dng,.erf,.iiq,.kdc,.mef,.mos,.mrw,.nef,.nrw,.orf,.pef,.raf,.rw2,.rwl,.sr2,.srf,.srw'
 
 export interface SelectedFile {
   file: File
@@ -15,7 +21,7 @@ export function pickFiles(): Promise<SelectedFile[]> {
     // A native-picker hint only (T39, R-I23): classification still inspects every byte and never
     // trusts the browser's filtered selection or a file's extension/MIME type. No `capture`
     // attribute — this is the ordinary picker, not a camera shortcut.
-    input.accept = 'image/*'
+    input.accept = detectMobile() ? 'image/*' : `image/*,${RAW_EXTENSIONS}`
     input.style.display = 'none'
     document.body.appendChild(input)
 
