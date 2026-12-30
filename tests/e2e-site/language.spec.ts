@@ -177,7 +177,7 @@ test('changing the language keeps the images, and Back does not undo it', async 
   // The next Back reaches the entry the visit began on and asks before leaving the app. Not
   // page.goBack(): in Firefox that does nothing when it would land on a tab's first entry.
   await page.evaluate(() => history.back())
-  await expect(page.getByRole('dialog')).toContainText('iCompress を離れますか?')
+  await expect(page.getByRole('dialog')).toContainText('Mass Image Compressor を離れますか?')
   await page.getByRole('button', { name: 'とどまる' }).click()
   await expect(page).toHaveURL(/\/ja\/$/)
   await expect(page.getByRole('button', { name: '圧縮 (2)' })).toBeVisible()

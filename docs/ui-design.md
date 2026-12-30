@@ -916,7 +916,7 @@ Behaviour:
 - **R-C14:** when the effective format has no alpha (JPEG, or "Don't change"
   resolving to JPEG), the Transparent swatch is hidden, the fill renders and
   exports opaque, and the hint text reads "JPEG has no transparency — pick a
-  fill colour."
+  fill color."
 - **R-C15:** switching to JPEG does not destroy a previously chosen alpha/colour
   value — it's preserved in state, just rendered opaque while JPEG is selected,
   and restored if the user switches back to an alpha-capable format.

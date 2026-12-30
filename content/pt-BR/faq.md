@@ -170,7 +170,6 @@ Sim, sob a licença GNU AGPL v3.
 **Posso ver o código-fonte?**
 Sim. O [código-fonte do projeto]({{sourceUrl}}) é público e tem um link no rodapé de todas as páginas. A [página de créditos](/credits) lista todas as bibliotecas incluídas no aplicativo, com a licença e um link para o código-fonte de cada uma.
 Esta cópia do site foi gerada a partir da [versão {{sourceCommit}}]({{sourceCommitUrl}}) desse código-fonte.
-Nada no projeto é privado.
 
 **De quais outros softwares ele depende?**
 Algumas bibliotecas de imagem de código aberto bem conhecidas cuidam de abrir, comprimir e animar as imagens. Cada uma aparece na [página de créditos](/credits), com a licença e um link para o código-fonte.

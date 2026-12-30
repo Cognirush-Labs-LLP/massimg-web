@@ -170,7 +170,6 @@ Yes, under the GNU AGPL v3 license.
 **Can I see the source code?**
 Yes. The [project's source code]({{sourceUrl}}) is public and linked in the footer of every page. The [credits page](/credits) lists every library the app includes, with its license and a link to its source.
 This copy of the site was built from [version {{sourceCommit}}]({{sourceCommitUrl}}) of that source code.
-Nothing about the project is private.
 
 **What other software does this rely on?**
 A few well-known open-source image libraries do the actual opening, compressing and animating. Each one is credited on the [credits page](/credits), with its license and a link to its source.

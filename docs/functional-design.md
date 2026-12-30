@@ -285,7 +285,7 @@ Entered from Preview. Edits are per-image, always applied to the image currently
 - The frame renders the chosen colour over a checkerboard so partial alpha is legible.
 
 - R-C13 When the effective output format supports alpha (PNG, WebP, AVIF, GIF, or "Don't change" resolving to one of these), the default fill is fully transparent and the Transparent swatch is available.
-- R-C14 When the effective output format does not support alpha (JPEG, or "Don't change" resolving to JPEG), the Transparent swatch is hidden, the fill renders and exports opaque, and the hint reads "JPEG has no transparency, pick a fill colour".
+- R-C14 When the effective output format does not support alpha (JPEG, or "Don't change" resolving to JPEG), the Transparent swatch is hidden, the fill renders and exports opaque, and the hint reads "JPEG has no transparency, pick a fill color".
 - R-C17 Where transparency will be flattened, the Preview transform line says so and the report records it (P1). No background control is offered outside Edit mode; white is used. There is no way to convert transparency into an alpha-free format without choosing a colour, so the operation is not avoidable, only disclosed.
 - R-C15 Switching format to JPEG does not destroy the stored alpha value. It is preserved in state, rendered and exported as opaque while JPEG is selected, and restored if the user switches back to an alpha-capable format.
 - R-C16 Editing is disabled for animated sources in this version. The Edit action is not offered for an image carrying the `ANIMATED` badge, and the reason is stated inline.

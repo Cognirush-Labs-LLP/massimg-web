@@ -83,7 +83,7 @@ _Größe_ means both file size and width × height, and the Windows app uses it 
 | Terms | Nutzungsbedingungen | Ours. AGB, in the Windows app, are terms for doing business. |
 | FAQ, Credits | FAQ, Credits | Ours |
 
-These stay as they are: Mass Image Compressor, iCompress, format names, KB, MB, GB, ZIP, HD, FHD,
+These stay as they are: Mass Image Compressor, format names, KB, MB, GB, ZIP, HD, FHD,
 2K, 4K, IG, Live Photo, Open Source, Pull Request and GNU AGPL v3.
 
 ## Style

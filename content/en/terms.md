@@ -23,7 +23,7 @@
   read it, run it and redistribute it under its license, with a couple of conditions explained
   below.
 
-*Last updated: 25 October 2026*
+*Last updated: 30 December 2026*
 
 ## 1. Scope and acceptance of these terms
 
@@ -40,7 +40,7 @@ product pages.
 
 We grant you a non-exclusive, non-transferable, revocable license to use the App for personal or
 business purposes, subject to these terms. You may not use the App for any unlawful purpose, or
-attempt to interfere with, disassemble, or circumvent how it runs in your browser.
+attempt to interfere with or circumvent how it runs in your browser.
 
 Because the App runs entirely client-side, there is nothing to install and no account to maintain
 — using it is simply opening the page. See our [Privacy Policy](/privacy) for what little data
@@ -56,6 +56,7 @@ The App can open and process:
 - **GIF**, still and animated
 - **AVIF**, still images only — animated AVIF files aren't accepted
 - **HEIC / HEIF** (the format most phone cameras use)
+- **Camera RAW** files from most cameras (such as CR2, CR3, NEF, ARW and DNG)
 - **BMP, TIFF, JPEG XL and JPEG 2000**
 
 The App can save output as:
@@ -68,9 +69,9 @@ The App can save output as:
 - or **unchanged**, keeping the original file's format — except for the formats below, which we
   can't write back out at all
 
-HEIC/HEIF, BMP, TIFF, JPEG XL and JPEG 2000 can be opened and compressed, but we can't write output
-back into those formats. If you choose "unchanged" for one of these, the App saves the result as
-JPEG instead, and the file name and on-screen details reflect that actual output format.
+HEIC/HEIF, camera RAW, BMP, TIFF, JPEG XL and JPEG 2000 can be opened and compressed, but we can't
+write output back into those formats. If you choose "unchanged" for one of these, the App saves the
+result as JPEG instead, and the file name and on-screen details reflect that actual output format.
 
 This support is not unconditional. It depends on the compression libraries we bundle into the App
 and on what your browser is able to run them on. We aim to only offer a format in the App when the
@@ -101,8 +102,8 @@ isn't always possible:
 - Operations you deliberately choose, such as changing dimensions, rotating, cropping or converting
   to a different format, are honored even when the result ends up **larger** than the input. A
   format conversion you asked for is not a compression failure, even if the new file is bigger.
-- Some encoding modes (for example, lossless AVIF) are frequently larger than the source file by
-  their nature; choosing them does not guarantee a size reduction.
+- Some encoding modes (for example, lossless PNG or WebP) are frequently larger than the source file
+  by their nature; choosing them does not guarantee a size reduction.
 
 We make reasonable efforts to flag unusual outcomes — such as a file getting bigger, or a size
 target that couldn't be met — in the App's own interface, but you should always check the actual

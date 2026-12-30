@@ -170,7 +170,6 @@ Ja, unter der Lizenz GNU AGPL v3.
 **Kann ich den Quellcode ansehen?**
 Ja. Der [Quellcode des Projekts]({{sourceUrl}}) ist öffentlich und in der Fußzeile jeder Seite verlinkt. Die [Seite „Credits“](/credits) führt alle Bibliotheken auf, die in der App enthalten sind, mit ihrer Lizenz und einem Link zu ihrem Quellcode.
 Diese Kopie der Website wurde aus der [Version {{sourceCommit}}]({{sourceCommitUrl}}) dieses Quellcodes erstellt.
-Nichts an diesem Projekt ist geheim.
 
 **Welche andere Software wird verwendet?**
 Einige bekannte Open-Source-Bildbibliotheken übernehmen das eigentliche Öffnen, Komprimieren und Animieren. Jede davon ist auf der [Seite „Credits“](/credits) genannt, mit ihrer Lizenz und einem Link zu ihrem Quellcode.

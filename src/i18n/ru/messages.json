@@ -7,7 +7,7 @@
   "shell.optionsButton": "Опции",
   "shell.hideButton": "Скрыть",
   "shell.panelLabel": "Параметры сжатия",
-  "shell.leaveConfirm.title": "Выйти из iCompress?",
+  "shell.leaveConfirm.title": "Выйти из Mass Image Compressor?",
   "shell.leaveConfirm.body": "Если вернуться назад, приложение закроется.",
   "shell.leaveConfirm.stay": "Остаться",
   "shell.leaveConfirm.leave": "Выйти",

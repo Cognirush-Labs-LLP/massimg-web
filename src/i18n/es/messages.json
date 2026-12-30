@@ -7,7 +7,7 @@
   "shell.optionsButton": "Opciones",
   "shell.hideButton": "Ocultar",
   "shell.panelLabel": "Configuración de compresión",
-  "shell.leaveConfirm.title": "¿Salir de iCompress?",
+  "shell.leaveConfirm.title": "¿Salir de Mass Image Compressor?",
   "shell.leaveConfirm.body": "Si vuelves atrás, saldrás de la aplicación.",
   "shell.leaveConfirm.stay": "Quedarse",
   "shell.leaveConfirm.leave": "Salir",

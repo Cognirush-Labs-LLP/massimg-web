@@ -41,7 +41,7 @@ describe('EditBackgroundRow', () => {
 
     expect(wrapper.find('[data-testid="edit-background-transparent"]').exists()).toBe(false)
     expect(wrapper.get('[data-testid="edit-background-jpeg-hint"]').text()).toBe(
-      'JPEG has no transparency — pick a fill colour.',
+      'JPEG has no transparency — pick a fill color.',
     )
   })
 

@@ -1,6 +1,6 @@
 # Mass Image Compressor (Web)
 
-This is source repository for online compressor hosted at https://massimg.com (MassImg.com)
+This is the source repository for the online compressor hosted at https://massimg.com (MassImg.com)
 
 A clean, safe image compressor that runs entirely in your browser. Your images are never uploaded,
 there is no account, and the output is high quality.
@@ -8,20 +8,20 @@ there is no account, and the output is high quality.
 It complements popular desktop based [Mass Image Compressor](https://mic.cognirush.com/download/) for Windows and macOS.
 Use this web version when you are dealing with fewer images, and the desktop app for big jobs.
 
-| Need                                        | Web (this project) | Desktop App |
-| ------------------------------------------- | ------------------ | ----------- |
-| Nothing to install                          | Yes                | No          |
-| Reduce an image to a given output size      | Yes                | No          |
-| Edit an image: rotate, crop                 | Yes                | No          |
-| Share finished images to other apps         | Yes                | No          |
-| Very large batches                          | No                 | Yes         |
-| Very large files                            | No                 | Yes         |
-| Extra input formats (camera formats mainly) | No                 | Yes         |
-| Output file renaming                        | No                 | Yes         |
-| Powerful file selection filters             | No                 | Yes         |
-| Faster compression                          | No                 | Yes         |
-| Replace the original files                  | No                 | Yes         |
-| Watermark Images                            | No                 | Yes         |
+| Need                                            | Web (this project) | Desktop App  |
+| ----------------------------------------------- | ------------------ | ------------ |
+| Nothing to install                              | Yes                | No           |
+| Reduce an image to a given output size          | Yes                | No           |
+| Edit an image: rotate, crop                     | Yes                | Windows only |
+| Share finished images to other apps             | Yes                | No           |
+| Very large batches                              | No                 | Yes          |
+| Very large files                                | No                 | Yes          |
+| Extra input formats (such as Photoshop and SVG) | No                 | Yes          |
+| Output file renaming                            | No                 | Yes          |
+| Powerful file selection filters                 | No                 | Yes          |
+| Faster compression                              | No                 | Yes          |
+| Replace the original files                      | No                 | Yes          |
+| Watermark Images                                | No                 | Yes          |
 
 ## What this does
 
@@ -44,11 +44,12 @@ Use this web version when you are dealing with fewer images, and the desktop app
 | GIF                           | Yes   | Yes    | Still and animated. In Safari, about 1 job in 80 comes out larger (a bug, that rarely makes a gif larger than expected). |
 | BMP, TIFF, JPEG XL, JPEG 2000 | Yes   | No     | Written as JPEG when the format is "Don't change".                                                                       |
 | HEIC / HEIF                   | Yes   | No     | Written as JPEG when the format is "Don't change".                                                                       |
+| Camera RAW                    | Yes   | No     | Most cameras, such as CR2, CR3, NEF, ARW and DNG. Written as JPEG when the format is "Don't change".                     |
 
 Browser and platform notes:
 
 - Tested on Chrome, Edge and Firefox on Windows, Chrome and Firefox on Linux, and Chrome, Firefox
-  and Safari on a Mac, plus Chrome on one Android phone. iPhone and iPad are untested.
+  and Safari on a Mac, plus Chrome on one Android phone. Basic checks were done on a real iPhone.
 - Share needs your system to accept files from the browser. On Windows, pick an app from the list;
   the share window's Copy button does not copy the images.
 - On Firefox, "Download and leave" can occasionally deliver nothing. Use the plain Download button.
@@ -57,7 +58,7 @@ Browser and platform notes:
 
 ## How it is built
 
-AI tools were used to write this software. It is engineered, not vibe-coded: human define each
+AI tools were used to write this software. It is engineered, not vibe-coded: humans define each
 piece of work, review (almost) every change, and are accountable for it. Contributions that are
 vibe-coded are not accepted. [CONTRIBUTING.md](CONTRIBUTING.md) explains what that means in
 practice.

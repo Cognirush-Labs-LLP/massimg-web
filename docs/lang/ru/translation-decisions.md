@@ -64,7 +64,7 @@ right: `фон: {color}`, `Оригинал: {filename}`, `в формате {fo
 | Privacy, Terms | Конфиденциальность, Условия | Windows |
 | FAQ, Credits | Вопросы и ответы, Благодарности | Ours |
 
-These stay as they are: Mass Image Compressor, iCompress, format names, KB, MB, GB, ZIP, HD, FHD,
+These stay as they are: Mass Image Compressor, format names, KB, MB, GB, ZIP, HD, FHD,
 2K, 4K, IG, Live Photo and GNU AGPL v3.
 
 ## Style

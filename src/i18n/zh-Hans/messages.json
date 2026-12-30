@@ -7,7 +7,7 @@
   "shell.optionsButton": "设置",
   "shell.hideButton": "收起",
   "shell.panelLabel": "压缩设置",
-  "shell.leaveConfirm.title": "要离开 iCompress 吗？",
+  "shell.leaveConfirm.title": "要离开 Mass Image Compressor 吗？",
   "shell.leaveConfirm.body": "返回上一页将离开此应用。",
   "shell.leaveConfirm.stay": "留在此页",
   "shell.leaveConfirm.leave": "离开",

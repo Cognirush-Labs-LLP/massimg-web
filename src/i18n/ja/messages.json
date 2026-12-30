@@ -7,7 +7,7 @@
   "shell.optionsButton": "設定",
   "shell.hideButton": "閉じる",
   "shell.panelLabel": "圧縮の設定",
-  "shell.leaveConfirm.title": "iCompress を離れますか?",
+  "shell.leaveConfirm.title": "Mass Image Compressor を離れますか?",
   "shell.leaveConfirm.body": "前のページに戻ると、アプリを離れます。",
   "shell.leaveConfirm.stay": "とどまる",
   "shell.leaveConfirm.leave": "離れる",

@@ -108,7 +108,7 @@ _Tamaño_ can mean file size or width × height. Here:
 | Privacy, Terms | Privacidad, Términos | |
 | FAQ, Credits | FAQ, Créditos | The page's heading is Preguntas frecuentes. |
 
-These stay as they are: Mass Image Compressor, iCompress, format names, KB, MB, GB, ZIP, HD, FHD, 2K, 4K, IG,
+These stay as they are: Mass Image Compressor, format names, KB, MB, GB, ZIP, HD, FHD, 2K, 4K, IG,
 Live Photo, pull request and GNU AGPL v3. Open source is código abierto.
 
 ## Style

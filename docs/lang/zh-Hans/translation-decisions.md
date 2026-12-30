@@ -54,7 +54,7 @@ Use other wording where the same English means something else in this app. The t
 | License, Credits | 许可证, 致谢 | Ours |
 | Lossless | 无损 | The usual technical word |
 
-These stay as they are: Mass Image Compressor, iCompress, format names, ZIP, HD, FHD, 2K, 4K, IG, KB,
+These stay as they are: Mass Image Compressor, format names, ZIP, HD, FHD, 2K, 4K, IG, KB,
 MB and GNU AGPL v3.
 
 ## Style

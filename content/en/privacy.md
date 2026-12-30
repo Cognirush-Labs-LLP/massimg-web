@@ -19,7 +19,7 @@ If you ever email our support team, the clauses below explain exactly how that's
 That's the whole story; the rest of this page just says it in the more formal way a policy is
 expected to.
 
-*Last updated: 24 December 2026*
+*Last updated: 30 December 2026*
 
 ## 1. Scope of this policy
 
@@ -33,7 +33,6 @@ privacy policy applies to that interaction, not this one.
 We do not receive, collect, or store your images, your files, or information about them on our servers.
 There is no account to create, no sign-in, and no server-side processing of any kind — everything
 the tool does to an image happens on your own device, using your browser's own processing power.
-We have no mechanism to receive your images even if we wanted to.
 
 The App temporarily stores copies of selected images and compressed results in your browser's local
 storage on your device. These copies let it reliably preview and process your images; they are not
@@ -54,7 +53,7 @@ browser settings. We do not guarantee immediate, complete, or secure deletion fr
 storage. The App cannot confirm that a download or another app has finished reading shared files;
 wait until saving or sharing finishes before clearing temporary data.
 
-We do not use tracking cookies, fingerprinting, or any form of targeted or behavioural analytics.
+We do not use tracking cookies, fingerprinting, or any form of targeted or behavioral analytics.
 We do not know who you are, and this policy is written with that fact in mind.
 
 ## 3. Website hosting and analytics
@@ -100,5 +99,3 @@ Questions about this policy, or about privacy generally, are welcome at:
 **Email:** {{supportEmail}}
 
 **Address:** F-402, MJR Pearl, Opp Whitefield Metro, Kadugodi, Bengaluru, Karnataka, India
-
-This is the same contact used for our other applications' privacy notices.

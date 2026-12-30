@@ -74,7 +74,7 @@ _Taille_ means both file size and width × height, and the Windows app uses it f
 | Privacy, Terms | Confidentialité, Conditions | Windows for Privacy. Its CGU is less clear. |
 | FAQ, Credits | FAQ, Crédits | Ours |
 
-These stay as they are: Mass Image Compressor, iCompress, format names, KB, MB, GB, ZIP, HD, FHD,
+These stay as they are: Mass Image Compressor, format names, KB, MB, GB, ZIP, HD, FHD,
 2K, 4K, IG, Live Photo, open source, pull request and GNU AGPL v3.
 
 ## Style

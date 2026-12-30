@@ -170,7 +170,6 @@ Sí, con la licencia GNU AGPL v3.
 **¿Puedo ver el código fuente?**
 Sí. El [código fuente del proyecto]({{sourceUrl}}) es público y tiene un enlace al pie de todas las páginas. La [página de créditos](/credits) muestra todas las bibliotecas incluidas en la aplicación, con su licencia y un enlace a su código fuente.
 Esta copia del sitio se creó a partir de la [versión {{sourceCommit}}]({{sourceCommitUrl}}) de ese código fuente.
-Nada del proyecto es privado.
 
 **¿De qué otro software depende?**
 Unas cuantas bibliotecas de imágenes de código abierto muy conocidas se encargan de abrir, comprimir y animar las imágenes. Cada una aparece en la [página de créditos](/credits), con su licencia y un enlace a su código fuente.

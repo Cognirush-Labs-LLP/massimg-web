@@ -106,7 +106,8 @@ from the code: Cloudflare Web Analytics is switched on for the domain in the Clo
 ## BL-008 — No mobile Safari / device-limit measurement for large animations
 
 - **Requirements:** R-B2, R-B6, and memory safety generally
-- **Disclosed:** `content/en/faq.md` §8 says mobile Safari's memory behavior "hasn't been verified yet."
+- **Disclosed:** partly — `content/en/faq.md` §8 says iPhone and iPad are less tested than computers
+  and Android, but does not mention memory.
 - **Why backlog:** needs real device test infrastructure, not a code change. The longest committed
   browser fixture is 16 frames at 400×400; T29 measured larger generated cases on desktop only.
   There is no mobile Safari run and no regression threshold for resize/encode peak memory.
@@ -196,7 +197,8 @@ from the code: Cloudflare Web Analytics is switched on for the domain in the Clo
 
 ## BL-017 — Pre-release browser checks not yet done
 
-- **Disclosed:** `content/en/faq.md` §8 states GNOME Web and iPhone/iPad as untested.
+- **Disclosed:** `content/en/faq.md` §8 says compression in GNOME Web is untested, and that iPhone and
+  iPad are less tested than computers and Android.
 - **What is missing:**
   - A run of the workflow on GitHub itself. Linux was run by hand on Ubuntu 26.04 with three
     workers; GitHub's runner is Ubuntu 24.04 with one.
@@ -212,7 +214,8 @@ from the code: Cloudflare Web Analytics is switched on for the domain in the Clo
   - Other Android phones. One phone has been measured (Galaxy M34, Android 16, Chrome 155, 5.5 GB;
     T50), and the FAQ says only that. A 3 to 4 GB phone is where the PNG and AVIF encoder memory
     (not bounded by any limit) is expected to fail first.
-  - Real iPhone and older low-memory phones (BL-008, E4).
+  - Memory limits on an iPhone, and older low-memory phones (BL-008, E4). Only basic checks were
+    done on a real iPhone.
 
 ## BL-018 — Privacy page does not mention Share
 

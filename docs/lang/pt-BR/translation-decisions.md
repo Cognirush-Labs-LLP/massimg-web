@@ -93,7 +93,7 @@ _Tamanho_ means both file size and width × height, and the Windows app uses it 
 | Privacy, Terms | Privacidade, Termos | Windows |
 | FAQ, Credits | FAQ, Créditos | Ours. The page's heading is Perguntas frequentes. |
 
-These stay as they are: Mass Image Compressor, iCompress, format names, KB, MB, GB, ZIP, HD, FHD,
+These stay as they are: Mass Image Compressor, format names, KB, MB, GB, ZIP, HD, FHD,
 2K, 4K, IG, Live Photo, pull request and GNU AGPL v3. Open source is código aberto.
 
 ## Style
