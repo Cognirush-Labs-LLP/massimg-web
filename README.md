@@ -56,6 +56,18 @@ Browser and platform notes:
 - Firefox and Safari private windows have no on-device temporary storage, so the app keeps data in
   memory for the run instead.
 
+## Languages
+
+English, 日本語 (Japanese), 简体中文 (Simplified Chinese), Русский (Russian), Français (French),
+Deutsch (German), Português (Brazilian Portuguese) and Español (Spanish).
+
+The app opens in your browser's language when it is one of these, and you can change it under
+Additional options or at the bottom of the other pages.
+
+Contact us if you want to associate with us as native speaker of the supported languages or add support for your language. If something reads wrong or could be
+better, please [open an issue](https://github.com/Cognirush-Labs-LLP/massimg-web/issues/new) with the
+language, the current text and your suggestion. 
+
 ## How it is built
 
 AI tools were used to write this software. It is engineered, not vibe-coded: humans define each
