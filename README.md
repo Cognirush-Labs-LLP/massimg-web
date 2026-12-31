@@ -66,7 +66,7 @@ Additional options or at the bottom of the other pages.
 
 Contact us if you want to associate with us as native speaker of the supported languages or add support for your language. If something reads wrong or could be
 better, please [open an issue](https://github.com/Cognirush-Labs-LLP/massimg-web/issues/new) with the
-language, the current text and your suggestion. 
+language, the current text and your suggestion.
 
 ## How it is built
 
